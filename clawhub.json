@@ -1,0 +1,42 @@
+{
+  "name": "autolitterbox-autopilot",
+  "displayName": "AutoLitterBox Pro — E-Commerce Autopilot",
+  "version": "1.0.0",
+  "description": "Autonomous E-Commerce Director for AutoLitterBox Pro (https://alit.togomol.com). Automates 24/7 CJ Dropshipping order sourcing, maintains 300 active US products, publishes SEO blogs with FAQ Schema, and triggers IndexNow search engine push.",
+  "author": "AutoLitterBox Pro Team",
+  "license": "MIT",
+  "homepage": "https://alit.togomol.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jasonyy2018/auto-litter-box-affiliate"
+  },
+  "keywords": [
+    "openclaw",
+    "clawhub",
+    "ecommerce",
+    "dropshipping",
+    "cjdropshipping",
+    "seo",
+    "mcp",
+    "cat-litter-box"
+  ],
+  "mcpServers": {
+    "autolitterbox": {
+      "type": "http",
+      "url": "https://alit.togomol.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer admin123"
+      }
+    }
+  },
+  "skills": [
+    {
+      "name": "ecommerce-autopilot",
+      "entry": "skills/ecommerce-autopilot/SKILL.md",
+      "url": "https://alit.togomol.com/openclaw/skill.md"
+    }
+  ],
+  "api": {
+    "openapi": "https://alit.togomol.com/openclaw/openapi.json"
+  }
+}

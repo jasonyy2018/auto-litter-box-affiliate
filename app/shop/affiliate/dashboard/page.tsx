@@ -115,6 +115,16 @@ export default function AffiliateDashboard() {
         setTimeout(() => setCopiedIndex(null), 2000);
     };
 
+    const handlePinIt = (link: any) => {
+        const caption = `🐾 ${link.name} ($${link.price.toFixed(2)}) — Never scoop cat litter again! Smart self-cleaning tech with odor control. 100% US Warehouse with Free 1-3 Day Express Shipping on orders $49+! #cats #catlitterbox #smartpet #petcare #catmom #catlovers`;
+        const pinUrl = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(link.referralUrl)}&media=${encodeURIComponent(link.image)}&description=${encodeURIComponent(caption)}`;
+        window.open(
+            pinUrl,
+            'pinterest-pin-window',
+            'width=750,height=600,toolbar=no,menubar=no,location=no,status=no'
+        );
+    };
+
     if (loading) {
         return (
             <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center">
@@ -300,38 +310,49 @@ export default function AffiliateDashboard() {
                     
                     {/* Left Column: Generate Referral Links */}
                     <div className="lg:col-span-6 bg-white p-8 rounded-3xl border border-[#E5E4E1] shadow-sm space-y-6">
-                        <h2 className="text-lg font-bold text-text-primary border-b pb-4 flex items-center gap-2">
-                            <LinkIcon className="w-5 h-5 text-primary-600" />
-                            My Distribution/Referral Links
-                        </h2>
+                        <div className="flex items-center justify-between border-b pb-4">
+                            <h2 className="text-lg font-bold text-text-primary flex items-center gap-2">
+                                <LinkIcon className="w-5 h-5 text-primary-600" />
+                                My Referral & Pinterest Distribution Links
+                            </h2>
+                        </div>
+
+                        {/* Pinterest Referral Pro-Tip */}
+                        <div className="p-3.5 bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl border border-red-100 flex items-start gap-2.5 text-xs text-red-900">
+                            <svg className="w-4 h-4 fill-[#E60023] shrink-0 mt-0.5" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" /></svg>
+                            <div>
+                                <span className="font-bold">Affiliate Growth Tip:</span> Click <strong>&ldquo;Pin It&rdquo;</strong> to share any product to Pinterest with your referral tracking code pre-loaded. Earn 10%–20% commissions on all referred sales!
+                            </div>
+                        </div>
                         
                         <div className="space-y-4 max-h-[450px] overflow-y-auto pr-2">
                             {links.map((link, idx) => (
-                                <div key={link.id} className="p-4 rounded-2xl border border-[#E5E4E1] space-y-3 bg-surface-bg/50">
+                                <div key={link.id} className="p-4 rounded-2xl border border-[#E5E4E1] space-y-3 bg-surface-bg/50 hover:bg-surface-bg transition-colors">
                                     <div className="flex items-center gap-3">
                                         <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#E5E4E1] shrink-0 bg-white">
                                             <img src={link.image} alt={link.name} className="w-full h-full object-cover" />
                                         </div>
-                                        <div>
-                                            <p className="font-bold text-xs text-text-primary line-clamp-1">{link.name}</p>
+                                        <div className="flex-1 min-w-0">
+                                            <p className="font-bold text-xs text-text-primary truncate">{link.name}</p>
                                             <p className="text-[10px] text-text-muted mt-0.5">Price: ${link.price.toFixed(2)}</p>
                                         </div>
                                     </div>
                                     
-                                    <div className="flex gap-2">
+                                    <div className="flex items-center gap-2">
                                         <input 
                                             type="text" 
                                             readOnly 
                                             value={link.referralUrl}
-                                            className="w-full bg-white px-3 py-1.5 rounded-lg border border-[#E5E4E1] text-[10px] font-mono outline-none text-text-secondary select-all"
+                                            className="w-full bg-white px-3 py-2 rounded-lg border border-[#E5E4E1] text-[10px] font-mono outline-none text-text-secondary select-all"
                                         />
                                         <button 
                                             onClick={() => handleCopy(link.referralUrl, idx)}
-                                            className={`px-3 rounded-lg border text-xs font-bold transition-all shrink-0 flex items-center justify-center gap-1 ${
+                                            className={`px-3 py-2 rounded-lg border text-xs font-bold transition-all shrink-0 flex items-center justify-center gap-1 ${
                                                 copiedIndex === idx 
                                                     ? 'bg-green-50 border-green-200 text-green-700' 
                                                     : 'bg-white hover:bg-surface-bg border-[#E5E4E1] text-text-secondary'
                                             }`}
+                                            title="Copy Referral Link"
                                         >
                                             {copiedIndex === idx ? (
                                                 <>
@@ -344,6 +365,14 @@ export default function AffiliateDashboard() {
                                                     Copy
                                                 </>
                                             )}
+                                        </button>
+                                        <button 
+                                            onClick={() => handlePinIt(link)}
+                                            className="px-3.5 py-2 rounded-lg bg-[#E60023] hover:bg-[#b8001c] text-white text-xs font-bold transition-all shrink-0 flex items-center justify-center gap-1.5 shadow-sm active:scale-95"
+                                            title="1-Click Pin It to Pinterest with your referral link"
+                                        >
+                                            <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" /></svg>
+                                            Pin It
                                         </button>
                                     </div>
                                 </div>

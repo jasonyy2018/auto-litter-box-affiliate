@@ -503,15 +503,52 @@ export default function OpenClawTester() {
                             {openclawJsonConfig}
                         </pre>
 
+                        {/* ClawHub CLI 1-Line Install */}
+                        <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200/80 space-y-3">
+                            <div className="flex items-center justify-between">
+                                <div className="font-extrabold text-sm text-purple-950 flex items-center gap-2">
+                                    <span>📦</span> ClawHub Package 1-Line CLI Install
+                                </div>
+                                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-purple-200 text-purple-900 rounded-md">
+                                    ClawHub Official Spec
+                                </span>
+                            </div>
+                            <p className="text-xs text-purple-800">
+                                Run this command in your terminal to automatically install the MCP tools and Skill into OpenClaw:
+                            </p>
+                            <div className="flex items-center justify-between p-3 bg-gray-900 text-emerald-400 rounded-xl font-mono text-xs">
+                                <code>clawhub install https://alit.togomol.com</code>
+                                <button
+                                    type="button"
+                                    onClick={() => copyText('clawhub install https://alit.togomol.com', 'clawhub')}
+                                    className="ml-3 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white rounded-lg text-[11px] font-sans font-bold flex items-center gap-1 shrink-0"
+                                >
+                                    {copiedField === 'clawhub' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                                    {copiedField === 'clawhub' ? 'Copied' : 'Copy'}
+                                </button>
+                            </div>
+                            <div className="flex items-center justify-between p-3 bg-gray-900 text-emerald-400 rounded-xl font-mono text-xs">
+                                <code>openclaw skill install https://alit.togomol.com</code>
+                                <button
+                                    type="button"
+                                    onClick={() => copyText('openclaw skill install https://alit.togomol.com', 'openclaw_cmd')}
+                                    className="ml-3 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white rounded-lg text-[11px] font-sans font-bold flex items-center gap-1 shrink-0"
+                                >
+                                    {copiedField === 'openclaw_cmd' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                                    {copiedField === 'openclaw_cmd' ? 'Copied' : 'Copy'}
+                                </button>
+                            </div>
+                        </div>
+
                         <div className="p-4 bg-indigo-50 rounded-2xl border border-indigo-100 text-xs text-indigo-950 space-y-2">
                             <div className="font-bold flex items-center gap-1.5">
                                 <Sparkles className="w-4 h-4 text-indigo-600" />
-                                How OpenClaw Auto-Discovers This Store:
+                                How OpenClaw & ClawHub Auto-Discover This Store:
                             </div>
                             <p>
-                                1. OpenClaw connects to <code className="font-bold font-mono">https://alit.togomol.com/api/mcp</code> using your Admin token.<br />
-                                2. It automatically pulls all 7 e-commerce tools into its runtime memory.<br />
-                                3. It loads the online SOP from <code className="font-bold font-mono">https://alit.togomol.com/openclaw/skill.md</code> to execute daily autonomous sourcing and SEO growth.
+                                1. ClawHub reads <code className="font-bold font-mono">https://alit.togomol.com/clawhub.json</code> and <code className="font-bold font-mono">/.well-known/openclaw.json</code>.<br />
+                                2. It automatically sets up the native HTTP MCP endpoint (<code className="font-bold font-mono">https://alit.togomol.com/api/mcp</code>).<br />
+                                3. It imports the autonomous SOP from <code className="font-bold font-mono">https://alit.togomol.com/openclaw/skill.md</code> to start 24/7 autopilot operations.
                             </p>
                         </div>
                     </div>

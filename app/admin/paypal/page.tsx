@@ -33,6 +33,7 @@ export default function AdminPayPalPage() {
     const [clientId, setClientId] = useState('');
     const [clientSecret, setClientSecret] = useState('');
     const [mode, setMode] = useState<'sandbox' | 'live'>('sandbox');
+    const [showClientId, setShowClientId] = useState(false);
     const [showSecret, setShowSecret] = useState(false);
 
     // Action state
@@ -332,13 +333,23 @@ export default function AdminPayPalPage() {
                         <label className="block text-sm font-bold text-text-primary mb-2">
                             Client ID
                         </label>
-                        <input
-                            type="text"
-                            value={clientId}
-                            onChange={(e) => setClientId(e.target.value)}
-                            placeholder={configured ? '(unchanged)' : 'e.g. AXk3b...'}
-                            className="w-full px-4 py-3.5 bg-surface-bg rounded-xl text-text-primary font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#0070BA]/30 transition-all"
-                        />
+                        <div className="relative">
+                            <input
+                                type={showClientId ? 'text' : 'password'}
+                                value={clientId}
+                                onChange={(e) => setClientId(e.target.value)}
+                                placeholder={configured ? '(unchanged)' : 'e.g. AXk3b...'}
+                                className="w-full px-4 py-3.5 pr-12 bg-surface-bg rounded-xl text-text-primary font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#0070BA]/30 transition-all"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowClientId(!showClientId)}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary transition-colors"
+                                aria-label={showClientId ? 'Hide Client ID' : 'Show Client ID'}
+                            >
+                                {showClientId ? <EyeOff className="w-4.5 h-4.5" /> : <Eye className="w-4.5 h-4.5" />}
+                            </button>
+                        </div>
                     </div>
 
                     {/* Client Secret */}

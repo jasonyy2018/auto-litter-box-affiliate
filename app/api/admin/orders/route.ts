@@ -26,7 +26,7 @@ export async function GET(request: NextRequest) {
     }
 }
 
-// PUT — update order status (sync after-sales)
+// PUT — update order status & tracking info
 export async function PUT(request: NextRequest) {
     if (!checkAuth(request)) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -34,23 +34,32 @@ export async function PUT(request: NextRequest) {
 
     try {
         const body = await request.json();
-        const { id, status, trackingInfo } = body;
+        const { id, status, trackingNumber, carrier } = body;
 
-        if (!id || !status) {
-            return NextResponse.json({ error: 'Order ID and Status required' }, { status: 400 });
+        if (!id) {
+            return NextResponse.json({ error: 'Order ID is required' }, { status: 400 });
         }
+
+        const existing = await prisma.order.findUnique({ where: { id } });
+        if (!existing) {
+            return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+        }
+
+        const currentAddress = (existing.shippingAddress as any) || {};
+        const updatedAddress = {
+            ...currentAddress,
+            ...(trackingNumber !== undefined ? { trackingNumber } : {}),
+            ...(carrier !== undefined ? { carrier } : {}),
+        };
 
         const updatedOrder = await prisma.order.update({
             where: { id },
             data: {
-                status,
-                // optionally we could add trackingInfo JSON field to Order model,
-                // if it's there or just dump to another table/metadata logic
-            }
+                ...(status ? { status } : {}),
+                shippingAddress: updatedAddress,
+            },
+            include: { user: true, items: true },
         });
-
-        // Here an OpenClaw agent or human uses this API to push updates from CJ 
-        // back to our store.
 
         return NextResponse.json({ success: true, data: updatedOrder });
     } catch (error) {

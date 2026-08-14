@@ -88,8 +88,33 @@ export default function AdminProductsPage() {
     const [saveMessage, setSaveMessage] = useState('');
     const [syncStatus, setSyncStatus] = useState<SyncSummary | null>(null);
     const [syncing, setSyncing] = useState(false);
+    const [autoFilling, setAutoFilling] = useState(false);
     const [syncMessage, setSyncMessage] = useState('');
     const [syncingProductId, setSyncingProductId] = useState<string | null>(null);
+
+    async function handleAutoFill300() {
+        if (!confirm('将自动检查现有商品状态，并从 CJ Dropshipping 检索美区本土仓商品自动补足至 300 款。确认开始？')) return;
+        setAutoFilling(true);
+        setSyncMessage('⏳ 正在执行自动检查与 300 款商品智能补足（按 CJ 频率限制运行中）...');
+
+        try {
+            const res = await fetch('/api/cron/sync-products?target=300', {
+                headers: { 'Authorization': `Bearer ${getToken()}` }
+            });
+            const data = await res.json();
+            if (data.success) {
+                setSyncMessage(`🎉 自动维护完成！在售商品总量: ${data.data.active} 款，本次新增补足: ${data.data.added} 款。`);
+                fetchProducts();
+                fetchSyncStatus();
+            } else {
+                setSyncMessage(`❌ 自动补足异常: ${data.error || '未知错误'}`);
+            }
+        } catch (e: any) {
+            setSyncMessage(`❌ 连接超时或异常: ${e.message}`);
+        } finally {
+            setAutoFilling(false);
+        }
+    }
 
     useEffect(() => {
         fetchProducts();
@@ -247,10 +272,19 @@ export default function AdminProductsPage() {
                     <h1 className="text-3xl font-bold text-text-primary">Products</h1>
                     <p className="text-text-muted mt-1">{products.length} products total</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                    <button
+                        onClick={handleAutoFill300}
+                        disabled={autoFilling || syncing}
+                        className="flex items-center gap-2 px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-colors shadow-lg disabled:opacity-50"
+                        title="每天自动检查 CJ 状态，并自动从美区本土仓补足至 300 款在售商品"
+                    >
+                        <Sparkles className={`w-4 h-4 ${autoFilling ? 'animate-spin' : ''}`} />
+                        {autoFilling ? '自动补齐中 (300款)...' : '⚡ 自动补足 300 款 & 每日同步'}
+                    </button>
                     <button
                         onClick={syncAllProducts}
-                        disabled={syncing}
+                        disabled={syncing || autoFilling}
                         className="flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors shadow-lg disabled:opacity-50"
                         title="检查所有 CJ 商品状态，自动下架已失效商品"
                     >

@@ -82,6 +82,16 @@ export function generateMetadata({
         'max-snippet': -1,
       },
     },
+    other: {
+      'geo.region': 'US',
+      'geo.placename': 'United States',
+      'geo.position': '37.0902;-95.7129',
+      'ICBM': '37.0902, -95.7129',
+      'target-country': 'US',
+      'content-language': 'en-US',
+      'distribution': 'global',
+      'rating': 'general',
+    },
   };
 }
 

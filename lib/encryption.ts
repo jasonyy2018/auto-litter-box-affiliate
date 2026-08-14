@@ -59,6 +59,44 @@ export function decrypt(encryptedText: string): string {
  * Mask a secret string for display (show first 4 and last 4 chars)
  */
 export function maskSecret(secret: string): string {
+    if (!secret) return '';
     if (secret.length <= 8) return '••••••••';
     return `${secret.slice(0, 4)}${'•'.repeat(Math.min(secret.length - 8, 20))}${secret.slice(-4)}`;
+}
+
+/**
+ * Clean merchant ID or PayPal identity user URLs into a concise ID
+ */
+export function cleanMerchantId(merchantId?: string | null): string {
+    if (!merchantId) return '';
+    let cleaned = merchantId;
+    if (cleaned.includes('/user/')) {
+        cleaned = cleaned.split('/user/')[1] || cleaned;
+    }
+    if (cleaned.includes('/')) {
+        cleaned = cleaned.split('/').pop() || cleaned;
+    }
+    return cleaned;
+}
+
+/**
+ * Mask merchant or identity ID for privacy (e.g. 30oj••••••••Llo)
+ */
+export function maskIdentifier(id?: string | null): string {
+    if (!id) return '••••••••';
+    const cleaned = cleanMerchantId(id);
+    if (cleaned.length <= 8) return '••••••••';
+    return `${cleaned.slice(0, 4)}••••••••${cleaned.slice(-4)}`;
+}
+
+/**
+ * Mask email address for privacy (e.g. j***n@domain.com)
+ */
+export function maskEmail(email?: string | null): string {
+    if (!email) return '••••••••';
+    const parts = email.split('@');
+    if (parts.length !== 2) return '••••••••';
+    const [name, domain] = parts;
+    if (name.length <= 2) return `${name.slice(0, 1)}***@${domain}`;
+    return `${name.slice(0, 2)}***${name.slice(-1)}@${domain}`;
 }

@@ -168,10 +168,14 @@ export class PayPalClient {
             }
 
             const data = await response.json();
+            let rawMerchantId = data.payer_id || data.user_id || '';
+            if (rawMerchantId.includes('/user/')) {
+                rawMerchantId = rawMerchantId.split('/user/')[1] || rawMerchantId;
+            }
 
             return {
                 success: true,
-                merchantId: data.payer_id || data.user_id,
+                merchantId: rawMerchantId || undefined,
                 email: data.emails?.[0]?.value || data.email,
             };
         } catch (error) {

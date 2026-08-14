@@ -58,8 +58,13 @@ export default function ShopProductCard({ product }: ShopProductCardProps) {
                     )}
 
                     {!isDiscontinued && discount > 0 && (
-                        <div className="absolute top-4 left-4 bg-red-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10">
+                        <div className="absolute top-4 left-4 bg-red-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-full z-10 shadow-sm">
                             -{discount}%
+                        </div>
+                    )}
+                    {!isDiscontinued && (product.warehouse === 'US' || product.tags?.includes('us-warehouse')) && (
+                        <div className="absolute top-4 right-4 bg-emerald-700/90 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-1 rounded-full z-10 shadow-sm flex items-center gap-1">
+                            <span>🇺🇸</span> 2-5 Day US
                         </div>
                     )}
                     {product.images[0] ? (

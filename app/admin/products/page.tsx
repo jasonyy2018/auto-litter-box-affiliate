@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import {
     Search, Plus, Pencil, Trash2, Eye, EyeOff, X, Download,
     ChevronLeft, ChevronRight, Star, Loader2, Check, RefreshCw,
-    AlertTriangle, CheckCircle, HelpCircle, Clock
+    AlertTriangle, CheckCircle, HelpCircle, Clock, Sparkles
 } from 'lucide-react';
 import Image from 'next/image';
 import type { ShopProduct } from '@/lib/shopProducts';
@@ -895,9 +895,43 @@ function EditModal({ product, onClose, onSave }: {
     const [category, setCategory] = useState(product.category);
     const [visible, setVisible] = useState(product.visible);
     const [featured, setFeatured] = useState(product.featured);
-    const [tags, setTags] = useState(product.tags.join(', '));
+    const [tags, setTags] = useState(product.tags?.join(', ') || '');
     const [amazonLink, setAmazonLink] = useState(product.amazonLink || '');
     const [affiliateLink, setAffiliateLink] = useState(product.affiliateLink || '');
+    const [aiPolishing, setAiPolishing] = useState(false);
+
+    async function handleAiPolish() {
+        setAiPolishing(true);
+        try {
+            const res = await fetch('/api/admin/ai/rewrite-product', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${getToken()}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    productId: product.id,
+                    name,
+                    rawDescription: description || shortDescription || name,
+                    category,
+                    applyToProduct: false,
+                }),
+            });
+            const data = await res.json();
+            if (data.success && data.data) {
+                if (data.data.title) setName(data.data.title);
+                if (data.data.shortDescription) setShortDescription(data.data.shortDescription);
+                if (data.data.description) setDescription(data.data.description);
+                if (data.data.tags?.length) setTags(data.data.tags.join(', '));
+            } else {
+                alert(`AI Polish failed: ${data.error || 'Please check OpenAI settings in AI Studio.'}`);
+            }
+        } catch (e: any) {
+            alert(`Error: ${e.message}`);
+        } finally {
+            setAiPolishing(false);
+        }
+    }
 
     return (
         <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-80 flex items-center justify-center p-6" onClick={onClose}>
@@ -913,9 +947,21 @@ function EditModal({ product, onClose, onSave }: {
                             </p>
                         )}
                     </div>
-                    <button onClick={onClose} className="w-10 h-10 rounded-full bg-surface-bg flex items-center justify-center hover:bg-gray-200 transition-colors">
-                        <X className="w-5 h-5" />
-                    </button>
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={handleAiPolish}
+                            disabled={aiPolishing}
+                            className="px-3.5 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl border border-purple-200 transition-all flex items-center gap-1.5"
+                            title="Rewrite title & description with AI for US market"
+                        >
+                            {aiPolishing ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                            {aiPolishing ? 'Polishing...' : 'AI Polish Copy ✨'}
+                        </button>
+                        <button onClick={onClose} className="w-10 h-10 rounded-full bg-surface-bg flex items-center justify-center hover:bg-gray-200 transition-colors">
+                            <X className="w-5 h-5" />
+                        </button>
+                    </div>
                 </div>
 
                 {/* Discontinued Notice */}

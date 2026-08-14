@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { encrypt, decrypt, maskSecret } from '@/lib/encryption';
+import { encrypt, decrypt, maskSecret, cleanMerchantId } from '@/lib/encryption';
 
 function authenticate(request: NextRequest): boolean {
     const authHeader = request.headers.get('Authorization');
@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
                 mode: config.mode,
                 isActive: config.isActive,
                 lastVerified: config.lastVerified,
-                merchantId: config.merchantId,
+                merchantId: cleanMerchantId(config.merchantId),
             },
         });
     } catch (error) {

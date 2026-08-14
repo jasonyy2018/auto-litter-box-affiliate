@@ -26,6 +26,9 @@ export interface ShopProduct {
     tags: string[];
     createdAt: string;
     updatedAt: string;
+    warehouse?: string;
+    shippingOrigin?: string;
+    shippingTime?: string;
     cjStatus?: 'active' | 'discontinued' | 'unknown';
     discontinuedAt?: string;
     discontinuedReason?: string;
@@ -85,6 +88,9 @@ function mapProduct(p: any): ShopProduct {
         tags: p.tags || [],
         createdAt: p.createdAt?.toISOString?.() || p.createdAt,
         updatedAt: p.updatedAt?.toISOString?.() || p.updatedAt,
+        warehouse: (p as any).warehouse || undefined,
+        shippingOrigin: (p as any).shippingOrigin || undefined,
+        shippingTime: (p as any).shippingTime || undefined,
         cjStatus: (p as any).cjStatus || undefined,
         discontinuedAt: (p as any).discontinuedAt || undefined,
         discontinuedReason: (p as any).discontinuedReason || undefined,

@@ -35,6 +35,32 @@ export default function AdminPayPalPage() {
     const [mode, setMode] = useState<'sandbox' | 'live'>('sandbox');
     const [showClientId, setShowClientId] = useState(false);
     const [showSecret, setShowSecret] = useState(false);
+    const [showMerchantDetails, setShowMerchantDetails] = useState(false);
+
+    // Helpers to mask sensitive info
+    const cleanId = (id?: string | null) => {
+        if (!id) return '';
+        let cleaned = id;
+        if (cleaned.includes('/user/')) cleaned = cleaned.split('/user/')[1] || cleaned;
+        if (cleaned.includes('/')) cleaned = cleaned.split('/').pop() || cleaned;
+        return cleaned;
+    };
+
+    const maskId = (id?: string | null) => {
+        if (!id) return '••••••••';
+        const cleaned = cleanId(id);
+        if (cleaned.length <= 8) return '••••••••';
+        return `${cleaned.slice(0, 4)}••••••••${cleaned.slice(-4)}`;
+    };
+
+    const maskEmailAddress = (email?: string | null) => {
+        if (!email) return '••••••••';
+        const parts = email.split('@');
+        if (parts.length !== 2) return '••••••••';
+        const [name, domain] = parts;
+        if (name.length <= 2) return `${name.slice(0, 1)}***@${domain}`;
+        return `${name.slice(0, 2)}***${name.slice(-1)}@${domain}`;
+    };
 
     // Action state
     const [saving, setSaving] = useState(false);
@@ -207,12 +233,26 @@ export default function AdminPayPalPage() {
                                     : 'PayPal Not Configured'
                             }
                         </h2>
-                        <p className="text-sm text-text-secondary mt-0.5">
-                            {config?.isActive
-                                ? `Mode: ${config.mode === 'live' ? '🟢 Live' : '🟡 Sandbox'} · Merchant: ${config.merchantId || 'N/A'} · Verified: ${config.lastVerified ? new Date(config.lastVerified).toLocaleString() : 'N/A'}`
-                                : configured
-                                    ? 'Credentials saved but not yet verified. Click "Verify Connection" to test.'
-                                    : 'Enter your PayPal API credentials below to enable payments.'
+                        <p className="text-sm text-text-secondary mt-0.5 flex flex-wrap items-center gap-1.5">
+                            {config?.isActive ? (
+                                <>
+                                    <span>Mode: {config.mode === 'live' ? '🟢 Live' : '🟡 Sandbox'}</span>
+                                    <span>·</span>
+                                    <span>Merchant: {showMerchantDetails ? cleanId(config.merchantId) : maskId(config.merchantId)}</span>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowMerchantDetails(!showMerchantDetails)}
+                                        className="inline-flex items-center text-text-muted hover:text-text-primary p-0.5 transition-colors"
+                                        title={showMerchantDetails ? 'Hide details' : 'Show details'}
+                                    >
+                                        {showMerchantDetails ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                                    </button>
+                                    <span>·</span>
+                                    <span>Verified: {config.lastVerified ? new Date(config.lastVerified).toLocaleString() : 'N/A'}</span>
+                                </>
+                            ) : configured
+                                ? 'Credentials saved but not yet verified. Click "Verify Connection" to test.'
+                                : 'Enter your PayPal API credentials below to enable payments.'
                             }
                         </p>
                     </div>
@@ -256,14 +296,30 @@ export default function AdminPayPalPage() {
                         ) : (
                             <XCircle className="w-5 h-5 text-red-600 mt-0.5" />
                         )}
-                        <div>
-                            <p className={`font-bold text-sm ${verifyResult.success ? 'text-green-800' : 'text-red-800'}`}>
-                                {verifyResult.success ? 'Connection Verified!' : 'Verification Failed'}
-                            </p>
+                        <div className="flex-1">
+                            <div className="flex items-center justify-between">
+                                <p className={`font-bold text-sm ${verifyResult.success ? 'text-green-800' : 'text-red-800'}`}>
+                                    {verifyResult.success ? 'Connection Verified!' : 'Verification Failed'}
+                                </p>
+                                {verifyResult.success && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowMerchantDetails(!showMerchantDetails)}
+                                        className="text-xs text-green-700 hover:text-green-900 font-medium inline-flex items-center gap-1"
+                                    >
+                                        {showMerchantDetails ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                                        {showMerchantDetails ? 'Hide Details' : 'Show Details'}
+                                    </button>
+                                )}
+                            </div>
                             {verifyResult.success ? (
                                 <div className="text-sm text-green-700 mt-1 space-y-0.5">
-                                    {verifyResult.email && <p>Email: {verifyResult.email}</p>}
-                                    {verifyResult.merchantId && <p>Merchant ID: {verifyResult.merchantId}</p>}
+                                    {verifyResult.email && (
+                                        <p>Email: {showMerchantDetails ? verifyResult.email : maskEmailAddress(verifyResult.email)}</p>
+                                    )}
+                                    {verifyResult.merchantId && (
+                                        <p>Merchant ID: {showMerchantDetails ? cleanId(verifyResult.merchantId) : maskId(verifyResult.merchantId)}</p>
+                                    )}
                                     {verifyResult.mode && <p>Mode: {verifyResult.mode}</p>}
                                 </div>
                             ) : (

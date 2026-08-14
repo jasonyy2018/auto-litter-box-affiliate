@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { getAllProducts } from '@/lib/products';
 import { siteConfig } from '@/lib/seo';
 import { getAllUnifiedBlogs } from '@/lib/blogDb';
+import { getVisibleProducts } from '@/lib/shopProducts';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
@@ -12,6 +13,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     blogPosts = await getAllUnifiedBlogs();
   } catch {
     blogPosts = [];
+  }
+
+  // Fetch dynamic shop products
+  let shopProducts: { slug: string; updatedAt?: string }[] = [];
+  try {
+    const prods = await getVisibleProducts();
+    shopProducts = prods.map(p => ({ slug: p.slug, updatedAt: p.updatedAt }));
+  } catch {
+    shopProducts = [];
   }
 
   // Static pages
@@ -44,13 +54,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/shop`,
       lastModified: new Date(),
       changeFrequency: 'daily',
-      priority: 0.6,
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
-      priority: 0.6,
+      priority: 0.7,
     },
     {
       url: `${baseUrl}/guides/how-to-choose`,
@@ -64,7 +74,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    {
+      url: `${baseUrl}/quiz`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
   ];
+
+  // Programmatic Scenario Landing Pages
+  const scenarioPages: MetadataRoute.Sitemap = [
+    'for-multiple-cats',
+    'for-large-cats',
+    'for-small-apartments',
+    'budget-friendly',
+    'self-cleaning',
+  ].map((slug) => ({
+    url: `${baseUrl}/best/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.85,
+  }));
 
   // Product review pages
   const products = getAllProducts();
@@ -73,6 +103,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(product.lastUpdated),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
+  }));
+
+  // Shop item pages (CJ Dropshipping catalog)
+  const shopPageList: MetadataRoute.Sitemap = shopProducts.map((product) => ({
+    url: `${baseUrl}/shop/${product.slug}`,
+    lastModified: product.updatedAt ? new Date(product.updatedAt) : new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.7,
   }));
 
   // Comparison pages
@@ -101,7 +139,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticPages,
+    ...scenarioPages,
     ...productPages,
+    ...shopPageList,
     ...comparisonPages,
     ...blogPageList,
   ];

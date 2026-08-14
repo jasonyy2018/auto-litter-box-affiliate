@@ -15,6 +15,7 @@ const Header = () => {
     const navItems = [
         { label: 'Top Picks', href: '/best' },
         { label: 'Compare', href: '/compare' },
+        { label: 'Quiz ✨', href: '/quiz' },
         { label: 'Shop', href: '/shop' },
         { label: 'Guides', href: '/guides/how-to-choose' },
         { label: 'Blog', href: '/blog' },

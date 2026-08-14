@@ -11,6 +11,7 @@ import Rating from '@/components/Rating';
 import BuyButton from '@/components/BuyButton';
 import FAQ from '@/components/FAQ';
 import Breadcrumb from '@/components/Breadcrumb';
+import SocialShareBar from '@/components/SocialShareBar';
 
 export async function generateStaticParams() {
   const products = getAllProducts();
@@ -277,11 +278,26 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
 
       {/* FAQ Section */}
       <section className="py-[60px] px-6 lg:px-20 bg-[#F5F4F1]">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-[32px] font-bold text-[#1A1918]">Frequently Asked Questions</h2>
+        <div className="max-w-4xl mx-auto space-y-12">
+          <div>
+            <div className="text-center mb-10">
+              <h2 className="text-[32px] font-bold text-[#1A1918]">Frequently Asked Questions</h2>
+            </div>
+            <FAQ items={faqs} />
           </div>
-          <FAQ items={faqs} />
+
+          {/* Social Community Sharing */}
+          <div className="bg-white rounded-2xl p-6 border border-[#E5E4E1] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <div className="font-bold text-text-primary text-sm">Found this review helpful?</div>
+              <div className="text-xs text-text-muted mt-0.5">Share with fellow cat parents and friends:</div>
+            </div>
+            <SocialShareBar
+              title={`${product.name} Review 2026`}
+              description={`Check out this in-depth testing review of the ${product.name}!`}
+              image={product.image}
+            />
+          </div>
         </div>
       </section>
 

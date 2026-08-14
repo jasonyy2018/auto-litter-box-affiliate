@@ -38,6 +38,16 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  other: {
+    'geo.region': 'US',
+    'geo.placename': 'United States',
+    'geo.position': '37.0902;-95.7129',
+    'ICBM': '37.0902, -95.7129',
+    'target-country': 'US',
+    'content-language': 'en-US',
+    'distribution': 'global',
+    'rating': 'general',
+  },
 };
 
 export default function RootLayout({
@@ -49,6 +59,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="alternate" type="application/rss+xml" title="AutoLitterBox Pro RSS Feed" href="/feed.xml" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />

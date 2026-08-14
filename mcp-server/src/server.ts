@@ -8,7 +8,7 @@
 
 import readline from 'readline';
 
-const STORE_BASE_URL = process.env.STORE_BASE_URL || 'http://localhost:3000';
+const STORE_BASE_URL = process.env.STORE_BASE_URL || 'https://alit.togomol.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
 
 const TOOLS = [

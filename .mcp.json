@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "autolitterbox": {
+      "url": "https://alit.togomol.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer admin123"
+      }
+    }
+  }
+}

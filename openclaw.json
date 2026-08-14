@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "autolitterbox-pro",
+  "version": "1.0.0",
+  "description": "AutoLitterBox Pro Autonomous E-Commerce Operations",
+  "mcpServers": {
+    "autolitterbox": {
+      "url": "https://alit.togomol.com/api/mcp",
+      "type": "http",
+      "headers": {
+        "Authorization": "Bearer admin123"
+      }
+    }
+  },
+  "skills": [
+    {
+      "name": "ecommerce-autopilot",
+      "path": "./skills/ecommerce-autopilot/SKILL.md",
+      "url": "https://alit.togomol.com/openclaw/skill.md"
+    }
+  ],
+  "api": {
+    "openapi": "https://alit.togomol.com/openclaw/openapi.json"
+  }
+}

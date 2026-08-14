@@ -1,17 +1,81 @@
 'use client';
 
-import React, { useState } from 'react';
-import { Bot, Send, AlertCircle, Database, CheckCircle2, Clock } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+    Bot, Send, AlertCircle, Database, CheckCircle2, Clock,
+    Sparkles, Key, Check, Copy, RefreshCw, ExternalLink,
+    Server, Terminal, Shield, Play, Loader2, Code
+} from 'lucide-react';
 
 export default function OpenClawTester() {
+    const [mainTab, setMainTab] = useState<'mcp' | 'health' | 'rest' | 'config'>('mcp');
+
+    // Health Checks
+    const [healthStatus, setHealthStatus] = useState<Record<string, { ok: boolean; status?: number; latencyMs?: number; error?: string }>>({});
+    const [checkingHealth, setCheckingHealth] = useState(false);
+
+    // MCP Test State
+    const [selectedMcpTool, setSelectedMcpTool] = useState('autolitter_get_store_metrics');
+    const [mcpParams, setMcpParams] = useState('{}');
+    const [mcpRunning, setMcpRunning] = useState(false);
+    const [mcpResponse, setMcpResponse] = useState<any>(null);
+
+    // REST Simulator State
     const [payload, setPayload] = useState('');
     const [endpoint, setEndpoint] = useState('/api/admin/blogs');
     const [method, setMethod] = useState('POST');
-    const [response, setResponse] = useState<any>(null);
-    const [loading, setLoading] = useState(false);
-    const [activeTab, setActiveTab] = useState<'blogs' | 'products' | 'social'>('blogs');
+    const [restResponse, setRestResponse] = useState<any>(null);
+    const [restLoading, setRestLoading] = useState(false);
+    const [activeRestTab, setActiveRestTab] = useState<'blogs' | 'products' | 'social'>('blogs');
 
-    const templates = {
+    const [copiedField, setCopiedField] = useState<string | null>(null);
+
+    const getToken = () => sessionStorage.getItem('admin-auth') || '';
+
+    const MCP_TOOLS = [
+        {
+            name: 'autolitter_get_store_metrics',
+            label: '1. Store Metrics (大盘数据)',
+            desc: 'Get real-time sales, unfulfilled orders, and active catalog count',
+            defaultArgs: '{}',
+        },
+        {
+            name: 'autolitter_list_orders',
+            label: '2. List Orders (查询订单)',
+            desc: 'Query orders filtered by status (UNFULFILLED, PAID, ALL)',
+            defaultArgs: JSON.stringify({ status: 'UNFULFILLED' }, null, 2),
+        },
+        {
+            name: 'autolitter_maintain_300_products',
+            label: '3. Maintain 300 Products (自动巡检与补足300款)',
+            desc: 'Audit stock, mark discontinued items, and auto-supplement 300 US products',
+            defaultArgs: JSON.stringify({ targetCount: 300 }, null, 2),
+        },
+        {
+            name: 'autolitter_source_cj_orders',
+            label: '4. Source CJ Order (一键代发采购)',
+            desc: 'Place automated dropshipping purchase order with CJ Dropshipping',
+            defaultArgs: JSON.stringify({ orderId: 'ENTER_ORDER_ID_HERE' }, null, 2),
+        },
+        {
+            name: 'autolitter_publish_seo_article',
+            label: '5. Publish SEO Article (一键生成并发布博客)',
+            desc: 'Generate long-form SEO review, add FAQ Schema, and trigger IndexNow',
+            defaultArgs: JSON.stringify({
+                topic: 'Is Litter-Robot 4 Worth It for Multiple Cats? (2026 In-Depth Analysis)',
+                keywords: 'automatic cat litter box, multi cat litter box',
+                autoPublish: true,
+            }, null, 2),
+        },
+        {
+            name: 'autolitter_push_indexnow',
+            label: '6. Push IndexNow (搜索引擎秒级推送)',
+            desc: 'Push URL to Bing, Yandex, and IndexNow engines',
+            defaultArgs: JSON.stringify({ url: '/quiz' }, null, 2),
+        },
+    ];
+
+    const restTemplates = {
         blogs: {
             endpoint: '/api/admin/blogs',
             method: 'POST',
@@ -49,203 +113,478 @@ export default function OpenClawTester() {
                 platform: "pinterest",
                 content: "Check out our ultimate guide strictly written by an AI Agent on feline health! 🐈🌟 #cats",
                 mediaUrl: "https://images.unsplash.com/photo-1543852786-1cf6624b9987",
-                link: "https://autolitterboxpro.com/blog/example-ai",
+                link: "https://alit.togomol.com/blog/example-ai",
                 boardId: "your-board-id"
             }, null, 2)
         }
     };
 
-    const handleTabChange = (tab: 'blogs' | 'products' | 'social') => {
-        setActiveTab(tab);
-        setEndpoint(templates[tab].endpoint);
-        setMethod(templates[tab].method);
-        setPayload(templates[tab].payload);
-        setResponse(null);
-    };
+    useEffect(() => {
+        runHealthCheck();
+        setPayload(restTemplates.blogs.payload);
+    }, []);
 
-    const runSimulation = async () => {
-        const adminPass = sessionStorage.getItem('admin-auth');
-        if (!adminPass) {
-            setResponse({ error: "No admin authentication found in session." });
+    async function runHealthCheck() {
+        setCheckingHealth(true);
+        const endpoints = [
+            { id: 'manifest', name: 'OpenClaw Manifest (/.well-known/openclaw.json)', url: '/.well-known/openclaw.json', method: 'GET', auth: false },
+            { id: 'mcp', name: 'Native HTTP MCP Server (/api/mcp)', url: '/api/mcp', method: 'GET', auth: false },
+            { id: 'skill', name: 'Hosted Autonomous Skill (/openclaw/skill.md)', url: '/openclaw/skill.md', method: 'GET', auth: false },
+            { id: 'openapi', name: 'OpenAPI 3.0 Spec (/openclaw/openapi.json)', url: '/openclaw/openapi.json', method: 'GET', auth: false },
+            { id: 'mcpRpc', name: 'MCP JSON-RPC tools/list (/api/mcp)', url: '/api/mcp', method: 'POST', auth: true, body: { jsonrpc: '2.0', id: 1, method: 'tools/list' } },
+        ];
+
+        const results: Record<string, any> = {};
+        for (const ep of endpoints) {
+            const start = Date.now();
+            try {
+                const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+                if (ep.auth) headers['Authorization'] = `Bearer ${getToken()}`;
+
+                const res = await fetch(ep.url, {
+                    method: ep.method,
+                    headers,
+                    body: ep.body ? JSON.stringify(ep.body) : undefined,
+                });
+                const latency = Date.now() - start;
+                results[ep.id] = { ok: res.ok, status: res.status, latencyMs: latency };
+            } catch (err: any) {
+                results[ep.id] = { ok: false, error: err.message, latencyMs: Date.now() - start };
+            }
+        }
+        setHealthStatus(results);
+        setCheckingHealth(false);
+    }
+
+    async function executeMcpTool() {
+        setMcpRunning(true);
+        setMcpResponse(null);
+
+        let parsedArgs = {};
+        try {
+            if (mcpParams.trim()) parsedArgs = JSON.parse(mcpParams);
+        } catch {
+            alert('Invalid JSON in arguments!');
+            setMcpRunning(false);
             return;
         }
 
-        setLoading(true);
-        setResponse(null);
+        const start = Date.now();
+        try {
+            const res = await fetch('/api/mcp', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${getToken()}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    jsonrpc: '2.0',
+                    id: Date.now(),
+                    method: 'tools/call',
+                    params: {
+                        name: selectedMcpTool,
+                        arguments: parsedArgs,
+                    },
+                }),
+            });
+            const data = await res.json();
+            const latency = Date.now() - start;
+
+            setMcpResponse({
+                status: res.status,
+                ok: res.ok && !data.error,
+                latencyMs: latency,
+                data: data.result || data.error || data,
+            });
+        } catch (err: any) {
+            setMcpResponse({
+                status: 500,
+                ok: false,
+                latencyMs: Date.now() - start,
+                data: { error: err.message },
+            });
+        } finally {
+            setMcpRunning(false);
+        }
+    }
+
+    const runRestSimulation = async () => {
+        setRestLoading(true);
+        setRestResponse(null);
 
         try {
-            let options: RequestInit = {
-                method: method,
-                headers: {
-                    'Authorization': `Bearer ${adminPass}`,
-                    'Content-Type': 'application/json'
-                }
-            };
-            
-            if (method !== 'GET') {
-                options.body = payload;
-            }
-
             const start = Date.now();
-            const res = await fetch(endpoint, options);
+            const res = await fetch(endpoint, {
+                method,
+                headers: {
+                    'Authorization': `Bearer ${getToken()}`,
+                    'Content-Type': 'application/json',
+                },
+                body: method !== 'GET' ? payload : undefined,
+            });
             const data = await res.json().catch(() => ({ raw: "Empty or invalid JSON body returned" }));
             const duration = Date.now() - start;
 
-            setResponse({
+            setRestResponse({
                 status: res.status,
                 ok: res.ok,
                 durationMs: duration,
-                data: data
+                data: data,
             });
-
-            // Auto-log to audit trail
-            try {
-                await fetch('/api/admin/audit-logs', {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${adminPass}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        source: 'openclaw',
-                        action: `api.${method}.${endpoint.replace(/\/api\//, '')}`,
-                        actor: 'OpenClaw Agent',
-                        status: res.ok ? 'success' : 'error',
-                        duration,
-                        details: {
-                            endpoint,
-                            method,
-                            statusCode: res.status,
-                            requestBody: payload ? JSON.parse(payload) : null,
-                        }
-                    })
-                });
-            } catch { /* silent */ }
-        } catch (err: any) {
-            setResponse({ error: err.message, status: 500 });
+        } catch (e: any) {
+            setRestResponse({
+                status: 500,
+                ok: false,
+                data: { error: e.message },
+            });
         } finally {
-            setLoading(false);
+            setRestLoading(false);
         }
     };
 
+    const copyText = (txt: string, field: string) => {
+        navigator.clipboard.writeText(txt);
+        setCopiedField(field);
+        setTimeout(() => setCopiedField(null), 2000);
+    };
+
+    const openclawJsonConfig = JSON.stringify({
+        "mcpServers": {
+            "autolitterbox": {
+                "url": "https://alit.togomol.com/api/mcp",
+                "headers": {
+                    "Authorization": "Bearer " + (getToken() || "admin123")
+                }
+            }
+        }
+    }, null, 2);
+
     return (
-        <div className="max-w-5xl mx-auto">
-            <div className="mb-8">
-                <div className="flex items-center gap-4 mb-2">
-                    <div className="w-12 h-12 bg-[#2D6A44] rounded-2xl flex items-center justify-center shadow-lg">
-                        <Bot className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                        <h1 className="text-3xl font-bold text-text-primary">OpenClaw Sandbox</h1>
-                        <p className="text-text-muted mt-1">Joint Debugging & Automation Simulator Interface</p>
-                    </div>
+        <div className="max-w-6xl mx-auto space-y-8 font-sans">
+            {/* Header */}
+            <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-xs font-bold uppercase tracking-wider mb-2">
+                    <Bot className="w-3.5 h-3.5 text-indigo-600" /> OpenClaw Autopilot & MCP Hub
                 </div>
-                <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 flex items-start gap-3 mt-6">
-                    <AlertCircle className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
-                    <p className="text-sm text-blue-800">
-                        Use this sandbox to trigger the exact same APIs that OpenClaw will use. 
-                        It automatically injects your <strong>Bearer Authentication Password</strong>. 
-                        Modify the JSON payload to simulate different Agent behaviors.
-                    </p>
-                </div>
+                <h1 className="text-3xl font-extrabold text-text-primary">OpenClaw Integration & MCP Tester</h1>
+                <p className="text-text-secondary text-sm mt-1">
+                    Manage OpenClaw auto-discovery endpoints, test native HTTP MCP tools, and verify 24/7 autonomous operations for <code className="bg-surface-bg px-1.5 py-0.5 rounded font-mono text-indigo-700">https://alit.togomol.com</code>.
+                </p>
             </div>
 
-            <div className="grid lg:grid-cols-2 gap-8">
-                {/* Left Panel: Request Builder */}
-                <div className="bg-white rounded-2xl shadow-sm border border-[#E5E4E1] p-6 flex flex-col h-full">
-                    <h2 className="text-lg font-bold text-text-primary border-b border-[#E5E4E1] pb-4 mb-4 flex items-center justify-between">
-                        Configuration
-                        <span className="flex text-xs font-medium bg-surface-bg rounded-lg p-1">
-                            <button onClick={() => handleTabChange('blogs')} className={`px-3 py-1.5 rounded-md transition-colors ${activeTab === 'blogs' ? 'bg-white shadow-sm text-primary-600' : 'text-text-muted hover:text-text-primary'}`}>Blogs</button>
-                            <button onClick={() => handleTabChange('products')} className={`px-3 py-1.5 rounded-md transition-colors ${activeTab === 'products' ? 'bg-white shadow-sm text-primary-600' : 'text-text-muted hover:text-text-primary'}`}>Products</button>
-                            <button onClick={() => handleTabChange('social')} className={`px-3 py-1.5 rounded-md transition-colors ${activeTab === 'social' ? 'bg-white shadow-sm text-primary-600' : 'text-text-muted hover:text-text-primary'}`}>Social</button>
-                        </span>
-                    </h2>
+            {/* Navigation Tabs */}
+            <div className="flex flex-wrap items-center gap-2 border-b border-[#E5E4E1] pb-3">
+                {[
+                    { id: 'mcp', label: '⚡ MCP Tool Simulator (7 Tools)', icon: <Server className="w-4 h-4" /> },
+                    { id: 'health', label: '🔍 Auto-Discovery Health Check', icon: <CheckCircle2 className="w-4 h-4" /> },
+                    { id: 'config', label: '⚙️ OpenClaw JSON Config', icon: <Code className="w-4 h-4" /> },
+                    { id: 'rest', label: '🧪 Legacy REST API Tester', icon: <Terminal className="w-4 h-4" /> },
+                ].map(t => (
+                    <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setMainTab(t.id as any)}
+                        className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all ${
+                            mainTab === t.id
+                                ? 'bg-primary-600 text-white shadow-sm'
+                                : 'bg-white text-text-secondary hover:text-text-primary hover:bg-surface-bg border border-[#E5E4E1]'
+                        }`}
+                    >
+                        {t.icon}
+                        {t.label}
+                    </button>
+                ))}
+            </div>
 
-                    <div className="space-y-4 flex-1 flex flex-col">
+            {/* TAB 1: MCP Tool Simulator */}
+            {mainTab === 'mcp' && (
+                <div className="space-y-8">
+                    <div className="bg-white rounded-3xl border border-[#E5E4E1] p-6 sm:p-8 shadow-sm space-y-6">
+                        <div className="flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <h2 className="text-xl font-extrabold text-text-primary">Native HTTP MCP Tool Tester</h2>
+                                <p className="text-xs text-text-muted mt-0.5">
+                                    Simulate OpenClaw JSON-RPC calls against <code className="text-indigo-600 font-bold">https://alit.togomol.com/api/mcp</code>
+                                </p>
+                            </div>
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-bold border border-emerald-200">
+                                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" /> Live HTTP MCP 2024-11-05
+                            </span>
+                        </div>
+
+                        {/* Tool Selector Grid */}
                         <div>
-                            <label className="block text-xs font-bold text-text-muted uppercase mb-1">Target Endpoint</label>
-                            <div className="flex bg-surface-bg rounded-xl border border-[#E5E4E1] overflow-hidden">
-                                <span className="bg-[#E5E4E1] px-4 py-3 font-mono text-sm text-text-secondary font-bold border-r border-[#D1D0CD]">
-                                    {method}
-                                </span>
-                                <input 
-                                    type="text" 
-                                    value={endpoint} 
-                                    onChange={(e) => setEndpoint(e.target.value)} 
-                                    className="flex-1 bg-transparent px-4 py-3 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-primary-600"
-                                />
+                            <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-3">
+                                Select MCP Tool to Test
+                            </label>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                {MCP_TOOLS.map(tool => (
+                                    <button
+                                        key={tool.name}
+                                        type="button"
+                                        onClick={() => {
+                                            setSelectedMcpTool(tool.name);
+                                            setMcpParams(tool.defaultArgs);
+                                            setMcpResponse(null);
+                                        }}
+                                        className={`p-4 rounded-2xl border text-left transition-all ${
+                                            selectedMcpTool === tool.name
+                                                ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600/20'
+                                                : 'border-[#E5E4E1] hover:border-gray-400 bg-surface-bg'
+                                        }`}
+                                    >
+                                        <div className="font-bold text-text-primary text-xs truncate">{tool.label}</div>
+                                        <div className="text-[11px] text-text-muted mt-1 line-clamp-2">{tool.desc}</div>
+                                        <div className="text-[10px] text-indigo-700 font-mono mt-2 truncate">tool: {tool.name}</div>
+                                    </button>
+                                ))}
                             </div>
                         </div>
 
-                        <div className="flex-1 flex flex-col">
-                            <label className="flex text-xs font-bold text-text-muted uppercase mb-1 justify-between">
-                                Request Payload (JSON)
-                                <button 
-                                    onClick={() => setPayload(templates[activeTab].payload)}
-                                    className="text-primary-600 hover:text-[#2D6A44]"
-                                >Reset to Template</button>
+                        {/* Arguments Input */}
+                        <div>
+                            <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-2">
+                                Tool Arguments (JSON Payload)
                             </label>
                             <textarea
-                                value={payload}
-                                onChange={(e) => setPayload(e.target.value)}
-                                className="w-full flex-1 bg-text-primary text-[#E5E4E1] font-mono text-sm p-4 border border-[#E5E4E1] rounded-xl focus:outline-none focus:border-primary-600 min-h-[300px]"
-                                spellCheck={false}
+                                rows={4}
+                                value={mcpParams}
+                                onChange={(e) => setMcpParams(e.target.value)}
+                                className="w-full p-4 bg-gray-900 text-emerald-400 font-mono text-xs rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-600/50"
                             />
                         </div>
 
+                        {/* Execute Button */}
                         <button
-                            onClick={runSimulation}
-                            disabled={loading}
-                            className="w-full mt-4 flex justify-center items-center gap-2 py-4 bg-[#2D6A44] hover:bg-[#1f4a2f] disabled:opacity-50 text-white font-bold rounded-xl transition-all shadow-lg"
+                            type="button"
+                            onClick={executeMcpTool}
+                            disabled={mcpRunning}
+                            className="w-full py-4 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2"
                         >
-                            {loading ? (
-                                <span className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full" />
+                            {mcpRunning ? (
+                                <>
+                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                    Executing MCP Tool ({selectedMcpTool})...
+                                </>
                             ) : (
                                 <>
-                                    <Send className="w-5 h-5" />
-                                    Fire OpenClaw Payload
+                                    <Play className="w-4 h-4 fill-white" />
+                                    Execute MCP Tool Call
                                 </>
                             )}
                         </button>
                     </div>
-                </div>
 
-                {/* Right Panel: Response Output */}
-                <div className="bg-white rounded-2xl shadow-sm border border-[#E5E4E1] flex flex-col h-full overflow-hidden">
-                    <div className="p-6 border-b border-[#E5E4E1] bg-surface-bg flex items-center justify-between">
-                        <h2 className="text-lg font-bold text-text-primary flex items-center gap-2">
-                            <Database className="w-5 h-5 text-text-muted" />
-                            Live Feedback
-                        </h2>
-                        {response && response.status && (
-                            <div className="flex items-center gap-4 text-xs font-bold">
-                                <span className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full ${response.ok ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                                    {response.ok ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
-                                    Status: {response.status}
-                                </span>
-                                <span className="flex items-center gap-1 text-text-muted bg-white border border-[#E5E4E1] px-2 py-1.5 rounded-lg shadow-sm">
-                                    <Clock className="w-3.5 h-3.5" />
-                                    {response.durationMs} ms
+                    {/* Result Output */}
+                    {mcpResponse && (
+                        <div className={`bg-white rounded-3xl border p-6 sm:p-8 shadow-md space-y-4 ${
+                            mcpResponse.ok ? 'border-emerald-200' : 'border-red-200'
+                        }`}>
+                            <div className="flex items-center justify-between border-b pb-3">
+                                <div className="flex items-center gap-2">
+                                    {mcpResponse.ok ? (
+                                        <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                                    ) : (
+                                        <AlertCircle className="w-5 h-5 text-red-600" />
+                                    )}
+                                    <span className="font-bold text-sm text-text-primary">
+                                        MCP Response ({mcpResponse.latencyMs}ms)
+                                    </span>
+                                </div>
+                                <span className={`text-xs font-mono font-bold px-2.5 py-1 rounded-md ${
+                                    mcpResponse.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+                                }`}>
+                                    Status: {mcpResponse.status}
                                 </span>
                             </div>
-                        )}
-                    </div>
-                    
-                    <div className="flex-1 bg-[#0A0A0A] p-6 overflow-auto">
-                        {!response ? (
-                            <div className="h-full flex flex-col items-center justify-center text-[#666]">
-                                <Bot className="w-16 h-16 mb-4 opacity-20" />
-                                <p className="font-mono text-sm">Awaiting simulation trigger...</p>
-                            </div>
-                        ) : (
-                            <pre className="text-green-400 font-mono text-xs whitespace-pre-wrap">
-                                {JSON.stringify(response.data || response.error, null, 2)}
+
+                            <pre className="p-4 bg-gray-900 text-gray-100 rounded-xl text-xs overflow-x-auto max-h-96 font-mono whitespace-pre-wrap">
+                                {JSON.stringify(mcpResponse.data, null, 2)}
                             </pre>
-                        )}
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {/* TAB 2: Health Check */}
+            {mainTab === 'health' && (
+                <div className="space-y-6">
+                    <div className="bg-white rounded-3xl border border-[#E5E4E1] p-6 sm:p-8 shadow-sm space-y-6">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <h2 className="text-xl font-extrabold text-text-primary">Auto-Discovery Health & Endpoints</h2>
+                                <p className="text-xs text-text-muted mt-0.5">
+                                    Verify all public manifest files and MCP JSON-RPC routes deployed on Ubuntu.
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={runHealthCheck}
+                                disabled={checkingHealth}
+                                className="px-4 py-2 bg-surface-bg hover:bg-gray-200 text-text-primary text-xs font-bold rounded-xl border border-[#E5E4E1] transition-all flex items-center gap-2"
+                            >
+                                <RefreshCw className={`w-3.5 h-3.5 ${checkingHealth ? 'animate-spin' : ''}`} />
+                                Re-test All Endpoints
+                            </button>
+                        </div>
+
+                        <div className="space-y-3">
+                            {[
+                                { id: 'manifest', name: 'Universal Manifest', url: 'https://alit.togomol.com/.well-known/openclaw.json', desc: 'Auto-discovery entry for OpenClaw' },
+                                { id: 'mcp', name: 'Native HTTP MCP Server', url: 'https://alit.togomol.com/api/mcp', desc: 'JSON-RPC 2.0 tool execution endpoint' },
+                                { id: 'skill', name: 'Hosted Autopilot Skill', url: 'https://alit.togomol.com/openclaw/skill.md', desc: 'Online SOP markdown for OpenClaw' },
+                                { id: 'openapi', name: 'OpenAPI 3.0 Spec', url: 'https://alit.togomol.com/openclaw/openapi.json', desc: 'Standard REST API schema' },
+                                { id: 'mcpRpc', name: 'Authenticated Tool Discovery', url: 'POST /api/mcp (tools/list)', desc: 'Validates Bearer token & tool metadata' },
+                            ].map(item => {
+                                const st = healthStatus[item.id];
+                                return (
+                                    <div key={item.id} className="p-4 rounded-2xl bg-surface-bg border border-[#E5E4E1] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <div className="space-y-0.5">
+                                            <div className="flex items-center gap-2">
+                                                <span className="font-bold text-text-primary text-sm">{item.name}</span>
+                                                <a
+                                                    href={item.url.startsWith('http') ? item.url : undefined}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-xs text-indigo-600 hover:underline flex items-center gap-0.5"
+                                                >
+                                                    <ExternalLink className="w-3 h-3" />
+                                                </a>
+                                            </div>
+                                            <div className="text-xs text-text-muted font-mono">{item.url}</div>
+                                            <div className="text-[11px] text-text-secondary">{item.desc}</div>
+                                        </div>
+
+                                        <div className="flex items-center gap-3">
+                                            {st ? (
+                                                <div className="flex items-center gap-2">
+                                                    <span className="text-xs font-mono text-text-muted">{st.latencyMs}ms</span>
+                                                    <span className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 ${
+                                                        st.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
+                                                    }`}>
+                                                        {st.ok ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
+                                                        {st.ok ? 'Healthy (200 OK)' : `Error (${st.status || 'Failed'})`}
+                                                    </span>
+                                                </div>
+                                            ) : (
+                                                <span className="text-xs text-text-muted">Testing...</span>
+                                            )}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
-            </div>
+            )}
+
+            {/* TAB 3: OpenClaw JSON Config */}
+            {mainTab === 'config' && (
+                <div className="space-y-6">
+                    <div className="bg-white rounded-3xl border border-[#E5E4E1] p-6 sm:p-8 shadow-sm space-y-6">
+                        <div className="flex items-center justify-between">
+                            <div>
+                                <h2 className="text-xl font-extrabold text-text-primary">OpenClaw One-Click Configuration</h2>
+                                <p className="text-xs text-text-muted mt-0.5">
+                                    Copy this JSON directly into your OpenClaw or Claude Desktop config.
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => copyText(openclawJsonConfig, 'config')}
+                                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-2"
+                            >
+                                {copiedField === 'config' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                                {copiedField === 'config' ? 'Copied to Clipboard!' : 'Copy JSON Config'}
+                            </button>
+                        </div>
+
+                        <pre className="p-5 bg-gray-900 text-emerald-400 font-mono text-xs rounded-2xl overflow-x-auto whitespace-pre-wrap">
+                            {openclawJsonConfig}
+                        </pre>
+
+                        <div className="p-4 bg-indigo-50 rounded-2xl border border-indigo-100 text-xs text-indigo-950 space-y-2">
+                            <div className="font-bold flex items-center gap-1.5">
+                                <Sparkles className="w-4 h-4 text-indigo-600" />
+                                How OpenClaw Auto-Discovers This Store:
+                            </div>
+                            <p>
+                                1. OpenClaw connects to <code className="font-bold font-mono">https://alit.togomol.com/api/mcp</code> using your Admin token.<br />
+                                2. It automatically pulls all 7 e-commerce tools into its runtime memory.<br />
+                                3. It loads the online SOP from <code className="font-bold font-mono">https://alit.togomol.com/openclaw/skill.md</code> to execute daily autonomous sourcing and SEO growth.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* TAB 4: Legacy REST API Simulator */}
+            {mainTab === 'rest' && (
+                <div className="space-y-6">
+                    <div className="bg-white rounded-3xl border border-[#E5E4E1] p-6 sm:p-8 shadow-sm space-y-6">
+                        <div>
+                            <h2 className="text-xl font-extrabold text-text-primary">REST API Payload Simulator</h2>
+                            <p className="text-xs text-text-muted mt-0.5">Test raw HTTP endpoints directly against the backend.</p>
+                        </div>
+
+                        <div className="flex gap-2 border-b border-gray-100 pb-3">
+                            {(['blogs', 'products', 'social'] as const).map(tab => (
+                                <button
+                                    key={tab}
+                                    type="button"
+                                    onClick={() => {
+                                        setActiveRestTab(tab);
+                                        setEndpoint(restTemplates[tab].endpoint);
+                                        setMethod(restTemplates[tab].method);
+                                        setPayload(restTemplates[tab].payload);
+                                    }}
+                                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold capitalize transition-all ${
+                                        activeRestTab === tab ? 'bg-primary-600 text-white' : 'bg-surface-bg text-text-secondary'
+                                    }`}
+                                >
+                                    {tab}
+                                </button>
+                            ))}
+                        </div>
+
+                        <div className="space-y-4">
+                            <div className="flex gap-2">
+                                <span className="px-3 py-2 bg-gray-100 rounded-xl text-xs font-mono font-bold">{method}</span>
+                                <input
+                                    type="text"
+                                    value={endpoint}
+                                    onChange={(e) => setEndpoint(e.target.value)}
+                                    className="flex-1 px-4 py-2 bg-surface-bg rounded-xl text-xs font-mono text-text-primary"
+                                />
+                            </div>
+
+                            <textarea
+                                rows={6}
+                                value={payload}
+                                onChange={(e) => setPayload(e.target.value)}
+                                className="w-full p-4 bg-gray-900 text-emerald-400 font-mono text-xs rounded-2xl"
+                            />
+
+                            <button
+                                type="button"
+                                onClick={runRestSimulation}
+                                disabled={restLoading}
+                                className="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs rounded-xl"
+                            >
+                                {restLoading ? 'Sending...' : 'Send REST Request'}
+                            </button>
+                        </div>
+                    </div>
+
+                    {restResponse && (
+                        <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
+                            <pre className="p-4 bg-gray-900 text-gray-100 rounded-xl text-xs font-mono whitespace-pre-wrap">
+                                {JSON.stringify(restResponse, null, 2)}
+                            </pre>
+                        </div>
+                    )}
+                </div>
+            )}
         </div>
     );
 }

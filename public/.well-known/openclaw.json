@@ -1,0 +1,24 @@
+{
+  "schema_version": "v1",
+  "name_for_model": "autolitterbox_autopilot",
+  "name_for_human": "AutoLitterBox Pro Autopilot",
+  "description_for_model": "Autonomous E-commerce Operations plugin for AutoLitterBox Pro. Manage orders, 1-click dropshipping sourcing via CJ, maintain 300 active US products, publish SEO blogs, and trigger IndexNow.",
+  "description_for_human": "Automated e-commerce management and SEO growth suite for AutoLitterBox Pro.",
+  "auth": {
+    "type": "bearer",
+    "instructions": "Enter your ADMIN_PASSWORD"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://alit.togomol.com/openclaw/openapi.json"
+  },
+  "mcp": {
+    "type": "http",
+    "endpoint": "https://alit.togomol.com/api/mcp"
+  },
+  "skill": {
+    "url": "https://alit.togomol.com/openclaw/skill.md"
+  },
+  "logo_url": "https://alit.togomol.com/images/icon.png",
+  "contact_email": "admin@togomol.com"
+}

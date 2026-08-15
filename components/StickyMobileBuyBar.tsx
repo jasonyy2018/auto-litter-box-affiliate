@@ -60,8 +60,10 @@ export default function StickyMobileBuyBar({
                     <BuyButton
                         productSlug={productSlug}
                         productName={productName}
+                        price={price}
+                        image={image}
                         size="sm"
-                        label="Buy Now"
+                        label="Add to Cart"
                         className="py-2.5 px-4 text-xs font-bold shadow-md rounded-xl"
                     />
                 </div>

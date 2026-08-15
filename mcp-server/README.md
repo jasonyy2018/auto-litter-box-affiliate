@@ -1,66 +1,45 @@
-# AutoLitterBox Pro — OpenClaw MCP Server 配置指南 (Ubuntu / Linux / 跨平台)
+# AutoLitterBox Pro — OpenClaw MCP Server & Skills 配置指南
 
-本 MCP Server 支持托管运行在 **Ubuntu Linux 服务器、个人电脑或远程环境**，全权自动化运营 `https://alit.togomol.com`。
+本套件支持通过 **OpenClaw CLI、MCP JSON-RPC 与 GitHub 仓库** 直接一键安装并托管 `https://alit.togomol.com`。
 
 ---
 
-## 🚀 方式一：Ubuntu Linux 服务器环境配置
+## 🚀 1. OpenClaw CLI 一键安装 Skill（两种标准语法）
 
-假设您的项目部署在 Ubuntu 目录（例如 `/var/www/auto-litter-box-affiliate` 或 `/home/ubuntu/auto-litter-box-affiliate`）：
+OpenClaw CLI 规范要求使用 `openclaw skills install <source>`（注意是复数 `skills`）：
 
-### 1. 配置文件（`openclaw.json` 或 `claude_desktop_config.json`）
+### 选项 A：本地目录安装（在项目根目录或 Ubuntu 服务器上）
+```bash
+openclaw skills install ./skills/ecommerce-autopilot
+```
+或使用绝对路径：
+```bash
+openclaw skills install /var/www/auto-litter-box-affiliate/skills/ecommerce-autopilot
+```
+
+### 选项 B：Git 远程仓库直接安装（任意机器上）
+```bash
+openclaw skills install git:jasonyy2018/auto-litter-box-affiliate
+```
+
+---
+
+## 🔌 2. OpenClaw MCP Server 配置（工具层）
+
+在您的 `openclaw.json`（或 `~/.openclaw/config.json`）中添加 MCP 原生端点：
 
 ```json
 {
   "mcpServers": {
     "autolitterbox": {
-      "command": "npx",
-      "args": [
-        "ts-node",
-        "/var/www/auto-litter-box-affiliate/mcp-server/src/server.ts"
-      ],
-      "env": {
-        "STORE_BASE_URL": "https://alit.togomol.com",
-        "ADMIN_PASSWORD": "admin123"
+      "url": "https://alit.togomol.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer admin123"
       }
     }
   }
 }
 ```
-
-> 💡 **提示**：若您的 Ubuntu 部署目录是 `/home/ubuntu/...`，只需将路径替换为 `/home/ubuntu/auto-litter-box-affiliate/mcp-server/src/server.ts` 即可。
-
----
-
-## 🚀 方式二：远程运行模式（OpenClaw 在您本地，网站在 Ubuntu）
-
-由于 MCP Server 内部是通过标准 HTTPS 请求与线上站点 `https://alit.togomol.com` 交互：
-
-```json
-{
-  "mcpServers": {
-    "autolitterbox": {
-      "command": "npx",
-      "args": [
-        "ts-node",
-        "./mcp-server/src/server.ts"
-      ],
-      "env": {
-        "STORE_BASE_URL": "https://alit.togomol.com",
-        "ADMIN_PASSWORD": "admin123"
-      }
-    }
-  }
-}
-```
-
----
-
-## 🚀 方式三：OpenClaw 直接加载 OpenAPI 规范（免 MCP 服务进程）
-
-如果您使用的 OpenClaw 客户端支持直接挂载 OpenAPI：
-- OpenAPI 规范在线地址：`https://alit.togomol.com/openclaw/openapi.json`
-- 认证方式：`Bearer <ADMIN_PASSWORD>`（默认 `admin123`）
 
 ---
 
@@ -73,10 +52,3 @@
 5. `autolitter_maintain_300_products`: 自动巡检失效商品，补足 300 款美区商品。
 6. `autolitter_publish_seo_article`: 自动创作深度 SEO 博客并发布。
 7. `autolitter_push_indexnow`: 向搜索引擎（IndexNow）秒级推送收录。
-
----
-
-## 🧠 OpenClaw Skill 挂载位置
-
-将项目中的 `skills/ecommerce-autopilot/SKILL.md` 文件放置在 OpenClaw 的技能目录下：
-- **Ubuntu 路径**：`~/.openclaw/skills/ecommerce-autopilot/SKILL.md`

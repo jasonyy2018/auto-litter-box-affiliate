@@ -131,7 +131,14 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
             </div>
 
             <div className="flex flex-wrap gap-5 items-center">
-              <BuyButton productSlug={product.slug} productName={product.name} className="px-[48px] py-[20px] text-[18px] font-bold rounded-[16px] shadow-xl" />
+              <BuyButton
+                productSlug={product.slug}
+                productName={product.name}
+                price={product.price}
+                image={product.image}
+                className="px-10 py-5 text-lg font-bold rounded-2xl shadow-xl"
+                showTrustBadges={true}
+              />
               <PriceAlertTrigger productName={product.name} productSlug={product.slug} price={product.price} />
               <Link
                 href="#full-review"
@@ -302,25 +309,30 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {/* Final CTA Section */}
-      <section className="py-[80px] px-6 lg:px-20 bg-[#3D8A5A] text-center text-white">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-[40px] font-bold mb-6 leading-tight">Ready to Upgrade Your Cat's Care?</h2>
-          <p className="text-[18px] text-[#C8F0D8] mb-12 font-medium">Experience the convenience of the {product.name} with our exclusive affiliate offer.</p>
-          <div className="flex flex-wrap justify-center gap-6">
-            <Link
-              href={product.affiliateUrl}
-              className="px-12 py-5 bg-white text-[#3D8A5A] font-bold rounded-[16px] shadow-xl hover:shadow-2xl transition-all active:scale-95"
-            >
-              Buy {product.name} Now
-            </Link>
+      <section className="py-[80px] px-6 lg:px-20 bg-gradient-to-r from-emerald-900 via-primary-950 to-slate-900 text-center text-white">
+        <div className="max-w-3xl mx-auto space-y-6">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Ready to Upgrade Your Cat&apos;s Daily Care?</h2>
+          <p className="text-base sm:text-lg text-emerald-200 font-medium">
+            Get the {product.name} with Free 1-3 Day US Express Shipping, 30-day in-home trial, and full manufacturer warranty.
+          </p>
+          <div className="flex flex-wrap justify-center items-center gap-4 pt-4">
+            <BuyButton
+              productSlug={product.slug}
+              productName={product.name}
+              price={product.price}
+              image={product.image}
+              label={`Add ${product.name} to Cart — $${product.price.toFixed(2)}`}
+              className="px-10 py-4 bg-white text-primary-800 hover:bg-gray-100 text-base font-extrabold rounded-2xl shadow-2xl"
+              showTrustBadges={false}
+            />
             <Link
               href="/compare"
-              className="px-12 py-5 bg-[#2D6A44] text-white font-bold rounded-[16px] transition-all border border-[#C8F0D8] active:scale-95"
+              className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-extrabold text-sm rounded-2xl transition-all border border-white/20"
             >
               Compare Other Models
             </Link>
           </div>
-          <p className="mt-10 text-[12px] opacity-70">Checked daily for the best available prices.</p>
+          <p className="text-xs text-slate-400">100% Secure 256-Bit SSL Checkout | PayPal Buyer Protection</p>
         </div>
       </section>
 

@@ -1,70 +1,44 @@
-// Affiliate link configuration and utilities
+// AutoLitterBox Pro — E-Commerce Direct Store & Partner Tracking
 
 export const affiliateConfig = {
-  amazon: {
-    tag: 'jyu0e-20',
-    baseUrl: 'https://www.amazon.com/dp/',
-  },
   tracking: {
     enabled: true,
     utmSource: 'autolitterboxpro',
-    utmMedium: 'affiliate',
+    utmMedium: 'direct',
   },
 };
 
 export interface AffiliateLink {
   url: string;
-  platform: 'amazon' | 'direct' | 'other';
+  platform: 'direct' | 'partner';
   productId: string;
   productName: string;
 }
 
 /**
- * Generate an Amazon affiliate link with proper tracking
- */
-export function generateAmazonLink(asin: string, campaignName?: string): string {
-  const { tag, baseUrl } = affiliateConfig.amazon;
-  let url = `${baseUrl}${asin}?tag=${tag}`;
-
-  if (campaignName) {
-    url += `&linkCode=ll1&camp=1789&creative=9325&ascsubtag=${campaignName}`;
-  }
-
-  return url;
-}
-
-/**
- * Add UTM parameters to any affiliate link
+ * Add UTM parameters to any store link
  */
 export function addUtmParams(url: string, campaign: string): string {
   const { utmSource, utmMedium } = affiliateConfig.tracking;
   const separator = url.includes('?') ? '&' : '?';
-
   return `${url}${separator}utm_source=${utmSource}&utm_medium=${utmMedium}&utm_campaign=${campaign}`;
 }
 
 /**
- * Track affiliate link click (placeholder for analytics integration)
+ * Track store & referral click
  */
 export function trackAffiliateClick(link: AffiliateLink): void {
   if (typeof window !== 'undefined' && affiliateConfig.tracking.enabled) {
-    // Google Analytics 4 event
     if (typeof gtag !== 'undefined') {
-      gtag('event', 'affiliate_click', {
-        event_category: 'affiliate',
+      gtag('event', 'product_click', {
+        event_category: 'ecommerce',
         event_label: link.productName,
         platform: link.platform,
         product_id: link.productId,
       });
     }
 
-    // Matomo tracking
-    if (typeof _paq !== 'undefined') {
-      _paq.push(['trackEvent', 'Affiliate', 'Click', link.productName]);
-    }
-
-    // Console log for development
-    console.log('Affiliate click tracked:', {
+    console.log('Store product click tracked:', {
       product: link.productName,
       platform: link.platform,
       url: link.url,
@@ -73,54 +47,47 @@ export function trackAffiliateClick(link: AffiliateLink): void {
 }
 
 /**
- * Affiliate disclosure text
+ * Direct Store disclosures
  */
 export const affiliateDisclosure = {
-  short: 'As an Amazon Associate and affiliate partner, we earn from qualifying purchases.',
-  full: `Disclosure: AutoLitterBox Pro is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. This helps us continue to provide free, helpful content for cat owners. We only recommend products we believe in and have thoroughly researched.`,
-  ftc: `This post contains affiliate links. As an Amazon Associate and partner of other affiliate programs, we earn from qualifying purchases. This means if you click on a link and make a purchase, we may receive a small commission at no additional cost to you. The opinions expressed here are our own and we only recommend products we personally use or believe will add value for our readers.`,
+  short: 'All products are shipped directly from certified US warehouses with 100% satisfaction guarantee.',
+  full: `AutoLitterBox Pro is an independent smart pet technology store and review platform. Products are shipped directly from our US fulfillment warehouses with free express shipping on orders over $49.`,
+  ftc: `AutoLitterBox Pro provides curated smart pet solutions. All orders are processed securely with 256-bit SSL encryption and backed by our 30-day money-back guarantee.`,
 };
 
 /**
- * Product affiliate links mapping
+ * Product Direct Store links mapping
  */
 export const productAffiliateLinks: Record<string, {
-  amazon?: string;
   direct?: string;
-  other?: string;
 }> = {
   'litter-robot-4': {
-    amazon: generateAmazonLink('B0BK2MTW2Q', 'lr4-review'),
-    direct: 'https://www.litter-robot.com/litter-robot-4.html?ref=autolitterboxpro',
+    direct: '/shop',
   },
   'petkit-pura-max': {
-    amazon: generateAmazonLink('B09QKGZZ2K', 'petkit-review'),
-    direct: 'https://www.petkit.com/products/pura-max?ref=autolitterboxpro',
+    direct: '/shop',
   },
   'catlink-scooper': {
-    amazon: generateAmazonLink('B08YNZQM2K', 'catlink-review'),
-    direct: 'https://www.catlink.co/products/catlink-scooper-standard-pro?ref=autolitterboxpro',
+    direct: '/shop',
   },
 };
 
 /**
- * Get affiliate link for a product
+ * Get direct store link for a product
  */
 export function getAffiliateLink(
   productSlug: string,
-  preferredPlatform: 'amazon' | 'direct' = 'amazon'
-): string | undefined {
+  preferredPlatform: 'direct' = 'direct'
+): string {
   const links = productAffiliateLinks[productSlug];
-  if (!links) return undefined;
-
-  return links[preferredPlatform] || links.amazon || links.direct;
+  return links?.direct || `/shop`;
 }
 
 /**
- * Get all affiliate links for a product
+ * Get all store links for a product
  */
 export function getAllAffiliateLinks(productSlug: string) {
-  return productAffiliateLinks[productSlug] || {};
+  return productAffiliateLinks[productSlug] || { direct: '/shop' };
 }
 
 // Declare gtag and _paq for TypeScript

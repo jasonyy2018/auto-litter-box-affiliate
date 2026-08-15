@@ -503,40 +503,50 @@ export default function OpenClawTester() {
                             {openclawJsonConfig}
                         </pre>
 
-                        {/* ClawHub CLI 1-Line Install */}
+                        {/* OpenClaw CLI Skills Install */}
                         <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200/80 space-y-3">
                             <div className="flex items-center justify-between">
                                 <div className="font-extrabold text-sm text-purple-950 flex items-center gap-2">
-                                    <span>📦</span> ClawHub Package 1-Line CLI Install
+                                    <span>📦</span> OpenClaw CLI Skill Installation (Official Syntax)
                                 </div>
                                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-purple-200 text-purple-900 rounded-md">
-                                    ClawHub Official Spec
+                                    openclaw skills install
                                 </span>
                             </div>
                             <p className="text-xs text-purple-800">
-                                Run this command in your terminal to automatically install the MCP tools and Skill into OpenClaw:
+                                OpenClaw CLI installs skills from a <strong>local directory</strong> or <strong>Git repository</strong>:
                             </p>
-                            <div className="flex items-center justify-between p-3 bg-gray-900 text-emerald-400 rounded-xl font-mono text-xs">
-                                <code>clawhub install https://alit.togomol.com</code>
-                                <button
-                                    type="button"
-                                    onClick={() => copyText('clawhub install https://alit.togomol.com', 'clawhub')}
-                                    className="ml-3 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white rounded-lg text-[11px] font-sans font-bold flex items-center gap-1 shrink-0"
-                                >
-                                    {copiedField === 'clawhub' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                                    {copiedField === 'clawhub' ? 'Copied' : 'Copy'}
-                                </button>
+                            
+                            {/* Option 1: Local path */}
+                            <div className="space-y-1">
+                                <span className="text-[11px] font-bold text-purple-900">Option A: Local Directory (in project root or server):</span>
+                                <div className="flex items-center justify-between p-3 bg-gray-900 text-emerald-400 rounded-xl font-mono text-xs">
+                                    <code>openclaw skills install ./skills/ecommerce-autopilot</code>
+                                    <button
+                                        type="button"
+                                        onClick={() => copyText('openclaw skills install ./skills/ecommerce-autopilot', 'openclaw_local')}
+                                        className="ml-3 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white rounded-lg text-[11px] font-sans font-bold flex items-center gap-1 shrink-0"
+                                    >
+                                        {copiedField === 'openclaw_local' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                                        {copiedField === 'openclaw_local' ? 'Copied' : 'Copy'}
+                                    </button>
+                                </div>
                             </div>
-                            <div className="flex items-center justify-between p-3 bg-gray-900 text-emerald-400 rounded-xl font-mono text-xs">
-                                <code>openclaw skill install https://alit.togomol.com</code>
-                                <button
-                                    type="button"
-                                    onClick={() => copyText('openclaw skill install https://alit.togomol.com', 'openclaw_cmd')}
-                                    className="ml-3 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white rounded-lg text-[11px] font-sans font-bold flex items-center gap-1 shrink-0"
-                                >
-                                    {copiedField === 'openclaw_cmd' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                                    {copiedField === 'openclaw_cmd' ? 'Copied' : 'Copy'}
-                                </button>
+
+                            {/* Option 2: Git repository */}
+                            <div className="space-y-1">
+                                <span className="text-[11px] font-bold text-purple-900">Option B: Remote Git Repository (from any machine):</span>
+                                <div className="flex items-center justify-between p-3 bg-gray-900 text-emerald-400 rounded-xl font-mono text-xs">
+                                    <code>openclaw skills install git:jasonyy2018/auto-litter-box-affiliate</code>
+                                    <button
+                                        type="button"
+                                        onClick={() => copyText('openclaw skills install git:jasonyy2018/auto-litter-box-affiliate', 'openclaw_git')}
+                                        className="ml-3 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white rounded-lg text-[11px] font-sans font-bold flex items-center gap-1 shrink-0"
+                                    >
+                                        {copiedField === 'openclaw_git' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                                        {copiedField === 'openclaw_git' ? 'Copied' : 'Copy'}
+                                    </button>
+                                </div>
                             </div>
                         </div>
 

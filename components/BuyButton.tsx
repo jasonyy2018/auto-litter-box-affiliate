@@ -1,77 +1,90 @@
 'use client';
 
-import { ExternalLink, ShoppingCart, ShieldCheck } from 'lucide-react';
-import { getAffiliateLink, trackAffiliateClick } from '@/lib/affiliate';
+import React, { useState } from 'react';
+import { ShoppingBag, Check, Zap, Truck, ShieldCheck } from 'lucide-react';
+import { useCart } from '@/lib/CartContext';
 
 interface BuyButtonProps {
   productSlug: string;
   productName: string;
+  price?: number;
+  image?: string;
   label?: string;
   size?: 'sm' | 'md' | 'lg';
-  platform?: 'amazon' | 'direct';
   className?: string;
+  showTrustBadges?: boolean;
 }
 
 export default function BuyButton({
   productSlug,
   productName,
+  price = 199.99,
+  image = '',
   label,
   size = 'md',
-  platform = 'amazon',
   className = '',
+  showTrustBadges = false,
 }: BuyButtonProps) {
-  const affiliateUrl = getAffiliateLink(productSlug, platform);
-
-  const defaultLabel = platform === 'amazon'
-    ? 'Check Price on Amazon'
-    : 'Buy Direct';
+  const { addToCart } = useCart();
+  const [added, setAdded] = useState(false);
 
   const sizeClasses = {
-    sm: 'px-4 py-2 text-sm',
-    md: 'px-6 py-3 text-base',
-    lg: 'px-8 py-4 text-lg',
+    sm: 'px-4 py-2 text-xs',
+    md: 'px-6 py-3.5 text-sm',
+    lg: 'px-8 py-4.5 text-base',
   };
 
-  const handleClick = () => {
-    trackAffiliateClick({
-      url: affiliateUrl || '',
-      platform,
-      productId: productSlug,
-      productName,
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    addToCart({
+      id: `shop-${productSlug}`,
+      slug: productSlug,
+      name: productName,
+      price: price,
+      image: image || 'https://images.unsplash.com/photo-1585692181606-4e3c8d7b5c3a?w=400',
     });
-  };
 
-  if (!affiliateUrl) {
-    return null;
-  }
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2500);
+  };
 
   return (
-    <div className="flex flex-col items-center">
-      <a
-        href={affiliateUrl}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        onClick={handleClick}
+    <div className="flex flex-col items-center gap-2 w-full sm:w-auto">
+      <button
+        type="button"
+        onClick={handleAddToCart}
         className={`
-          inline-flex items-center justify-center gap-2
+          w-full sm:w-auto inline-flex items-center justify-center gap-2.5
           ${sizeClasses[size]}
-          font-semibold rounded-xl text-white
-          bg-gradient-to-r from-orange-500 to-red-500
-          hover:from-orange-600 hover:to-red-600
-          transition-all duration-200
-          shadow-lg hover:shadow-xl
-          transform hover:-translate-y-0.5
+          font-extrabold rounded-2xl text-white
+          bg-primary-600 hover:bg-primary-500 active:scale-95
+          shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer
           ${className}
         `}
       >
-        <ShoppingCart className="w-5 h-5" />
-        <span>{label || defaultLabel}</span>
-        <ExternalLink className="w-4 h-4" />
-      </a>
-      {(size === 'md' || size === 'lg') && (
-        <div className="flex items-center gap-1 mt-1 text-[10px] text-gray-400">
-          <ShieldCheck className="w-3 h-3" />
-          <span>Price Verified</span>
+        {added ? (
+          <>
+            <Check className="w-5 h-5 text-amber-300 animate-bounce-in" />
+            <span>Added to Cart!</span>
+          </>
+        ) : (
+          <>
+            <ShoppingBag className="w-5 h-5 text-white shrink-0" />
+            <span>{label || `Add to Cart — $${price.toFixed(2)}`}</span>
+          </>
+        )}
+      </button>
+
+      {showTrustBadges && (
+        <div className="flex items-center gap-4 text-[11px] font-semibold text-text-muted mt-1">
+          <span className="flex items-center gap-1">
+            <Truck className="w-3.5 h-3.5 text-emerald-600" /> Free US Shipping
+          </span>
+          <span className="flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-primary-600" /> 30-Day Guarantee
+          </span>
         </div>
       )}
     </div>

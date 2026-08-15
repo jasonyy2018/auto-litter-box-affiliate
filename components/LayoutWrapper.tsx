@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import Header from './Header';
 import Footer from './Footer';
 import CartDrawer from './CartDrawer';
+import AiChatWidget from './AiChatWidget';
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
@@ -20,6 +21,7 @@ export default function LayoutWrapper({ children }: { children: React.ReactNode 
             <main className="grow">{children}</main>
             <Footer />
             <CartDrawer />
+            <AiChatWidget />
         </div>
     );
 }

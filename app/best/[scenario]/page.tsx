@@ -10,6 +10,7 @@ import {
 import { products } from '@/lib/products';
 import { generateBreadcrumbSchema, generateFAQSchema, siteConfig } from '@/lib/seo';
 import ComparisonTable from '@/components/ComparisonTable';
+import BuyButton from '@/components/BuyButton';
 
 interface ScenarioData {
     title: string;
@@ -276,22 +277,22 @@ export default async function ScenarioPage({ params }: { params: Promise<{ scena
                             </div>
 
                             <div className="flex flex-wrap items-center gap-4 pt-4">
+                                <BuyButton
+                                    productSlug={winner.slug}
+                                    productName={winner.name}
+                                    price={winner.price}
+                                    image={winner.image}
+                                    label={`Add to Cart — $${winner.price.toFixed(2)}`}
+                                    className="px-8 py-4 text-sm font-extrabold rounded-xl shadow-lg"
+                                    showTrustBadges={false}
+                                />
                                 <Link
                                     href={`/reviews/${winner.slug}`}
-                                    className="px-7 py-4 bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center gap-2 active:scale-95"
+                                    className="px-6 py-4 bg-white border border-[#D1D0CD] hover:bg-gray-50 text-text-primary font-bold text-sm rounded-xl transition-all flex items-center gap-2"
                                 >
                                     Read In-Depth Review
                                     <ArrowRight className="w-4 h-4" />
                                 </Link>
-                                <a
-                                    href={winner.affiliateUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="px-7 py-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl transition-all flex items-center gap-2 active:scale-95"
-                                >
-                                    View Official Deal
-                                    <ArrowUpRight className="w-4 h-4" />
-                                </a>
                             </div>
                         </div>
                     </div>

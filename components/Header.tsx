@@ -2,74 +2,143 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Cat, Menu, X, ShoppingBag, User } from 'lucide-react';
+import { Cat, Menu, X, ShoppingBag, User, Sparkles, ChevronDown, ShieldCheck, Truck, Percent } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
 import { useSession, signOut } from 'next-auth/react';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+    const [isScenarioOpen, setIsScenarioOpen] = useState(false);
     const { itemCount, toggleCart } = useCart();
     const { data: session } = useSession();
 
-    const navItems = [
-        { label: 'Top Picks', href: '/best' },
-        { label: 'Compare', href: '/compare' },
-        { label: 'Quiz ✨', href: '/quiz' },
-        { label: 'Shop', href: '/shop' },
-        { label: 'Guides', href: '/guides/how-to-choose' },
-        { label: 'Blog', href: '/blog' },
+    const scenarios = [
+        { label: 'Multi-Cat Homes', href: '/best/for-multiple-cats', desc: 'Heavy-duty 2+ cat capacity' },
+        { label: 'Large Cats (Maine Coons)', href: '/best/for-large-cats', desc: 'Extra wide opening up to 25 lbs' },
+        { label: 'Small Apartments & Studio', href: '/best/for-small-apartments', desc: 'Whisper-quiet & active carbon seal' },
+        { label: 'Budget-Friendly Under $199', href: '/best/budget-friendly', desc: 'Best value self-cleaning tech' },
+        { label: 'Full Health Monitoring', href: '/best/self-cleaning', desc: 'Weight tracking & health apps' },
     ];
 
     return (
-        <header className="sticky top-0 z-50 bg-white border-b border-[#E5E4E1] shadow-sm font-sans">
-            {/* ALitter Top Announcement Bar */}
-            <div className="bg-slate-900 text-white text-[12px] py-1.5 px-4 text-center border-b border-slate-800">
+        <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E5E4E1] shadow-xs font-sans">
+            {/* Top Announcement Bar */}
+            <div className="bg-slate-950 text-white text-[12px] py-2 px-4 border-b border-slate-800">
                 <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                    <span className="hidden md:inline font-medium text-slate-300">
-                        🐾 <strong className="text-amber-400">ALitter Guarantee:</strong> Free 1-3 Day Express Shipping on Orders $49+
-                    </span>
-                    <span className="mx-auto md:mx-0 font-semibold tracking-wide">
-                        ⚡ Use Code <strong className="text-primary-400 font-extrabold underline underline-offset-2">ALITTER35</strong> for 35% OFF Autoship & Supplies
-                    </span>
+                    <div className="hidden sm:flex items-center gap-2 text-slate-300 font-medium">
+                        <Truck className="w-3.5 h-3.5 text-emerald-400" />
+                        <span><strong>🇺🇸 US Warehouse:</strong> Free 1-3 Day Express Shipping on Orders $49+</span>
+                    </div>
+                    <div className="mx-auto sm:mx-0 flex items-center gap-2 font-semibold text-amber-300">
+                        <Percent className="w-3.5 h-3.5" />
+                        <span>Use Code <span className="bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded font-mono font-bold">SMARTCAT15</span> for $15 OFF</span>
+                    </div>
+                    <div className="hidden lg:flex items-center gap-2 text-slate-400 text-[11px]">
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>30-Day Risk-Free In-Home Trial</span>
+                    </div>
                 </div>
             </div>
 
-            <nav className="max-w-7xl mx-auto px-6 lg:px-20">
-                <div className="flex justify-between items-center h-[80px]">
+            <nav className="max-w-7xl mx-auto px-6 lg:px-12">
+                <div className="flex justify-between items-center h-[76px]">
                     {/* Logo */}
-                    <Link href="/" className="flex items-center gap-[10px] group">
-                        <div className="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center transition-transform group-hover:scale-105">
+                    <Link href="/" className="flex items-center gap-2.5 group">
+                        <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm">
                             <Cat className="w-5 h-5 text-white" />
                         </div>
-                        <span className="font-bold text-[24px] text-text-primary tracking-tight">
-                            Auto<span className="text-primary-600">Litter</span>
-                        </span>
+                        <div className="flex flex-col">
+                            <span className="font-extrabold text-[22px] text-text-primary tracking-tight leading-none">
+                                Auto<span className="text-primary-600">Litter</span>
+                            </span>
+                            <span className="text-[9px] font-bold tracking-widest text-text-muted uppercase mt-0.5">Pro Pet Tech</span>
+                        </div>
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden lg:flex items-center gap-[32px]">
-                        {navItems.map((item) => (
-                            <Link
-                                key={item.label}
-                                href={item.href}
-                                className="text-text-secondary hover:text-primary-600 font-semibold text-[15px] transition-colors"
+                    <div className="hidden lg:flex items-center gap-7">
+                        <Link
+                            href="/shop"
+                            className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors"
+                        >
+                            Shop Catalog
+                        </Link>
+
+                        {/* Scenario Dropdown */}
+                        <div
+                            className="relative"
+                            onMouseEnter={() => setIsScenarioOpen(true)}
+                            onMouseLeave={() => setIsScenarioOpen(false)}
+                        >
+                            <button
+                                type="button"
+                                className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors flex items-center gap-1 py-2"
                             >
-                                {item.label}
-                            </Link>
-                        ))}
+                                Best by Scenario
+                                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isScenarioOpen ? 'rotate-180 text-primary-600' : ''}`} />
+                            </button>
+
+                            {isScenarioOpen && (
+                                <div className="absolute top-full left-0 w-72 bg-white rounded-2xl border border-[#E5E4E1] shadow-xl p-2.5 space-y-1 animate-fade-in z-50">
+                                    {scenarios.map((sc) => (
+                                        <Link
+                                            key={sc.label}
+                                            href={sc.href}
+                                            className="block p-2.5 rounded-xl hover:bg-surface-bg transition-colors"
+                                            onClick={() => setIsScenarioOpen(false)}
+                                        >
+                                            <p className="text-xs font-bold text-text-primary">{sc.label}</p>
+                                            <p className="text-[11px] text-text-muted mt-0.5">{sc.desc}</p>
+                                        </Link>
+                                    ))}
+                                    <div className="border-t border-gray-100 pt-1.5 mt-1">
+                                        <Link
+                                            href="/compare"
+                                            className="block p-2 text-center text-xs font-bold text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
+                                            onClick={() => setIsScenarioOpen(false)}
+                                        >
+                                            Compare All 15+ Models →
+                                        </Link>
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+
+                        <Link
+                            href="/quiz"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500/10 to-primary-600/10 border border-amber-500/20 text-amber-900 rounded-full font-extrabold text-[13px] hover:scale-105 transition-transform shadow-2xs"
+                        >
+                            <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
+                            30s Cat Quiz ✨
+                        </Link>
+
+                        <Link
+                            href="/best"
+                            className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors"
+                        >
+                            Lab Reviews
+                        </Link>
+
+                        <Link
+                            href="/blog"
+                            className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors"
+                        >
+                            Guides & Tips
+                        </Link>
                     </div>
 
-                    {/* Cart & CTA */}
-                    <div className="hidden lg:flex items-center gap-4">
+                    {/* Cart & Actions */}
+                    <div className="flex items-center gap-3">
                         <button
                             onClick={toggleCart}
-                            className="relative p-2.5 text-text-secondary hover:text-primary-600 transition-colors"
+                            className="relative p-2.5 bg-surface-bg hover:bg-gray-200 text-text-primary rounded-xl transition-all flex items-center gap-2 border border-[#E5E4E1]/80 shadow-xs"
                             aria-label="Shopping cart"
                         >
-                            <ShoppingBag className="w-6 h-6" />
+                            <ShoppingBag className="w-5 h-5 text-primary-700" />
+                            <span className="hidden sm:inline text-xs font-extrabold">Cart</span>
                             {itemCount > 0 && (
-                                <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-bounce-in">
+                                <span className="w-5 h-5 bg-[#E60023] text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-bounce-in">
                                     {itemCount > 99 ? '99+' : itemCount}
                                 </span>
                             )}
@@ -79,25 +148,28 @@ const Header = () => {
                             <div className="relative">
                                 <button
                                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                                    className="p-2.5 text-text-secondary hover:text-primary-600 transition-colors flex items-center gap-2"
+                                    className="p-2 text-text-secondary hover:text-primary-600 transition-colors flex items-center gap-1.5"
                                     aria-label="User menu"
                                 >
-                                    <User className="w-6 h-6" />
-                                    <span className="text-sm font-semibold max-w-[100px] truncate">{session.user?.name || session.user?.email?.split('@')[0]}</span>
+                                    <User className="w-5 h-5" />
+                                    <span className="hidden sm:inline text-xs font-bold max-w-[80px] truncate">{session.user?.name || 'Account'}</span>
                                 </button>
                                 {isUserMenuOpen && (
-                                    <div className="absolute right-0 mt-2 w-48 bg-white border border-[#E5E4E1] rounded-xl shadow-lg py-2">
-                                        <Link href="/dashboard" className="block px-4 py-2 text-sm text-text-secondary hover:bg-surface-bg hover:text-primary-600" onClick={() => setIsUserMenuOpen(false)}>
-                                            My Dashboard
+                                    <div className="absolute right-0 mt-2 w-48 bg-white border border-[#E5E4E1] rounded-2xl shadow-xl py-2 z-50">
+                                        <Link href="/dashboard" className="block px-4 py-2 text-xs font-semibold text-text-secondary hover:bg-surface-bg hover:text-primary-600" onClick={() => setIsUserMenuOpen(false)}>
+                                            My Orders
+                                        </Link>
+                                        <Link href="/shop/affiliate/dashboard" className="block px-4 py-2 text-xs font-semibold text-text-secondary hover:bg-surface-bg hover:text-primary-600" onClick={() => setIsUserMenuOpen(false)}>
+                                            Affiliate Hub 💰
                                         </Link>
                                         {session.user?.role === 'ADMIN' && (
-                                            <Link href="/admin/products" className="block px-4 py-2 text-sm text-text-secondary hover:bg-surface-bg hover:text-primary-600" onClick={() => setIsUserMenuOpen(false)}>
-                                                Admin Dashboard
+                                            <Link href="/admin/products" className="block px-4 py-2 text-xs font-bold text-indigo-600 hover:bg-indigo-50" onClick={() => setIsUserMenuOpen(false)}>
+                                                Admin Dashboard ⚡
                                             </Link>
                                         )}
                                         <button
                                             onClick={() => signOut()}
-                                            className="w-full text-left block px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+                                            className="w-full text-left block px-4 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors border-t border-gray-100 mt-1"
                                         >
                                             Log Out
                                         </button>
@@ -106,37 +178,17 @@ const Header = () => {
                             </div>
                         ) : (
                             <Link
-                                href="/login"
-                                className="inline-flex items-center justify-center px-[24px] py-[10px] text-[15px] font-bold rounded-[12px] text-primary-600 bg-white border-2 border-primary-600 hover:bg-primary-50 transition-all active:scale-95 ml-2"
+                                href="/auth/signin"
+                                className="hidden sm:inline-flex text-xs font-bold text-text-secondary hover:text-primary-600 px-3 py-2 rounded-xl"
                             >
-                                Log In
+                                Sign In
                             </Link>
                         )}
-                        <Link
-                            href="/shop"
-                            className="inline-flex items-center justify-center px-[24px] py-[12px] text-[15px] font-bold rounded-[12px] text-white bg-primary-600 hover:bg-[#2D6A44] transition-all shadow-md hover:shadow-lg active:scale-95 ml-1"
-                        >
-                            Visit Shop
-                        </Link>
-                    </div>
 
-                    {/* Mobile: Cart + Menu */}
-                    <div className="lg:hidden flex items-center gap-2">
-                        <button
-                            onClick={toggleCart}
-                            className="relative p-2 text-text-secondary hover:text-primary-600 transition-colors"
-                            aria-label="Shopping cart"
-                        >
-                            <ShoppingBag className="w-5 h-5" />
-                            {itemCount > 0 && (
-                                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-red-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
-                                    {itemCount > 99 ? '99+' : itemCount}
-                                </span>
-                            )}
-                        </button>
+                        {/* Mobile Menu Button */}
                         <button
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            className="p-2 text-text-secondary hover:text-primary-600 transition-colors"
+                            className="lg:hidden p-2 text-text-primary hover:bg-surface-bg rounded-xl"
                             aria-label="Toggle menu"
                         >
                             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -144,62 +196,35 @@ const Header = () => {
                     </div>
                 </div>
 
-                {/* Mobile Navigation */}
+                {/* Mobile Dropdown Menu */}
                 {isMenuOpen && (
-                    <div className="lg:hidden py-8 border-t border-gray-100 pb-10">
-                        <div className="flex flex-col gap-6">
-                            {navItems.map((item) => (
-                                <Link
-                                    key={item.label}
-                                    href={item.href}
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="text-text-secondary hover:text-primary-600 font-medium text-lg transition-colors"
-                                >
-                                    {item.label}
+                    <div className="lg:hidden py-4 border-t border-[#E5E4E1] space-y-2 animate-fade-in">
+                        <Link href="/shop" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
+                            🛍️ Shop Catalog
+                        </Link>
+                        <Link href="/quiz" className="block px-4 py-2.5 rounded-xl font-extrabold text-sm text-amber-900 bg-amber-50" onClick={() => setIsMenuOpen(false)}>
+                            ✨ 30s Cat Quiz (Find Perfect Match)
+                        </Link>
+                        <Link href="/best" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
+                            🏆 Best Overall Picks 2026
+                        </Link>
+                        <Link href="/compare" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
+                            ⚖️ Side-by-Side Comparison
+                        </Link>
+                        <div className="pl-4 py-1 space-y-1 border-l-2 border-primary-200 my-2">
+                            <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Top Scenarios</span>
+                            {scenarios.map(s => (
+                                <Link key={s.label} href={s.href} className="block py-1 text-xs text-text-secondary hover:text-primary-600" onClick={() => setIsMenuOpen(false)}>
+                                    {s.label}
                                 </Link>
                             ))}
-                            {session ? (
-                                <>
-                                    <Link
-                                        href="/dashboard"
-                                        onClick={() => setIsMenuOpen(false)}
-                                        className="text-text-secondary hover:text-primary-600 font-medium text-lg transition-colors flex items-center gap-2"
-                                    >
-                                        <User className="w-5 h-5" /> My Dashboard
-                                    </Link>
-                                    {session.user?.role === 'ADMIN' && (
-                                        <Link
-                                            href="/admin/products"
-                                            onClick={() => setIsMenuOpen(false)}
-                                            className="text-text-secondary hover:text-primary-600 font-medium text-lg transition-colors flex items-center gap-2"
-                                        >
-                                            <User className="w-5 h-5" /> Admin Dashboard
-                                        </Link>
-                                    )}
-                                    <button
-                                        onClick={() => signOut()}
-                                        className="text-left text-red-600 hover:text-red-700 font-medium text-lg transition-colors"
-                                    >
-                                        Log Out ({session.user?.name || session.user?.email?.split('@')[0]})
-                                    </button>
-                                </>
-                            ) : (
-                                <Link
-                                    href="/login"
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className="text-text-secondary hover:text-primary-600 font-medium text-lg transition-colors flex items-center gap-2"
-                                >
-                                    <User className="w-5 h-5" /> Log In / Sign Up
-                                </Link>
-                            )}
-                            <Link
-                                href="/shop"
-                                onClick={() => setIsMenuOpen(false)}
-                                className="mt-4 inline-flex items-center justify-center px-6 py-4 text-base font-bold rounded-xl text-white bg-primary-600 active:scale-95 transition-transform"
-                            >
-                                Visit Shop
-                            </Link>
                         </div>
+                        <Link href="/blog" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
+                            📖 Guides & Blog
+                        </Link>
+                        <Link href="/shop/affiliate/dashboard" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-emerald-700 bg-emerald-50" onClick={() => setIsMenuOpen(false)}>
+                            💰 Affiliate & Partner Program
+                        </Link>
                     </div>
                 )}
             </nav>

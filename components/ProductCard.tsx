@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Star, ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Star, ArrowRight, CheckCircle2, ChevronRight, Truck, ShieldCheck } from 'lucide-react';
 import SafeImage from './SafeImage';
 import { Product } from '@/lib/products';
 import BuyButton from './BuyButton';
@@ -29,6 +29,9 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
     }
   };
 
+  const formattedPrice = product.price ? product.price.toFixed(2) : '199.99';
+  const originalPrice = product.originalPrice ? product.originalPrice.toFixed(2) : (product.price * 1.25).toFixed(2);
+
   if (variant === 'horizontal') {
     return (
       <div className="group bg-white rounded-[32px] border border-[#E5E4E1] overflow-hidden flex flex-col md:flex-row transition-all hover:shadow-xl relative mb-12">
@@ -44,7 +47,7 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
             <PinterestSaveButton
               url={`${SITE_URL}/reviews/${product.slug}`}
               imageUrl={product.image}
-              description={`${product.name} - ${product.tagline} | $${product.price}`}
+              description={`${product.name} - ${product.tagline} | $${formattedPrice}`}
             />
           </div>
           <SafeImage
@@ -55,47 +58,66 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
             className="w-full h-auto max-h-[350px] object-contain group-hover:scale-105 transition-transform duration-700"
             sizes="(max-width: 768px) 100vw, 400px"
           />
+          <div className="absolute bottom-4 left-4 bg-slate-900/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+            <Truck className="w-3 h-3 text-emerald-400" /> 1-3 Day US Express
+          </div>
         </div>
 
         {/* Right: Content */}
-        <div className="flex-1 p-10 flex flex-col">
-          <div className="flex flex-wrap items-center gap-4 mb-4">
-            <div className="flex text-yellow-400">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-current' : 'text-gray-200'}`} />
-              ))}
+        <div className="flex-1 p-10 flex flex-col justify-between">
+          <div>
+            <div className="flex flex-wrap items-center gap-4 mb-3">
+              <div className="flex text-amber-400">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-current' : 'text-gray-200'}`} />
+                ))}
+              </div>
+              <span className="text-sm font-semibold text-text-primary">{product.rating}</span>
+              <span className="text-sm text-text-muted font-medium">({product.reviewCount} verified reviews)</span>
             </div>
-            <span className="text-sm font-semibold text-text-primary">{product.rating}</span>
-            <span className="text-sm text-text-muted font-medium">({product.reviewCount} reviews)</span>
-          </div>
 
-          <h3 className="text-[32px] font-bold text-text-primary mb-2 leading-tight">{product.name}</h3>
+            <h3 className="text-[28px] lg:text-[32px] font-extrabold text-text-primary mb-2 leading-tight">{product.name}</h3>
 
-          <div className="flex items-center gap-4 mb-6">
-            <div className="text-[32px] font-bold text-primary-600">${product.price}</div>
-            <div className="px-3 py-1 bg-[#C8F0D8] text-primary-600 text-[10px] font-bold uppercase rounded-md">Save $50</div>
-          </div>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="text-[28px] font-extrabold text-primary-600">${formattedPrice}</div>
+              <div className="text-sm text-text-muted line-through">${originalPrice}</div>
+              <div className="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase rounded-full border border-emerald-100">
+                25% OFF
+              </div>
+            </div>
 
-          <p className="text-text-secondary leading-relaxed mb-8 font-medium">
-            {product.description}
-          </p>
+            <p className="text-text-secondary leading-relaxed mb-6 font-medium text-sm">
+              {product.description}
+            </p>
 
-          <div className="mb-10">
-            <div className="text-[16px] font-bold text-text-primary mb-4">Why We Love It</div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8">
-              {product.features.slice(0, 4).map((feature, i) => (
-                <div key={i} className="flex items-start gap-3 text-sm text-text-secondary font-semibold">
-                  <CheckCircle2 className="w-5 h-5 text-primary-600 mt-0 shrink-0" />
-                  <span>{feature}</span>
-                </div>
-              ))}
+            <div className="mb-8">
+              <div className="text-xs font-extrabold uppercase tracking-wider text-text-muted mb-3">Lab Tested Highlights</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6">
+                {product.features.slice(0, 4).map((feature, i) => (
+                  <div key={i} className="flex items-start gap-2 text-xs text-text-secondary font-semibold">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>{feature}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="mt-auto flex flex-wrap gap-4">
-            <BuyButton productSlug={product.slug} productName={product.name} className="px-[32px] py-[16px] font-bold rounded-[12px]" />
-            <Link href={`/reviews/${product.slug}`} className="px-[32px] py-[16px] bg-white border border-[#D1D0CD] text-text-primary font-bold rounded-xl hover:bg-gray-50 transition-colors flex items-center gap-2 group/link">
-              View Full Review <ChevronRight className="w-5 h-5 group-hover/link:translate-x-1 transition-transform" />
+          <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center gap-4">
+            <BuyButton
+              productSlug={product.slug}
+              productName={product.name}
+              price={product.price}
+              image={product.image}
+              label={`Add to Cart — $${formattedPrice}`}
+              className="px-8 py-4 font-bold rounded-2xl"
+              showTrustBadges={true}
+            />
+            <Link
+              href={`/reviews/${product.slug}`}
+              className="px-6 py-4 bg-white border border-[#D1D0CD] text-text-primary font-bold text-sm rounded-2xl hover:bg-gray-50 transition-colors flex items-center gap-2"
+            >
+              Read Lab Review <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -104,62 +126,80 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
   }
 
   return (
-    <div className="group bg-white rounded-[24px] border border-[#E5E4E1] overflow-hidden flex flex-col transition-all hover:shadow-xl relative h-full">
+    <div className="group bg-white rounded-3xl border border-[#E5E4E1] overflow-hidden flex flex-col justify-between transition-all hover:shadow-xl relative h-full">
       {product.badge && (
-        <div className={`absolute top-0 left-1/2 -translate-x-1/2 ${getBadgeColor(product.badge)} text-white text-[10px] font-bold tracking-[2px] uppercase px-5 py-2.5 rounded-b-[12px] z-20`}>
+        <div className={`absolute top-0 left-1/2 -translate-x-1/2 ${getBadgeColor(product.badge)} text-white text-[10px] font-bold tracking-[2px] uppercase px-5 py-2 rounded-b-xl z-20`}>
           {product.badge}
         </div>
       )}
 
       {/* Image Container */}
-      <div className="relative h-[320px] bg-surface-bg p-12 flex items-center justify-center overflow-hidden">
+      <div className="relative h-[280px] bg-surface-bg p-8 flex items-center justify-center overflow-hidden">
         <div className="absolute top-3 right-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
           <PinterestSaveButton
             url={`${SITE_URL}/reviews/${product.slug}`}
             imageUrl={product.image}
-            description={`${product.name} - ${product.tagline} | $${product.price}`}
+            description={`${product.name} - ${product.tagline} | $${formattedPrice}`}
           />
         </div>
         <SafeImage
           src={product.image}
           alt={product.name}
           fill
-          className="object-contain group-hover:scale-105 transition-transform duration-700"
+          className="object-contain p-4 group-hover:scale-105 transition-transform duration-700"
           sizes="(max-width: 768px) 100vw, 33vw"
         />
+        <div className="absolute bottom-3 left-3 bg-slate-900/85 text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+          <Truck className="w-2.5 h-2.5 text-emerald-400" /> 1-3 Day US
+        </div>
       </div>
 
       {/* Content */}
-      <div className="p-10 flex flex-col grow">
-        <div className="flex flex-col items-center text-center mb-6">
-          <div className="flex text-yellow-400 mb-2">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-current' : 'text-gray-200'}`} />
+      <div className="p-6 flex flex-col grow justify-between">
+        <div>
+          <div className="flex flex-col items-center text-center mb-4">
+            <div className="flex text-amber-400 mb-1">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className={`w-3.5 h-3.5 ${i < Math.floor(product.rating) ? 'fill-current' : 'text-gray-200'}`} />
+              ))}
+            </div>
+            <h3 className="text-xl font-extrabold text-text-primary mb-1 line-clamp-1">{product.name}</h3>
+            <div className="flex items-center gap-2">
+              <span className="text-xl font-extrabold text-primary-600">${formattedPrice}</span>
+              <span className="text-xs text-text-muted line-through">${originalPrice}</span>
+            </div>
+          </div>
+
+          <p className="text-text-secondary text-xs text-center leading-relaxed mb-6 font-medium line-clamp-2">
+            {product.tagline}
+          </p>
+
+          <div className="space-y-2 mb-6">
+            {product.features.slice(0, 3).map((feature, index) => (
+              <div key={index} className="flex items-start gap-2 text-xs text-text-secondary font-medium">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 mt-0.5 shrink-0" />
+                <span className="line-clamp-1">{feature}</span>
+              </div>
             ))}
           </div>
-          <h3 className="text-2xl font-bold text-text-primary mb-1">{product.name}</h3>
-          <div className="text-xl font-bold text-primary-600">${product.price}</div>
         </div>
 
-        <p className="text-text-secondary text-[15px] text-center leading-relaxed mb-8 font-medium">
-          {product.tagline}
-        </p>
-
-        <div className="space-y-4 mb-10">
-          {product.features.slice(0, 3).map((feature, index) => (
-            <div key={index} className="flex items-start gap-3 text-[15px] text-text-secondary font-medium">
-              <CheckCircle2 className="w-4 h-4 text-primary-600 mt-0.5 shrink-0" />
-              <span>{feature}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-auto">
+        <div className="pt-4 border-t border-gray-100 flex flex-col gap-2">
           <BuyButton
             productSlug={product.slug}
             productName={product.name}
-            className="w-full py-4 text-[16px] font-bold rounded-xl shadow-lg hover:shadow-xl transition-all"
+            price={product.price}
+            image={product.image}
+            label={`Add to Cart — $${formattedPrice}`}
+            size="md"
+            className="w-full py-3.5 text-xs font-extrabold rounded-xl shadow-md"
           />
+          <Link
+            href={`/reviews/${product.slug}`}
+            className="w-full py-2.5 bg-surface-bg hover:bg-gray-200 text-text-secondary text-xs font-bold rounded-xl text-center transition-colors"
+          >
+            View Lab Test Review →
+          </Link>
         </div>
       </div>
     </div>

@@ -1,0 +1,26 @@
+{
+  "name": "@autolitter/ecommerce-autopilot",
+  "version": "1.0.0",
+  "description": "Autonomous E-Commerce Operations Director for AutoLitterBox Pro. Automates 24/7 order sourcing with CJ Dropshipping, 300-product inventory maintenance, SEO blog publishing, and IndexNow search engine push.",
+  "main": "SKILL.md",
+  "author": "AutoLitterBox Pro Team",
+  "license": "MIT",
+  "homepage": "https://alit.togomol.com",
+  "openclaw": {
+    "skill": "SKILL.md",
+    "mcpServer": {
+      "url": "https://alit.togomol.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer admin123"
+      }
+    }
+  },
+  "keywords": [
+    "openclaw-skill",
+    "ecommerce",
+    "dropshipping",
+    "cjdropshipping",
+    "seo-autopilot",
+    "cat-litter-box"
+  ]
+}

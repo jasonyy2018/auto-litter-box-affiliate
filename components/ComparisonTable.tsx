@@ -167,7 +167,14 @@ export default function ComparisonTable({ products, showBuyButton = true }: Comp
                 <td className="px-8 py-6"></td>
                 {products.map((p) => (
                   <td key={p.id} className="px-8 py-6 text-center">
-                    <BuyButton productSlug={p.slug} productName={p.name} className="w-full text-xs py-2.5" />
+                    <BuyButton
+                      productSlug={p.slug}
+                      productName={p.name}
+                      price={p.price}
+                      image={p.image}
+                      label={`Add to Cart — $${p.price.toFixed(2)}`}
+                      className="w-full text-xs py-3 rounded-xl"
+                    />
                   </td>
                 ))}
               </tr>

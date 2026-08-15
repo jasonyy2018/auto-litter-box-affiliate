@@ -1,0 +1,38 @@
+{
+  "$schema": "https://openclaw.org/schemas/skill.json",
+  "id": "ecommerce-autopilot",
+  "name": "ecommerce-autopilot",
+  "displayName": "AutoLitterBox Pro — E-Commerce Autopilot",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "description": "Autonomous E-Commerce Director for AutoLitterBox Pro. Automates 24/7 order sourcing with CJ Dropshipping, 300-product inventory maintenance, SEO blog publishing, and IndexNow search engine push.",
+  "author": "AutoLitterBox Pro Team",
+  "mcp": {
+    "url": "https://alit.togomol.com/api/mcp",
+    "headers": {
+      "Authorization": "Bearer admin123"
+    }
+  },
+  "schedules": [
+    {
+      "name": "morning-order-sourcing",
+      "cron": "0 8 * * *",
+      "description": "Daily 08:00 AM unfulfilled order sourcing via CJ Dropshipping"
+    },
+    {
+      "name": "midday-inventory-maintainer",
+      "cron": "0 12 * * *",
+      "description": "Daily 12:00 PM catalog health audit and 300 US products replenishment"
+    },
+    {
+      "name": "afternoon-seo-flywheel",
+      "cron": "0 16 * * *",
+      "description": "Daily 16:00 PM high-intent SEO blog publishing & IndexNow push"
+    },
+    {
+      "name": "evening-logistics-sync",
+      "cron": "0 20 * * *",
+      "description": "Daily 20:00 PM logistics tracking number sync"
+    }
+  ]
+}

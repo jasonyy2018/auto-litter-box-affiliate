@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import SafeImage from './SafeImage';
+import BuyButton from './BuyButton';
 import {
     Sparkles, CheckCircle2, ArrowRight, RotateCcw, Share2,
     DollarSign, Clock, ShieldCheck, Heart, Cat, ArrowUpRight
@@ -260,12 +261,12 @@ export default function LitterBoxFinderQuiz() {
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                                <div className="md:col-span-4 aspect-square rounded-2xl overflow-hidden bg-white border border-[#E5E4E1] relative">
-                                    <Image
+                                <div className="md:col-span-4 aspect-square rounded-2xl overflow-hidden bg-white border border-[#E5E4E1] relative p-3">
+                                    <SafeImage
                                         src={rec.primary.image}
                                         alt={rec.primary.name}
                                         fill
-                                        className="object-cover"
+                                        className="object-contain"
                                     />
                                 </div>
 
@@ -285,27 +286,27 @@ export default function LitterBoxFinderQuiz() {
                                             <ShieldCheck className="w-4 h-4 text-primary-600" /> 100% Cat Safe Sensors
                                         </div>
                                         <div className="flex items-center gap-1.5 text-text-secondary font-medium">
-                                            <Heart className="w-4 h-4 text-rose-500" /> 90-Day In-Home Trial
+                                            <Heart className="w-4 h-4 text-rose-500" /> 30-Day In-Home Trial
                                         </div>
                                     </div>
 
                                     <div className="flex flex-wrap items-center gap-3 pt-4">
+                                        <BuyButton
+                                            productSlug={rec.primary.slug}
+                                            productName={rec.primary.name}
+                                            price={rec.primary.price}
+                                            image={rec.primary.image}
+                                            label={`Add to Cart — $${rec.primary.price.toFixed(2)}`}
+                                            className="px-6 py-3.5 text-sm font-extrabold rounded-xl shadow-md"
+                                            showTrustBadges={false}
+                                        />
                                         <Link
                                             href={`/reviews/${rec.primary.slug}`}
-                                            className="px-6 py-3.5 bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2 active:scale-95"
+                                            className="px-5 py-3.5 bg-white border border-[#D1D0CD] hover:bg-gray-50 text-text-primary text-sm font-bold rounded-xl transition-all flex items-center gap-2"
                                         >
-                                            Read Full In-Depth Review
+                                            Read In-Depth Review
                                             <ArrowRight className="w-4 h-4" />
                                         </Link>
-                                        <a
-                                            href={rec.primary.affiliateUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold rounded-xl transition-all flex items-center gap-1.5 active:scale-95"
-                                        >
-                                            Check Official Deal
-                                            <ArrowUpRight className="w-4 h-4" />
-                                        </a>
                                     </div>
                                 </div>
                             </div>

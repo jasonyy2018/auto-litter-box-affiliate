@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { X, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
-import Image from 'next/image';
+import SafeImage from './SafeImage';
 import { useCart } from '@/lib/CartContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -85,8 +85,8 @@ export default function CartDrawer() {
                                     className="flex gap-4 pb-6 border-b border-[#E5E4E1] last:border-0"
                                 >
                                     {/* Image */}
-                                    <div className="w-20 h-20 rounded-xl bg-surface-bg overflow-hidden shrink-0">
-                                        <Image src={item.image} alt={item.name} width={80} height={80} className="w-full h-full object-cover" />
+                                    <div className="w-20 h-20 rounded-xl bg-surface-bg overflow-hidden shrink-0 relative p-1">
+                                        <SafeImage src={item.image} alt={item.name} fill className="object-contain" />
                                     </div>
 
                                     {/* Info */}

@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import {
     CheckCircle2, ChevronRight, Sparkles, Award, Star,
     Shield, ArrowRight, ArrowUpRight, HelpCircle, ThumbsUp
@@ -247,11 +247,11 @@ export default async function ScenarioPage({ params }: { params: Promise<{ scena
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                         <div className="lg:col-span-5 aspect-square rounded-2xl overflow-hidden bg-surface-bg border border-[#E5E4E1] relative">
-                            <Image
+                            <SafeImage
                                 src={winner.image}
                                 alt={winner.name}
                                 fill
-                                className="object-cover"
+                                className="object-contain p-4"
                             />
                         </div>
 

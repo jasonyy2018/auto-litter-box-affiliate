@@ -1,8 +1,12 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, SlidersHorizontal, ChevronDown, Package, ChevronLeft, ChevronRight, Truck, Sparkles, Filter } from 'lucide-react';
+import {
+    Search, LayoutGrid, List, ChevronDown, Package,
+    ChevronLeft, ChevronRight, Truck, Sparkles, SlidersHorizontal
+} from 'lucide-react';
 import ShopProductCard from '@/components/ShopProductCard';
+import ShopProductListItem from '@/components/ShopProductListItem';
 import type { ShopProduct } from '@/lib/shopProducts';
 
 export default function ShopPage() {
@@ -13,13 +17,14 @@ export default function ShopPage() {
     const [sortBy, setSortBy] = useState('newest');
     const [searchQuery, setSearchQuery] = useState('');
     const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState(24);
+    const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
     const [totalPages, setTotalPages] = useState(1);
     const [total, setTotal] = useState(0);
-    const PAGE_SIZE = 20;
 
     useEffect(() => {
         fetchProducts();
-    }, [selectedCategory, sortBy, page]);
+    }, [selectedCategory, sortBy, page, pageSize]);
 
     async function fetchProducts() {
         setLoading(true);
@@ -27,7 +32,7 @@ export default function ShopPage() {
             const params = new URLSearchParams({
                 sort: sortBy,
                 page: page.toString(),
-                size: PAGE_SIZE.toString(),
+                size: pageSize.toString(),
             });
             if (selectedCategory) params.set('category', selectedCategory);
 
@@ -56,6 +61,11 @@ export default function ShopPage() {
         setPage(1);
     }
 
+    function handlePageSizeChange(size: number) {
+        setPageSize(size);
+        setPage(1);
+    }
+
     const filteredProducts = searchQuery
         ? products.filter(p =>
             p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -68,10 +78,10 @@ export default function ShopPage() {
             {/* Header Hero Banner */}
             <section className="bg-gradient-to-b from-white to-surface-bg py-10 sm:py-16 px-4 sm:px-6 lg:px-20 border-b border-[#E5E4E1]">
                 <div className="max-w-7xl mx-auto text-center space-y-3 sm:space-y-4">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-full">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-full shadow-2xs">
                         <Truck className="w-3.5 h-3.5 text-emerald-600" />
                         <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
-                            100% US Warehouse Express Stock
+                            100% US Warehouse Express Stock (1-3 Days)
                         </span>
                     </div>
 
@@ -85,7 +95,7 @@ export default function ShopPage() {
                 </div>
             </section>
 
-            {/* Catalog Grid Section */}
+            {/* Catalog Grid & Control Bar Section */}
             <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-20">
                 <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
                     {/* Category Tabs Pill Bar */}
@@ -99,7 +109,7 @@ export default function ShopPage() {
                                     : 'bg-white text-text-secondary hover:bg-gray-100 border border-[#E5E4E1]'
                             }`}
                         >
-                            All Products ({total || '300+'})
+                            All Products ({total || 300})
                         </button>
                         {categories.map((cat) => (
                             <button
@@ -117,46 +127,101 @@ export default function ShopPage() {
                         ))}
                     </div>
 
-                    {/* Filter & Search Bar */}
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white rounded-2xl p-3 sm:p-4 border border-[#E5E4E1] shadow-2xs">
+                    {/* Filter, Search, View Mode & Per-Page Bar */}
+                    <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-white rounded-2xl p-3 sm:p-4 border border-[#E5E4E1] shadow-2xs">
                         {/* Search Input */}
-                        <div className="flex-1 min-w-[200px] relative">
+                        <div className="flex-1 min-w-[220px] relative">
                             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                             <input
                                 type="text"
-                                placeholder="Search by model, accessories..."
+                                placeholder="Search across 300+ smart pet products..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 className="w-full pl-10 pr-3 py-2.5 bg-surface-bg rounded-xl text-xs font-medium text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-600/30 transition-all"
                             />
                         </div>
 
-                        {/* Sort Dropdown */}
-                        <div className="flex items-center justify-between sm:justify-end gap-2">
-                            <span className="text-xs text-text-muted font-bold">Sort:</span>
-                            <div className="relative flex-1 sm:flex-initial">
-                                <select
-                                    value={sortBy}
-                                    onChange={(e) => handleSortChange(e.target.value)}
-                                    className="w-full sm:w-auto appearance-none pl-3.5 pr-8 py-2.5 bg-surface-bg rounded-xl text-xs font-bold text-text-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-600/30"
+                        {/* Controls Toolbar: Sort, Per Page, Grid/List Toggle */}
+                        <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3">
+                            {/* Sort Dropdown */}
+                            <div className="flex items-center gap-1.5">
+                                <span className="text-xs text-text-muted font-bold hidden sm:inline">Sort:</span>
+                                <div className="relative">
+                                    <select
+                                        value={sortBy}
+                                        onChange={(e) => handleSortChange(e.target.value)}
+                                        className="appearance-none pl-3 pr-7 py-2 bg-surface-bg rounded-xl text-xs font-bold text-text-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-600/30"
+                                    >
+                                        <option value="newest">🔥 Newest</option>
+                                        <option value="price-asc">💰 Price: Low to High</option>
+                                        <option value="price-desc">💎 Price: High to Low</option>
+                                        <option value="name">🔤 Name A-Z</option>
+                                    </select>
+                                    <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
+                                </div>
+                            </div>
+
+                            {/* Page Size Selector (12 / 24 / 48 / 96 / 300) */}
+                            <div className="flex items-center gap-1.5">
+                                <span className="text-xs text-text-muted font-bold hidden sm:inline">Show:</span>
+                                <div className="relative">
+                                    <select
+                                        value={pageSize}
+                                        onChange={(e) => handlePageSizeChange(parseInt(e.target.value))}
+                                        className="appearance-none pl-3 pr-7 py-2 bg-surface-bg rounded-xl text-xs font-bold text-text-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-600/30"
+                                    >
+                                        <option value={12}>12 / page</option>
+                                        <option value={24}>24 / page</option>
+                                        <option value={48}>48 / page</option>
+                                        <option value={96}>96 / page</option>
+                                        <option value={300}>All (300)</option>
+                                    </select>
+                                    <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
+                                </div>
+                            </div>
+
+                            {/* Grid / List View Mode Toggle */}
+                            <div className="flex items-center bg-surface-bg rounded-xl p-1 border border-gray-200/80">
+                                <button
+                                    type="button"
+                                    onClick={() => setViewMode('grid')}
+                                    className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                                        viewMode === 'grid'
+                                            ? 'bg-white text-primary-700 shadow-2xs'
+                                            : 'text-text-muted hover:text-text-primary'
+                                    }`}
+                                    title="Grid View (网格视图)"
+                                    aria-label="Grid View"
                                 >
-                                    <option value="newest">🔥 Newest Arrivals</option>
-                                    <option value="price-asc">💰 Price: Low to High</option>
-                                    <option value="price-desc">💎 Price: High to Low</option>
-                                    <option value="name">🔤 Name A-Z</option>
-                                </select>
-                                <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
+                                    <LayoutGrid className="w-4 h-4" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setViewMode('list')}
+                                    className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                                        viewMode === 'list'
+                                            ? 'bg-white text-primary-700 shadow-2xs'
+                                            : 'text-text-muted hover:text-text-primary'
+                                    }`}
+                                    title="List View (列表视图)"
+                                    aria-label="List View"
+                                >
+                                    <List className="w-4 h-4" />
+                                </button>
                             </div>
                         </div>
                     </div>
 
-                    {/* Products Grid (2-Col Mobile / 4-Col Desktop) */}
+                    {/* Products View (Grid or List) */}
                     {loading ? (
-                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
-                            {[...Array(8)].map((_, i) => (
-                                <div key={i} className="bg-white rounded-2xl sm:rounded-3xl border border-[#E5E4E1] overflow-hidden animate-pulse">
-                                    <div className="aspect-square bg-surface-bg" />
-                                    <div className="p-4 space-y-2">
+                        <div className={viewMode === 'grid'
+                            ? "grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6"
+                            : "space-y-3 sm:space-y-4"
+                        }>
+                            {[...Array(pageSize === 300 ? 12 : Math.min(pageSize, 8))].map((_, i) => (
+                                <div key={i} className="bg-white rounded-2xl sm:rounded-3xl border border-[#E5E4E1] overflow-hidden animate-pulse p-4">
+                                    <div className="aspect-square bg-surface-bg rounded-xl mb-3" />
+                                    <div className="space-y-2">
                                         <div className="h-3 bg-surface-bg rounded w-1/3" />
                                         <div className="h-4 bg-surface-bg rounded w-2/3" />
                                         <div className="h-4 bg-surface-bg rounded w-1/4" />
@@ -166,48 +231,78 @@ export default function ShopPage() {
                         </div>
                     ) : filteredProducts.length > 0 ? (
                         <>
-                            <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
-                                {filteredProducts.map(product => (
-                                    <ShopProductCard key={product.id} product={product} />
-                                ))}
-                            </div>
-
-                            {/* Pagination Controls */}
-                            {totalPages > 1 && (
-                                <div className="flex items-center justify-center gap-2 pt-6 sm:pt-8">
-                                    <button
-                                        onClick={() => setPage(p => Math.max(1, p - 1))}
-                                        disabled={page <= 1}
-                                        className="w-9 sm:w-10 h-9 sm:h-10 rounded-xl border border-[#E5E4E1] flex items-center justify-center hover:bg-white disabled:opacity-30 transition-all disabled:cursor-not-allowed text-text-primary"
-                                    >
-                                        <ChevronLeft className="w-4 sm:w-5 h-4 sm:h-5" />
-                                    </button>
-                                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(p => (
-                                        <button
-                                            key={p}
-                                            onClick={() => setPage(p)}
-                                            className={`min-w-[36px] sm:min-w-[40px] h-9 sm:h-10 rounded-xl font-bold text-xs transition-all ${
-                                                p === page
-                                                    ? 'bg-primary-600 text-white shadow-md'
-                                                    : 'border border-[#E5E4E1] bg-white hover:bg-surface-bg text-text-primary'
-                                            }`}
-                                        >
-                                            {p}
-                                        </button>
+                            {viewMode === 'grid' ? (
+                                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
+                                    {filteredProducts.map(product => (
+                                        <ShopProductCard key={product.id} product={product} />
                                     ))}
-                                    <button
-                                        onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                                        disabled={page >= totalPages}
-                                        className="w-9 sm:w-10 h-9 sm:h-10 rounded-xl border border-[#E5E4E1] flex items-center justify-center hover:bg-white disabled:opacity-30 transition-all disabled:cursor-not-allowed text-text-primary"
-                                    >
-                                        <ChevronRight className="w-4 sm:w-5 h-4 sm:h-5" />
-                                    </button>
+                                </div>
+                            ) : (
+                                <div className="space-y-3 sm:space-y-4">
+                                    {filteredProducts.map(product => (
+                                        <ShopProductListItem key={product.id} product={product} />
+                                    ))}
                                 </div>
                             )}
 
-                            <p className="text-center text-[11px] sm:text-xs font-semibold text-text-muted mt-2">
-                                Showing {((page - 1) * PAGE_SIZE) + 1}–{Math.min(page * PAGE_SIZE, total)} of {total} products
-                            </p>
+                            {/* Pagination Controls */}
+                            {totalPages > 1 && (
+                                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 sm:pt-10 border-t border-[#E5E4E1]">
+                                    <p className="text-xs font-semibold text-text-muted order-2 sm:order-1">
+                                        Showing {((page - 1) * pageSize) + 1}–{Math.min(page * pageSize, total)} of {total} products
+                                    </p>
+
+                                    <div className="flex items-center gap-1.5 sm:gap-2 order-1 sm:order-2">
+                                        <button
+                                            onClick={() => {
+                                                setPage(p => Math.max(1, p - 1));
+                                                window.scrollTo({ top: 400, behavior: 'smooth' });
+                                            }}
+                                            disabled={page <= 1}
+                                            className="px-3 h-9 sm:h-10 rounded-xl border border-[#E5E4E1] flex items-center justify-center hover:bg-white disabled:opacity-30 transition-all disabled:cursor-not-allowed text-text-primary text-xs font-bold gap-1"
+                                        >
+                                            <ChevronLeft className="w-4 h-4" />
+                                            <span className="hidden sm:inline">Prev</span>
+                                        </button>
+
+                                        {Array.from({ length: totalPages }, (_, i) => i + 1)
+                                            .filter(p => p === 1 || p === totalPages || Math.abs(p - page) <= 2)
+                                            .map((p, idx, arr) => {
+                                                const showEllipsis = idx > 0 && p - arr[idx - 1] > 1;
+                                                return (
+                                                    <React.Fragment key={p}>
+                                                        {showEllipsis && <span className="text-text-muted px-1">...</span>}
+                                                        <button
+                                                            onClick={() => {
+                                                                setPage(p);
+                                                                window.scrollTo({ top: 400, behavior: 'smooth' });
+                                                            }}
+                                                            className={`min-w-[36px] sm:min-w-[40px] h-9 sm:h-10 rounded-xl font-bold text-xs transition-all ${
+                                                                p === page
+                                                                    ? 'bg-primary-600 text-white shadow-md'
+                                                                    : 'border border-[#E5E4E1] bg-white hover:bg-surface-bg text-text-primary'
+                                                            }`}
+                                                        >
+                                                            {p}
+                                                        </button>
+                                                    </React.Fragment>
+                                                );
+                                            })}
+
+                                        <button
+                                            onClick={() => {
+                                                setPage(p => Math.min(totalPages, p + 1));
+                                                window.scrollTo({ top: 400, behavior: 'smooth' });
+                                            }}
+                                            disabled={page >= totalPages}
+                                            className="px-3 h-9 sm:h-10 rounded-xl border border-[#E5E4E1] flex items-center justify-center hover:bg-white disabled:opacity-30 transition-all disabled:cursor-not-allowed text-text-primary text-xs font-bold gap-1"
+                                        >
+                                            <span className="hidden sm:inline">Next</span>
+                                            <ChevronRight className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
                         </>
                     ) : (
                         <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-3xl border border-[#E5E4E1]">

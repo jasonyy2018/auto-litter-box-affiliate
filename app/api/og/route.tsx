@@ -96,7 +96,7 @@ export async function GET(request: NextRequest) {
                         }}
                     >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#3D8A5A', fontSize: '20px', fontWeight: 'bold' }}>
-                            ★ 4.8 Rating • 6+ Months Real Home Testing
+                            4.8 Rating • 6+ Months Real Home Testing
                         </div>
                         {price && (
                             <div

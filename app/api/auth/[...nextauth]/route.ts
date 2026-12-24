@@ -18,6 +18,15 @@ import GoogleProvider from 'next-auth/providers/google';
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { prisma } from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
+import { createHash } from 'crypto';
+
+// Never fall back to a public hardcoded secret: derive one from server-side
+// config when NEXTAUTH_SECRET is not explicitly configured.
+const authSecret =
+    process.env.NEXTAUTH_SECRET ||
+    (process.env.ADMIN_PASSWORD
+        ? createHash('sha256').update(`nextauth:${process.env.ADMIN_PASSWORD}`).digest('hex')
+        : undefined);
 
 export const authOptions: NextAuthOptions = {
     adapter: PrismaAdapter(prisma),
@@ -84,7 +93,7 @@ export const authOptions: NextAuthOptions = {
             return session;
         },
     },
-    secret: process.env.NEXTAUTH_SECRET || 'fallback-secret-for-development-only',
+    secret: authSecret,
 };
 
 const handler = NextAuth(authOptions);

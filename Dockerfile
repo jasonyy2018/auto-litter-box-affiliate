@@ -1,8 +1,7 @@
 FROM node:22-alpine AS builder
 
-# Configure reliable APK mirror and install dependencies required by Prisma
-RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositories || true
-RUN apk add --no-cache --retries 5 --timeout 30 openssl || apk add --no-cache openssl
+# Install dependencies required by Prisma (fall back to a China mirror if the default CDN fails)
+RUN apk add --no-cache openssl || (sed -i -E 's#https?://[^/]+(/alpine)?/#https://mirrors.ustc.edu.cn/alpine/#g' /etc/apk/repositories && apk add --no-cache openssl)
 RUN npm install -g pnpm@10
 
 WORKDIR /app
@@ -25,9 +24,8 @@ RUN pnpm build
 # ---
 FROM node:22-alpine AS runner
 
-# Configure reliable APK mirror and install dependencies for runner
-RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.ustc.edu.cn/g' /etc/apk/repositories || true
-RUN apk add --no-cache --retries 5 --timeout 30 openssl || apk add --no-cache openssl
+# Install dependencies required by Prisma (fall back to a China mirror if the default CDN fails)
+RUN apk add --no-cache openssl || (sed -i -E 's#https?://[^/]+(/alpine)?/#https://mirrors.ustc.edu.cn/alpine/#g' /etc/apk/repositories && apk add --no-cache openssl)
 RUN npm install -g pnpm@10
 
 WORKDIR /app

@@ -39,13 +39,13 @@ export async function GET(request: NextRequest) {
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 color: 'white',
-                                fontSize: '24px',
+                                fontSize: '22px',
                                 fontWeight: 'bold',
-                                paddingLeft: '14px',
-                                paddingTop: '8px',
+                                letterSpacing: '-1px',
+                                fontFamily: 'sans-serif',
                             }}
                         >
-                            🐾
+                            AL
                         </div>
                         <span style={{ fontSize: '28px', fontWeight: 'bold', color: '#1A1918' }}>
                             Auto<span style={{ color: '#3D8A5A' }}>Litter</span>

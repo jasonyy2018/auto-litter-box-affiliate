@@ -42,6 +42,10 @@ COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/data ./data
 
+# Bind standalone server on all interfaces inside the container
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
+
 # Expose the production port
 EXPOSE 3000
 

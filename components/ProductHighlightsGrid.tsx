@@ -50,39 +50,41 @@ export const ProductHighlightsGrid: React.FC = () => {
     ];
 
     return (
-        <section className="my-12 py-10 px-6 lg:px-10 bg-white rounded-3xl border border-[#E5E4E1] shadow-sm">
+        <section className="my-10 sm:my-14 py-8 sm:py-10 px-4 sm:px-6 lg:px-10 bg-white rounded-2xl sm:rounded-3xl border border-[#E5E4E1] shadow-2xs">
             <div className="flex items-center gap-2 mb-2">
-                <span className="p-2 bg-primary-100 text-primary-700 rounded-xl">
-                    <Award className="w-5 h-5" />
+                <span className="p-1.5 bg-primary-100 text-primary-700 rounded-xl">
+                    <Award className="w-4 h-4" />
                 </span>
-                <span className="text-xs font-bold uppercase tracking-wider text-primary-600">ALitter Quality Standards</span>
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-primary-600">ALitter Quality Standards</span>
             </div>
-            <h2 className="text-2xl lg:text-3xl font-extrabold text-text-primary tracking-tight mb-8">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-text-primary tracking-tight mb-6 sm:mb-8">
                 Why Pet Parents Love Our Smart Litter Boxes
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {highlights.map((item, idx) => {
                     const Icon = item.icon;
                     return (
                         <div
                             key={idx}
-                            className="p-6 rounded-2xl bg-surface-primary border border-[#E5E4E1] hover:border-primary-300 hover:shadow-md transition-all duration-200"
+                            className="p-4 sm:p-6 rounded-2xl bg-surface-bg border border-[#E5E4E1] hover:border-primary-300 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
                         >
-                            <div className="flex items-center justify-between mb-4">
-                                <div className="p-3 bg-white text-primary-600 rounded-2xl shadow-sm border border-[#E5E4E1]">
-                                    <Icon className="w-6 h-6" />
+                            <div>
+                                <div className="flex items-center justify-between mb-3">
+                                    <div className="p-2.5 bg-white text-primary-600 rounded-xl shadow-2xs border border-[#E5E4E1]">
+                                        <Icon className="w-5 h-5" />
+                                    </div>
+                                    <span className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${item.tagColor}`}>
+                                        {item.tag}
+                                    </span>
                                 </div>
-                                <span className={`text-[10px] font-extrabold px-2.5 py-1 rounded-full ${item.tagColor}`}>
-                                    {item.tag}
-                                </span>
+                                <h3 className="font-extrabold text-sm sm:text-base text-text-primary mb-1.5">
+                                    {item.title}
+                                </h3>
+                                <p className="text-xs text-text-secondary leading-relaxed font-medium">
+                                    {item.desc}
+                                </p>
                             </div>
-                            <h3 className="font-bold text-base text-text-primary mb-2">
-                                {item.title}
-                            </h3>
-                            <p className="text-xs text-text-secondary leading-relaxed">
-                                {item.desc}
-                            </p>
                         </div>
                     );
                 })}

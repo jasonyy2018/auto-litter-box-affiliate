@@ -10,7 +10,7 @@
   "mcp": {
     "url": "https://alit.togomol.com/api/mcp",
     "headers": {
-      "Authorization": "Bearer admin123"
+      "Authorization": "Bearer YOUR_ADMIN_PASSWORD"
     }
   },
   "schedules": [

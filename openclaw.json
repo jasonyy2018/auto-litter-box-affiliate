@@ -8,7 +8,7 @@
       "url": "https://alit.togomol.com/api/mcp",
       "type": "http",
       "headers": {
-        "Authorization": "Bearer admin123"
+        "Authorization": "Bearer YOUR_ADMIN_PASSWORD"
       }
     }
   },

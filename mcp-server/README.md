@@ -34,7 +34,7 @@ openclaw skills install git:jasonyy2018/auto-litter-box-affiliate
     "autolitterbox": {
       "url": "https://alit.togomol.com/api/mcp",
       "headers": {
-        "Authorization": "Bearer admin123"
+        "Authorization": "Bearer YOUR_ADMIN_PASSWORD"
       }
     }
   }
@@ -52,3 +52,5 @@ openclaw skills install git:jasonyy2018/auto-litter-box-affiliate
 5. `autolitter_maintain_300_products`: 自动巡检失效商品，补足 300 款美区商品。
 6. `autolitter_publish_seo_article`: 自动创作深度 SEO 博客并发布。
 7. `autolitter_push_indexnow`: 向搜索引擎（IndexNow）秒级推送收录。
+
+> 将 `YOUR_ADMIN_PASSWORD` 替换为服务器 `.env` 中的 `ADMIN_PASSWORD`。

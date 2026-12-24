@@ -13,7 +13,10 @@ import * as path from 'path';
 
 const CJ_BASE_URL = 'https://developers.cjdropshipping.com/api2.0/v1';
 const DATA_FILE = path.join(process.cwd(), 'data', 'shop-products.json');
-const CJ_API_KEY = process.env.CJ_API_KEY || 'CJ1277084@api@adc541e7b3614adba215eb7686504073';
+const CJ_API_KEY = process.env.CJ_API_KEY || '';
+if (!CJ_API_KEY) {
+    throw new Error('CJ_API_KEY environment variable is not set');
+}
 
 // ---------- Types ----------
 

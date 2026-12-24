@@ -8,8 +8,8 @@ import { getVisibleProducts } from '@/lib/shopProducts';
 function authenticate(request: NextRequest): boolean {
     const authHeader = request.headers.get('Authorization');
     const token = authHeader?.replace('Bearer ', '');
-    const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
-    return token === adminPassword;
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    return !!adminPassword && !!token && token === adminPassword;
 }
 
 /**

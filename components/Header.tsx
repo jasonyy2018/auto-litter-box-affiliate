@@ -178,7 +178,7 @@ const Header = () => {
                             </div>
                         ) : (
                             <Link
-                                href="/auth/signin"
+                                href="/login"
                                 className="hidden sm:inline-flex text-xs font-bold text-text-secondary hover:text-primary-600 px-3 py-2 rounded-xl"
                             >
                                 Sign In

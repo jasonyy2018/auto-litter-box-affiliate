@@ -1,33 +1,22 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Calendar, User, Info, ShieldCheck, Zap, BookOpen } from 'lucide-react';
-import { generateMetadata as generateSeoMetadata } from '@/lib/seo';
-import { affiliateDisclosure } from '@/lib/affiliate';
-import { getAllProducts } from '@/lib/products';
-import ProductCard from '@/components/ProductCard';
+import { ArrowRight, Info, ShieldCheck, Zap } from 'lucide-react';
+import { generateMetadata as generateSeoMetadata, generateBreadcrumbSchema } from '@/lib/seo';
+import Breadcrumb from '@/components/Breadcrumb';
 
 const guides: Record<string, {
    title: string;
    description: string;
    readTime: string;
+   factors: string[];
    content: React.ReactNode;
-   faqs: { question: string; answer: string }[];
 }> = {
    'how-to-choose': {
       title: 'How to Choose an Automatic Litter Box',
       description: 'A comprehensive guide to help you select the perfect automatic litter box for your cat and home.',
       readTime: '10 min read',
-      faqs: [
-         {
-            question: 'What size automatic litter box do I need?',
-            answer: 'Consider your cat\'s size and weight. For cats over 15 lbs, choose a larger model like the Litter-Robot 4. For average-sized cats, most models will work well.',
-         },
-         {
-            question: 'How much should I spend?',
-            answer: 'Quality automatic litter boxes range from $400-$700. Budget options start around $400, while premium models are $600+. Consider it a long-term investment in convenience.',
-         },
-      ],
+      factors: ['Size & Capacity', 'Noise Level', 'Safety Features', 'App Integration'],
       content: (
          <div className="space-y-16">
             <section>
@@ -108,6 +97,111 @@ const guides: Record<string, {
          </div>
       ),
    },
+   'automatic-vs-traditional': {
+      title: 'Automatic vs Traditional Litter Boxes',
+      description: 'Compare automatic and traditional litter boxes to determine which is right for you.',
+      readTime: '7 min read',
+      factors: ['Convenience', 'Upfront Cost', 'Odor Control', 'Long-Term Value'],
+      content: (
+         <div className="space-y-16">
+            <section>
+               <h2 className="text-2xl font-bold text-[#1A1918] mb-4">The Short Answer</h2>
+               <p className="text-[#6D6C6A] leading-relaxed">
+                  The debate between automatic and traditional litter boxes comes down to convenience vs. upfront cost.
+                  Automatic boxes eliminate daily scooping and improve odor control, while traditional boxes stay
+                  affordable and simple. Here is how the two compare over a full ownership lifecycle.
+               </p>
+            </section>
+
+            <section className="grid md:grid-cols-2 gap-6">
+               <div className="bg-white p-8 rounded-2xl border border-[#E5E4E1]">
+                  <h3 className="text-lg font-bold text-[#3D8A5A] mb-4">Automatic Litter Box</h3>
+                  <ul className="space-y-2 text-sm text-[#3D8A5A]">
+                     <li>✓ No daily scooping</li>
+                     <li>✓ Better odor control</li>
+                     <li>✓ Health &amp; weight monitoring</li>
+                     <li>✓ Cleaner for your cat</li>
+                     <li>✓ Less litter waste</li>
+                  </ul>
+                  <ul className="space-y-2 text-sm text-[#B91C1C] mt-4 pt-4 border-t border-[#E5E4E1]">
+                     <li>✗ Higher upfront cost ($400–$700)</li>
+                     <li>✗ Larger footprint</li>
+                     <li>✗ Requires power</li>
+                     <li>✗ Adjustment period needed</li>
+                  </ul>
+               </div>
+               <div className="bg-white p-8 rounded-2xl border border-[#E5E4E1]">
+                  <h3 className="text-lg font-bold text-[#1A1918] mb-4">Traditional Litter Box</h3>
+                  <ul className="space-y-2 text-sm text-[#3D8A5A]">
+                     <li>✓ Low cost ($20–$50)</li>
+                     <li>✓ Simple design</li>
+                     <li>✓ No power needed</li>
+                     <li>✓ Familiar to cats</li>
+                  </ul>
+                  <ul className="space-y-2 text-sm text-[#B91C1C] mt-4 pt-4 border-t border-[#E5E4E1]">
+                     <li>✗ Daily scooping required</li>
+                     <li>✗ Weaker odor control</li>
+                     <li>✗ More litter tracked through the home</li>
+                     <li>✗ No health insights</li>
+                  </ul>
+               </div>
+            </section>
+
+            <section>
+               <h2 className="text-2xl font-bold text-[#1A1918] mb-6">Cost Comparison Over 10 Years</h2>
+               <div className="overflow-x-auto bg-white rounded-2xl border border-[#E5E4E1]">
+                  <table className="w-full text-sm text-left">
+                     <thead className="bg-[#F5F4F1] text-[#1A1918]">
+                        <tr>
+                           <th className="p-4 font-bold">Factor</th>
+                           <th className="p-4 font-bold">Automatic</th>
+                           <th className="p-4 font-bold">Traditional</th>
+                        </tr>
+                     </thead>
+                     <tbody className="text-[#6D6C6A]">
+                        <tr className="border-t border-[#E5E4E1]"><td className="p-4">Initial Cost</td><td className="p-4">$600</td><td className="p-4">$30</td></tr>
+                        <tr className="border-t border-[#E5E4E1]"><td className="p-4">Litter</td><td className="p-4">$1,800</td><td className="p-4">$2,400</td></tr>
+                        <tr className="border-t border-[#E5E4E1]"><td className="p-4">Replacements</td><td className="p-4">$0</td><td className="p-4">$150</td></tr>
+                        <tr className="border-t border-[#E5E4E1] font-bold text-[#1A1918]"><td className="p-4">Total</td><td className="p-4">$3,000</td><td className="p-4">$3,180</td></tr>
+                     </tbody>
+                  </table>
+               </div>
+               <p className="text-[#6D6C6A] mt-4 text-sm">Surprisingly similar — but an automatic box saves hours of scooping time.</p>
+            </section>
+
+            <section className="grid md:grid-cols-2 gap-6">
+               <div className="bg-[#3D8A5A] text-white p-8 rounded-2xl">
+                  <h3 className="text-lg font-bold mb-4">Choose Automatic If…</h3>
+                  <ul className="space-y-2 text-sm">
+                     <li>• You hate scooping</li>
+                     <li>• You have multiple cats</li>
+                     <li>• You travel frequently</li>
+                     <li>• Odor control is a priority</li>
+                  </ul>
+               </div>
+               <div className="bg-white p-8 rounded-2xl border border-[#E5E4E1]">
+                  <h3 className="text-lg font-bold text-[#1A1918] mb-4">Choose Traditional If…</h3>
+                  <ul className="space-y-2 text-sm text-[#6D6C6A]">
+                     <li>• Budget is tight</li>
+                     <li>• Your cat is anxious</li>
+                     <li>• Space is limited</li>
+                     <li>• You prefer simple solutions</li>
+                  </ul>
+               </div>
+            </section>
+
+            <section className="bg-white p-8 rounded-2xl border border-[#E5E4E1]">
+               <h2 className="text-2xl font-bold text-[#1A1918] mb-3">Our Verdict</h2>
+               <p className="text-[#6D6C6A] leading-relaxed">
+                  For most cat owners, automatic litter boxes are worth the investment. If you want to compare our
+                  tested models side by side, read our{' '}
+                  <Link href="/compare" className="text-[#3D8A5A] font-bold underline">comparison guide</Link>{' '}
+                  or try the <Link href="/quiz" className="text-[#3D8A5A] font-bold underline">30-second finder quiz</Link>.
+               </p>
+            </section>
+         </div>
+      ),
+   },
 };
 
 export async function generateStaticParams() {
@@ -131,20 +225,37 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
    const guide = guides[slug];
    if (!guide) notFound();
 
+   const breadcrumbSchema = generateBreadcrumbSchema([
+      { name: 'Home', url: '/' },
+      { name: 'Guides', url: '/guides' },
+      { name: guide.title, url: `/guides/${slug}` },
+   ]);
+
    return (
       <div className="bg-[#F5F4F1] min-h-screen font-sans">
+         <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+         />
          {/* Hero Section */}
-         <section className="bg-white py-[80px] px-6 lg:px-20 animate-fade-in border-b border-[#E5E4E1] relative z-10">
-            <div className="max-w-4xl mx-auto text-center flex flex-col items-center gap-8">
-               <div className="inline-flex items-center px-[16px] py-[8px] bg-[#3D8A5A15] rounded-full">
-                  <span className="text-[14px] font-bold text-[#3D8A5A] uppercase tracking-wider">Buyer's Guide 2026</span>
+         <section className="bg-white py-10 sm:py-[80px] px-4 sm:px-6 lg:px-20 animate-fade-in border-b border-[#E5E4E1] relative z-10">
+            <div className="max-w-4xl mx-auto text-center flex flex-col items-center gap-6 sm:gap-8">
+               <div className="w-full text-left max-w-3xl">
+                  <Breadcrumb items={[
+                     { label: 'Home', href: '/' },
+                     { label: 'Guides', href: '/guides' },
+                     { label: guide.title },
+                  ]} />
+               </div>
+               <div className="inline-flex items-center px-4 py-2 bg-[#3D8A5A15] rounded-full">
+                  <span className="text-xs sm:text-sm font-bold text-[#3D8A5A] uppercase tracking-wider">Buyer&apos;s Guide 2026</span>
                </div>
 
-               <h1 className="text-[52px] font-bold text-[#1A1918] leading-[1.1] tracking-tight">
-                  How to Choose an<br />Automatic Litter Box
+               <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-bold text-[#1A1918] leading-[1.1] tracking-tight">
+                  {guide.title}
                </h1>
 
-               <p className="text-[20px] text-[#6D6C6A] max-w-2xl font-normal leading-relaxed">
+               <p className="text-base sm:text-xl text-[#6D6C6A] max-w-2xl font-normal leading-relaxed">
                   {guide.description}
                </p>
 
@@ -154,52 +265,42 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                   </div>
                   <div className="text-left">
                      <div className="text-[15px] font-bold text-[#1A1918]">Written by Michael Torres</div>
-                     <div className="text-[13px] text-[#9C9B99] font-medium leading-tight">Cat behaviorist & product expert · {guide.readTime}</div>
+                     <div className="text-[13px] text-[#9C9B99] font-medium leading-tight">Cat behaviorist &amp; product expert · {guide.readTime}</div>
                   </div>
                </div>
             </div>
          </section>
 
-         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 py-16 px-6 lg:px-20">
+         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 py-10 sm:py-16 px-4 sm:px-6 lg:px-20">
             {/* Sidebar - Quick Info */}
             <aside className="hidden lg:block lg:col-span-3">
                <div className="sticky top-[120px] bg-white rounded-2xl p-8 border border-[#E5E4E1]">
                   <h3 className="text-[14px] font-bold text-[#1A1918] uppercase tracking-widest mb-6 border-b border-gray-100 pb-4">Key Factors</h3>
                   <ul className="space-y-4 text-[15px] font-medium text-[#6D6C6A]">
-                     <li className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#3D8A5A]" />
-                        Size & Capacity
-                     </li>
-                     <li className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#3D8A5A]" />
-                        Noise Level
-                     </li>
-                     <li className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#3D8A5A]" />
-                        Safety Features
-                     </li>
-                     <li className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#3D8A5A]" />
-                        App Integration
-                     </li>
+                     {guide.factors.map((factor) => (
+                        <li key={factor} className="flex items-center gap-2">
+                           <div className="w-1.5 h-1.5 rounded-full bg-[#3D8A5A]" />
+                           {factor}
+                        </li>
+                     ))}
                   </ul>
                </div>
             </aside>
 
             {/* Content */}
-            <div className="lg:col-span-9">
+            <div className="lg:col-span-9 min-w-0">
                <div className="animate-fade-in-up">
                   {guide.content}
                </div>
 
-               <section className="mt-16 bg-[#3D8A5A] rounded-[32px] p-12 text-center text-white shadow-xl">
-                  <h2 className="text-[36px] font-bold mb-6">Ready to Find Your Match?</h2>
-                  <p className="text-[18px] opacity-90 mb-10 max-w-xl mx-auto">
+               <section className="mt-16 bg-[#3D8A5A] rounded-2xl sm:rounded-[32px] p-8 sm:p-12 text-center text-white shadow-xl">
+                  <h2 className="text-2xl sm:text-[36px] font-bold mb-6">Ready to Find Your Match?</h2>
+                  <p className="text-base sm:text-[18px] opacity-90 mb-8 sm:mb-10 max-w-xl mx-auto">
                      Our experts have narrowed down the market to the top 3 contenders for 2026.
                   </p>
                   <Link
                      href="/best"
-                     className="inline-flex items-center gap-3 px-10 py-5 bg-white text-[#3D8A5A] font-bold rounded-2xl hover:bg-gray-50 transition-all shadow-xl active:scale-95"
+                     className="inline-flex items-center gap-3 px-8 sm:px-10 py-4 sm:py-5 bg-white text-[#3D8A5A] font-bold rounded-2xl hover:bg-gray-50 transition-all shadow-xl active:scale-95"
                   >
                      See Our Top Picks
                      <ArrowRight className="w-6 h-6" />

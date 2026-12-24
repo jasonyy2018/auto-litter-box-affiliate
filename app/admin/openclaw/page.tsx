@@ -253,7 +253,7 @@ export default function OpenClawTester() {
             "autolitterbox": {
                 "url": "https://alit.togomol.com/api/mcp",
                 "headers": {
-                    "Authorization": "Bearer " + (getToken() || "admin123")
+                    "Authorization": "Bearer " + (getToken() || "")
                 }
             }
         }

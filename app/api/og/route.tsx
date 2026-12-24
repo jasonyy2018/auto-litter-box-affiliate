@@ -7,10 +7,10 @@ export async function GET(request: NextRequest) {
     try {
         const { searchParams } = new URL(request.url);
 
-        const title = searchParams.get('title') || 'Best Automatic Litter Boxes 2026';
-        const subtitle = searchParams.get('subtitle') || 'Tested by Cat Care Experts';
-        const price = searchParams.get('price');
-        const badge = searchParams.get('badge') || 'Expert Pick';
+        const title = (searchParams.get('title') || 'Best Automatic Litter Boxes 2026').slice(0, 90);
+        const subtitle = (searchParams.get('subtitle') || 'Tested by Cat Care Experts').slice(0, 120);
+        const price = (searchParams.get('price') || '').replace(/[^0-9.,]/g, '').slice(0, 10);
+        const badge = (searchParams.get('badge') || 'Expert Pick').slice(0, 28);
 
         return new ImageResponse(
             (
@@ -110,7 +110,7 @@ export async function GET(request: NextRequest) {
                                     boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
                                 }}
                             >
-                                ${price}
+                                {`$${price}`}
                             </div>
                         )}
                     </div>
@@ -119,6 +119,9 @@ export async function GET(request: NextRequest) {
             {
                 width: 1200,
                 height: 630,
+                headers: {
+                    'Cache-Control': 'public, max-age=86400, immutable',
+                },
             }
         );
     } catch (e: any) {

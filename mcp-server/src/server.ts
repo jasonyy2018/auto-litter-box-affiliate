@@ -9,7 +9,11 @@
 import readline from 'readline';
 
 const STORE_BASE_URL = process.env.STORE_BASE_URL || 'https://alit.togomol.com';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+if (!ADMIN_PASSWORD) {
+    console.error('ADMIN_PASSWORD environment variable is required');
+    process.exit(1);
+}
 
 const TOOLS = [
     {

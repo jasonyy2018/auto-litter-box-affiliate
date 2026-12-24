@@ -27,14 +27,14 @@ const Footer = () => {
         'Lab Reviews & Tests': [
             { label: 'Whisker Litter-Robot 4', href: '/reviews/litter-robot-4' },
             { label: 'PETKIT Pura Max', href: '/reviews/petkit-pura-max' },
-            { label: 'CatLink Scooper Luxury Pro', href: '/reviews/catlink-scooper-luxury-pro' },
+            { label: 'CatLink Scooper Smart Luxury', href: '/reviews/catlink-scooper' },
             { label: 'Full Comparison Matrix', href: '/compare' },
             { label: '30s Cat Match Quiz ✨', href: '/quiz' },
         ],
         'Customer Care & Trust': [
             { label: 'Track Your Order', href: '/dashboard' },
-            { label: '30-Day Return Policy', href: '/privacy' },
-            { label: 'US Express Shipping Terms', href: '/privacy' },
+            { label: '30-Day Return Policy', href: '/terms#returns' },
+            { label: 'US Express Shipping Terms', href: '/terms#shipping' },
             { label: 'Affiliate Partner Program', href: '/shop/affiliate/dashboard' },
             { label: 'Admin Login', href: '/admin/products' },
         ],

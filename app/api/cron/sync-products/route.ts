@@ -4,18 +4,18 @@ import { maintainAndFill300Products } from '@/scripts/auto-maintain-300-products
 function isAuthorized(request: NextRequest): boolean {
     const authHeader = request.headers.get('authorization');
     const token = authHeader?.replace('Bearer ', '');
-    const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+    const adminPassword = process.env.ADMIN_PASSWORD;
     const cronSecret = process.env.CRON_SECRET;
 
     // Check against either admin password or cron secret
-    if (token && (token === adminPassword || (cronSecret && token === cronSecret))) {
+    if (token && ((adminPassword && token === adminPassword) || (cronSecret && token === cronSecret))) {
         return true;
     }
 
     // Also check query param ?secret=
     const { searchParams } = new URL(request.url);
     const querySecret = searchParams.get('secret');
-    if (querySecret && (querySecret === adminPassword || (cronSecret && querySecret === cronSecret))) {
+    if (querySecret && ((adminPassword && querySecret === adminPassword) || (cronSecret && querySecret === cronSecret))) {
         return true;
     }
 

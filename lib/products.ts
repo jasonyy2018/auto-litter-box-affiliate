@@ -44,7 +44,7 @@ export function getProductById(id: string): Product | undefined {
 }
 
 export function getAllProducts(): Product[] {
-  return products.sort((a, b) => a.rank - b.rank);
+  return [...products].sort((a, b) => a.rank - b.rank);
 }
 
 export function getProductsByBadge(badge: Product['badge']): Product[] {

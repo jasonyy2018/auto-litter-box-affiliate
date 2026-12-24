@@ -35,11 +35,11 @@ export default function ShopProductCard({ product }: ShopProductCardProps) {
         setTimeout(() => setAdded(false), 2000);
     };
 
-    const discount = product.originalPrice
+    const discount = product.originalPrice && product.originalPrice > product.price
         ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
-        : 25;
+        : 0;
 
-    const originalPrice = product.originalPrice || (product.price * 1.25);
+    const originalPrice = product.originalPrice || product.price;
 
     return (
         <Link href={`/shop/${product.slug}`} className="group block h-full">

@@ -2,15 +2,27 @@ services:
   app:
     build: .
     restart: always
+    # Public traffic enters through the Cloudflare tunnel (alit.togomol.com -> http://192.168.100.11:3000)
     ports:
-      - "3000:3000"
+      - "192.168.100.11:3000:3000"
+    env_file:
+      - .env
     environment:
       - NODE_ENV=production
+      - HOSTNAME=0.0.0.0
+      - PORT=3000
       - DATABASE_URL=postgresql://postgres:password123@db:5432/autolitter?schema=public
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     volumes:
       - /root/dockerdata/alitter/public:/app/public
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
 
   db:
     image: postgres:15-alpine
@@ -20,9 +32,14 @@ services:
       POSTGRES_PASSWORD: password123
       POSTGRES_DB: autolitter
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d autolitter"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   postgres_data:

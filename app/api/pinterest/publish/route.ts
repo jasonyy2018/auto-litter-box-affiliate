@@ -24,8 +24,8 @@ export async function POST(request: NextRequest) {
         const { type, id, boardId, password } = body;
 
         // Authenticate
-        const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
-        if (password !== adminPassword) {
+        const adminPassword = process.env.ADMIN_PASSWORD;
+        if (!adminPassword || password !== adminPassword) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 

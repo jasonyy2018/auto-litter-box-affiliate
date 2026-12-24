@@ -7,8 +7,8 @@ export async function GET(request: NextRequest) {
         const password = searchParams.get('password');
 
         // Authenticate
-        const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
-        if (password !== adminPassword) {
+        const adminPassword = process.env.ADMIN_PASSWORD;
+        if (!adminPassword || password !== adminPassword) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 

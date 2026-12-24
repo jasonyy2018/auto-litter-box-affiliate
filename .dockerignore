@@ -1,0 +1,45 @@
+# Dependencies & build output
+/node_modules
+/.next
+/out
+/build
+/dist
+
+# Version control & tooling
+/.git
+/.gitignore
+/.claude
+/.vscode
+/.idea
+*.tsbuildinfo
+
+# Secrets & local env (runtime env is injected with compose env_file)
+/.env
+/.env.*
+!/.env.example
+
+# Untracked docs, decks, screenshots and scratch artifacts
+/*.pdf
+/*.pptx
+/*.docx
+/*.pen
+/*.png
+/*.py
+/*.json
+!/package.json
+!/tsconfig.json
+!/data/*.json
+!/public/*.json
+!/public/**/*.json
+/build_log.txt
+/_import_log*.txt
+/read_docx.py
+/generate_deck.py
+/docx_content.json
+/screenshot_*.png
+/pdf_*.png
+
+# Not needed at runtime
+/backend
+/mcp-server
+/skills

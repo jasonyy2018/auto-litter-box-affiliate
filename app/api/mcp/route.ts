@@ -9,8 +9,8 @@ import { submitToIndexNow } from '@/lib/indexnow';
 function checkAuth(request: NextRequest): boolean {
     const authHeader = request.headers.get('authorization');
     const token = authHeader?.replace('Bearer ', '');
-    const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
-    return token === adminPassword;
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    return !!adminPassword && !!token && token === adminPassword;
 }
 
 const TOOLS = [

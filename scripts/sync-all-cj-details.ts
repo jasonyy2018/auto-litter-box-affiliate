@@ -15,7 +15,9 @@ if (fs.existsSync(envPath)) {
         }
     }
 }
-process.env.CJ_API_KEY ||= 'CJ1277084@api@adc541e7b3614adba215eb7686504073';
+if (!process.env.CJ_API_KEY) {
+    throw new Error('CJ_API_KEY environment variable is not set. Add it to .env');
+}
 
 import { getProductDetail } from '../lib/cjApi';
 import { sanitizeCJDescription, stripHtmlTags, mapCJVariants, enrichProductImages } from '../lib/cjSanitizer';

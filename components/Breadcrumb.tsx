@@ -5,7 +5,7 @@ import { ChevronRight } from 'lucide-react';
 
 interface BreadcrumbItem {
   label: string;
-  href: string;
+  href?: string;
 }
 
 interface BreadcrumbProps {
@@ -21,8 +21,8 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
             {index > 0 && (
               <ChevronRight className="w-3.5 h-3.5" />
             )}
-            {index === items.length - 1 ? (
-              <span className="text-text-secondary font-medium" aria-current="page">
+            {index === items.length - 1 || !item.href ? (
+              <span className="text-text-secondary font-medium" aria-current={index === items.length - 1 ? 'page' : undefined}>
                 {item.label}
               </span>
             ) : (

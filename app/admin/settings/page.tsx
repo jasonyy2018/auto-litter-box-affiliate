@@ -266,6 +266,9 @@ export default function AdminSettingsPage() {
                             <Field label="Store Name" hint="Shown in the header/footer branding, page titles and newsletter privacy note.">
                                 <input className={inputClass} value={settings.store.name} onChange={(e) => setStore({ name: e.target.value })} />
                             </Field>
+                            <Field label="Tagline" hint="Small line under the logo in the header and footer. Keep it short (3–5 words).">
+                                <input className={inputClass} value={settings.store.tagline} onChange={(e) => setStore({ tagline: e.target.value })} maxLength={80} />
+                            </Field>
                             <Field label="Support Email">
                                 <input className={inputClass} value={settings.store.supportEmail} onChange={(e) => setStore({ supportEmail: e.target.value })} />
                             </Field>

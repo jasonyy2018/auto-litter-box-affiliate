@@ -21,7 +21,11 @@ export default function LayoutWrapper({ children, settings }: { children: React.
             <Header settings={settings} />
             <main className="grow">{children}</main>
             <Footer settings={settings} />
-            <CartDrawer freeShippingThreshold={settings?.shipping.freeShippingThreshold} />
+            <CartDrawer
+                freeShippingThreshold={settings?.shipping.freeShippingThreshold}
+                coupons={settings?.marketing.coupons}
+                returnWindowDays={settings?.trust.returnWindowDays}
+            />
             <AiChatWidget />
         </div>
     );

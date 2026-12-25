@@ -10,8 +10,8 @@ import BuyButton from '@/components/BuyButton';
 import NewsletterForm from '@/components/NewsletterForm';
 
 export const metadata: Metadata = generateSeoMetadata({
-  title: 'Automatic Litter Box Deals & Current Prices',
-  description: 'Current prices and savings on AutoLitter Select self-cleaning litter boxes, plus ways to save on everyday cat litter box supplies.',
+  title: 'Current Deals & Coupon Codes',
+  description: 'Active coupon codes, multi-pack savings and free US shipping offers at AutoLitterBox Pro — plus current prices on our US-warehouse store and top picks.',
   path: '/deals',
 });
 
@@ -106,10 +106,10 @@ export default async function DealsPage() {
             Current Prices
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
-            Automatic Litter Box Prices &amp; Offers
+            Current Deals &amp; Coupon Codes
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Current pricing on our self-cleaning litter boxes, plus any active coupon codes. Prices reflect what you pay at checkout today.
+            Active coupon codes, multi-pack savings and free US shipping over ${freeShipping} — plus current pricing on our top picks. Enter one code at checkout; the best code for your cart is suggested automatically.
           </p>
         </div>
       </section>

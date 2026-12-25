@@ -2,18 +2,20 @@ import { Metadata } from 'next';
 
 export const siteConfig = {
   name: 'AutoLitterBox Pro',
-  description: 'Expert reviews, comparisons, and buying guides for automatic cat litter boxes. Find the best self-cleaning litter box for your feline friend.',
+  description: 'Shop home and appliance care essentials — cleaning and descaling tablets for garbage disposals, washing machines and coffee machines — plus independent reviews and hand-picked US-warehouse cat litter boxes. Free US shipping over $50.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://alit.togomol.com',
   ogImage: '/images/og-image.jpg',
   author: 'AutoLitterBox Pro Team',
   twitterHandle: '@autolitterbox',
   keywords: [
+    'garbage disposal cleaner tablets',
+    'washing machine cleaning tablets',
+    'coffee machine cleaning tablets',
+    'appliance care',
+    'descaling tablets',
     'automatic litter box',
     'self-cleaning litter box',
-    'smart litter box',
-    'cat litter box',
-    'best automatic litter box',
-    'litter box reviews',
+    'cat litter box enclosure',
   ],
 };
 

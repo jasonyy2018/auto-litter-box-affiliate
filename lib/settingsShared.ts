@@ -17,6 +17,7 @@ export interface CouponSetting {
 export interface SiteSettings {
   store: {
     name: string;
+    tagline: string;
     supportEmail: string;
     currency: string;
   };
@@ -65,6 +66,7 @@ export interface SiteSettings {
 export const DEFAULT_SETTINGS: SiteSettings = {
   store: {
     name: 'AutoLitterBox Pro',
+    tagline: 'Home & Appliance Care Essentials',
     supportEmail: 'support@alit.togomol.com',
     currency: 'USD',
   },
@@ -141,6 +143,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
 export type PublicSettings = Omit<SiteSettings, 'seo'>;
 
+/** localStorage key used to carry a bundle coupon (e.g. SAVE10) from the product page to checkout. */
+export const PENDING_COUPON_STORAGE_KEY = 'alit_pending_coupon';
+
 function str(value: unknown, fallback: string, max = 500): string {
   if (typeof value !== 'string') return fallback;
   const trimmed = value.trim();
@@ -197,6 +202,7 @@ export function normalizeSettings(input: any, base: SiteSettings = DEFAULT_SETTI
   return {
     store: {
       name: str(src.store?.name, base.store.name, 80),
+      tagline: str(src.store?.tagline, base.store.tagline, 80),
       supportEmail: optionalStr(src.store?.supportEmail, 120) || base.store.supportEmail,
       currency: optionalStr(src.store?.currency, 8).toUpperCase() || base.store.currency,
     },

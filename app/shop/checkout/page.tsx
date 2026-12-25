@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useCart } from '@/lib/CartContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Shield, Lock, Truck, AlertCircle, CheckCircle, ArrowLeft, Tag, X } from 'lucide-react';
 import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
+import { PENDING_COUPON_STORAGE_KEY, type CouponSetting } from '@/lib/settingsShared';
 
 interface ShippingSettings {
     freeShippingThreshold: number;
@@ -50,6 +51,7 @@ export default function CheckoutPage() {
     const [couponError, setCouponError] = useState('');
     const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discountAmount: number; message: string } | null>(null);
     const [couponForSubtotal, setCouponForSubtotal] = useState<number | null>(null);
+    const [coupons, setCoupons] = useState<CouponSetting[]>([]);
 
     // Totals returned by the server when the PayPal order is created
     const [serverOrder, setServerOrder] = useState<{ orderID: string; total: number; currency: string } | null>(null);
@@ -78,6 +80,8 @@ export default function CheckoutPage() {
                         currency: data?.data?.store?.currency || 'USD',
                     });
                 }
+                const couponList = data?.data?.marketing?.coupons;
+                if (Array.isArray(couponList)) setCoupons(couponList);
             })
             .catch((err) => console.error('Failed to load store settings', err))
             .finally(() => setIsClientLoaded(true));
@@ -165,8 +169,24 @@ export default function CheckoutPage() {
 
     const cartItemKey = useMemo(() => items.map((i) => `${i.id}:${i.variantId || ''}:${i.quantity}`).join('|'), [items]);
 
-    const applyCoupon = async () => {
-        const code = couponInput.trim();
+    // Best active coupon for the current subtotal (suggested with one click).
+    const bestCoupon = useMemo(() => {
+        if (coupons.length === 0 || subtotal <= 0) return null;
+        const now = Date.now();
+        let best: { code: string; discount: number; description?: string } | null = null;
+        for (const c of coupons) {
+            if (!c.isActive) continue;
+            if (c.expiryDate && new Date(c.expiryDate).getTime() < now) continue;
+            if (c.minSubtotal && subtotal < c.minSubtotal) continue;
+            const raw = c.type === 'percentage' ? subtotal * c.value : c.value;
+            const d = Math.round(Math.min(subtotal, raw) * 100) / 100;
+            if (d > 0 && (!best || d > best.discount)) best = { code: c.code, discount: d, description: c.description };
+        }
+        return best;
+    }, [coupons, subtotal]);
+
+    const applyCouponCode = useCallback(async (raw: string) => {
+        const code = raw.trim().toUpperCase();
         if (!code) return;
         setCouponLoading(true);
         setCouponError('');
@@ -190,7 +210,35 @@ export default function CheckoutPage() {
         } finally {
             setCouponLoading(false);
         }
-    };
+    }, [subtotal]);
+
+    const applyCoupon = () => applyCouponCode(couponInput);
+
+    // Auto-apply a bundle coupon carried over from the product page (e.g. SAVE10 for 2 packs).
+    useEffect(() => {
+        if (appliedCoupon || couponLoading) return;
+        if (coupons.length === 0 || subtotal <= 0) return;
+        let pending = '';
+        try {
+            pending = (localStorage.getItem(PENDING_COUPON_STORAGE_KEY) || '').trim().toUpperCase();
+        } catch {
+            return;
+        }
+        if (!pending) return;
+        const match = coupons.find((c) => c.code.toUpperCase() === pending);
+        if (!match) {
+            try { localStorage.removeItem(PENDING_COUPON_STORAGE_KEY); } catch { /* ignore */ }
+            return;
+        }
+        // Wait until the cart qualifies for the threshold; once applied the key is cleared.
+        if (match.minSubtotal && subtotal < match.minSubtotal) return;
+        try { localStorage.removeItem(PENDING_COUPON_STORAGE_KEY); } catch { /* ignore */ }
+        applyCouponCode(pending);
+    }, [coupons, subtotal, appliedCoupon, couponLoading, applyCouponCode]);
+
+    const activeCoupons = coupons.filter(
+        (c) => c.isActive && (!c.expiryDate || new Date(c.expiryDate).getTime() > Date.now())
+    );
 
     const removeCoupon = () => {
         setAppliedCoupon(null);
@@ -334,6 +382,24 @@ export default function CheckoutPage() {
                                     </div>
                                 ) : (
                                     <div>
+                                        {bestCoupon && (
+                                            <div className="mb-2 flex items-center justify-between gap-2 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
+                                                <span className="text-xs text-amber-900 font-semibold flex items-center gap-1.5">
+                                                    <Tag className="w-3.5 h-3.5 shrink-0" />
+                                                    <span>
+                                                        You qualify for <span className="font-mono font-black">{bestCoupon.code}</span> — save ${bestCoupon.discount.toFixed(2)}
+                                                    </span>
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => applyCouponCode(bestCoupon.code)}
+                                                    disabled={couponLoading}
+                                                    className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shrink-0 disabled:opacity-60"
+                                                >
+                                                    Apply
+                                                </button>
+                                            </div>
+                                        )}
                                         <div className="flex gap-2">
                                             <input
                                                 type="text"
@@ -352,6 +418,11 @@ export default function CheckoutPage() {
                                             </button>
                                         </div>
                                         {couponError && <p className="text-xs text-red-600 mt-1.5">{couponError}</p>}
+                                        {activeCoupons.length > 0 && (
+                                            <p className="text-[11px] text-text-muted mt-2">
+                                                Active codes: {activeCoupons.map((c) => c.code).join(' · ')}
+                                            </p>
+                                        )}
                                     </div>
                                 )}
                             </div>

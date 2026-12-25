@@ -3,7 +3,6 @@ import { prisma } from '@/lib/prisma';
 import { generateSeoBlog } from '@/lib/openai';
 import { createCJOrder, getProductDetail } from '@/lib/cjApi';
 import { getShopProductById } from '@/lib/shopProducts';
-import { maintainAndFill300Products } from '@/scripts/auto-maintain-300-products';
 import { submitToIndexNow } from '@/lib/indexnow';
 
 function checkAuth(request: NextRequest): boolean {
@@ -72,16 +71,10 @@ const TOOLS = [
     },
     {
         name: 'autolitter_maintain_300_products',
-        description: 'Perform automated catalog audit: checks CJ product stock, hides discontinued items, and supplements US warehouse products up to 300 active items.',
+        description: 'DISABLED. The storefront catalog is curated by hand and must not be auto-filled with bulk products. US stock status is refreshed by scripts/cj-stock-monitor.mjs on the server.',
         inputSchema: {
             type: 'object',
-            properties: {
-                targetCount: {
-                    type: 'number',
-                    description: 'Target active catalog count (default: 300)',
-                    default: 300,
-                },
-            },
+            properties: {},
         },
     },
     {
@@ -248,13 +241,15 @@ async function handleToolCall(name: string, args: any) {
         }
 
         case 'autolitter_maintain_300_products': {
-            const target = args.targetCount || 300;
-            const result = await maintainAndFill300Products({ targetCount: target });
             return {
                 content: [{
                     type: 'text',
-                    text: JSON.stringify(result, null, 2),
+                    text: JSON.stringify({
+                        success: false,
+                        error: 'Disabled: the catalog is curated by hand. Use scripts/cj-stock-monitor.mjs on the server to refresh US stock status.',
+                    }, null, 2),
                 }],
+                isError: true,
             };
         }
 

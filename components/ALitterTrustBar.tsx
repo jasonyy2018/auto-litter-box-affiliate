@@ -1,36 +1,44 @@
 'use client';
 
 import React from 'react';
-import { Truck, RotateCcw, ShieldCheck, HeartHandshake } from 'lucide-react';
+import { Truck, RotateCcw, ShieldCheck, PackageCheck } from 'lucide-react';
 
-export const ALitterTrustBar: React.FC = () => {
+interface ALitterTrustBarProps {
+    freeShippingThreshold?: number;
+    returnWindowDays?: number;
+}
+
+export const ALitterTrustBar: React.FC<ALitterTrustBarProps> = ({
+    freeShippingThreshold = 50,
+    returnWindowDays = 30,
+}) => {
     const trustItems = [
         {
             icon: Truck,
-            title: 'Free US Shipping Over $50',
-            subtitle: 'Orders under $50 ship at a flat standard rate',
+            title: `Free US Shipping Over $${freeShippingThreshold}`,
+            subtitle: 'Orders under that are quoted live by carrier at checkout',
             badge: 'US WAREHOUSE',
             badgeColor: 'bg-emerald-500/10 text-emerald-400',
         },
         {
             icon: RotateCcw,
-            title: '30-Day Return Policy',
-            subtitle: 'See our terms page for return details',
+            title: `${returnWindowDays}-Day Return Policy`,
+            subtitle: 'Simple returns — see our returns policy for details',
             badge: 'RETURNS',
             badgeColor: 'bg-blue-500/10 text-blue-400',
         },
         {
             icon: ShieldCheck,
             title: 'Secure PayPal Checkout',
-            subtitle: 'Pay with PayPal or major cards',
+            subtitle: 'Pay with PayPal or major cards — we never store card details',
             badge: 'PAYMENT',
             badgeColor: 'bg-purple-500/10 text-purple-400',
         },
         {
-            icon: HeartHandshake,
-            title: 'Consumables in Stock',
-            subtitle: 'Liners, carbon filters, and deodorizer refills',
-            badge: 'REFILLS',
+            icon: PackageCheck,
+            title: 'Stock Checked Every Day',
+            subtitle: 'Every listed item is verified in US stock each morning',
+            badge: 'IN STOCK',
             badgeColor: 'bg-amber-500/10 text-amber-400',
         },
     ];
@@ -38,7 +46,7 @@ export const ALitterTrustBar: React.FC = () => {
     return (
         <section className="w-full bg-gradient-to-r from-slate-900 via-primary-950 to-slate-900 text-white py-6 border-y border-slate-800">
             <div className="max-w-7xl mx-auto px-6 lg:px-20">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                     {trustItems.map((item, idx) => {
                         const Icon = item.icon;
                         return (

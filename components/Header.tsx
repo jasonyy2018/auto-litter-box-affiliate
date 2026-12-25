@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Cat, Menu, X, ShoppingBag, User, ChevronDown, ShieldCheck, Truck, Percent } from 'lucide-react';
+import { Sparkles, Menu, X, ShoppingBag, User, ChevronDown, ShieldCheck, Truck, Percent } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
 import { useSession, signOut } from 'next-auth/react';
 import type { SiteSettings } from '@/lib/settingsShared';
@@ -12,13 +12,26 @@ interface HeaderProps {
     settings?: SiteSettings;
 }
 
+const APPLIANCE_CARE_HREF = `/shop?category=${encodeURIComponent('Appliance Care')}`;
+const CAT_BOXES_HREF = `/shop?category=${encodeURIComponent('Cat Litter Boxes & Enclosures')}`;
+
+/** Split a store name so the last word can be highlighted (e.g. "AutoLitterBox Pro" → " Pro"). */
+function splitBrand(name: string): [string, string] {
+    const trimmed = (name || '').trim();
+    const idx = trimmed.lastIndexOf(' ');
+    if (idx <= 0) return [trimmed, ''];
+    return [trimmed.slice(0, idx), trimmed.slice(idx)];
+}
+
 const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-    const [isScenarioOpen, setIsScenarioOpen] = useState(false);
+    const [isReviewsOpen, setIsReviewsOpen] = useState(false);
     const { itemCount, toggleCart } = useCart();
     const { data: session } = useSession();
     const { announcement } = settings;
+    const [brandLead, brandTail] = splitBrand(settings.store.name || DEFAULT_SETTINGS.store.name);
+    const tagline = settings.store.tagline || DEFAULT_SETTINGS.store.tagline;
 
     const scenarios = [
         { label: 'Multi-Cat Homes', href: '/best/for-multiple-cats', desc: 'Listed for 2+ cat households' },
@@ -27,6 +40,14 @@ const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
         { label: 'Budget-Friendly Under $200', href: '/best/budget-friendly', desc: 'Lowest-priced self-cleaning pick' },
         { label: 'Smart App Tracking', href: '/best/self-cleaning', desc: 'Weight trends and visit logs' },
     ];
+
+    const reviewsLinks = [
+        { label: 'Best Automatic Litter Boxes', href: '/best', desc: 'Top picks and full reviews' },
+        { label: 'Compare Top Models', href: '/compare', desc: 'Side-by-side specs and prices' },
+        { label: 'Litter Box Quiz', href: '/quiz', desc: '30-second match for your cat' },
+    ];
+
+    const navLinkClass = 'text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors';
 
     return (
         <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E5E4E1] shadow-xs font-sans">
@@ -58,87 +79,84 @@ const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
 
             <nav className="max-w-7xl mx-auto px-6 lg:px-12">
                 <div className="flex justify-between items-center h-[76px]">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center gap-2.5 group">
+                    {/* Logo (store name + tagline come from Admin → Site Settings) */}
+                    <Link href="/" className="flex items-center gap-2.5 group shrink-0">
                         <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm">
-                            <Cat className="w-5 h-5 text-white" />
+                            <Sparkles className="w-5 h-5 text-white" />
                         </div>
                         <div className="flex flex-col">
-                            <span className="font-extrabold text-[22px] text-text-primary tracking-tight leading-none">
-                                Auto<span className="text-primary-600">Litter</span>
+                            <span className="font-extrabold text-[21px] text-text-primary tracking-tight leading-none whitespace-nowrap">
+                                {brandLead}<span className="text-primary-600">{brandTail}</span>
                             </span>
-                            <span className="text-[9px] font-bold tracking-widest text-text-muted uppercase mt-0.5">Smart Cat Essentials</span>
+                            <span className="text-[9px] font-bold tracking-[0.12em] text-text-muted uppercase mt-0.5 whitespace-nowrap">
+                                {tagline}
+                            </span>
                         </div>
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden lg:flex items-center gap-7">
-                        <Link
-                            href="/shop"
-                            className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors"
-                        >
+                    <div className="hidden lg:flex items-center gap-6">
+                        <Link href="/shop" className={navLinkClass}>
                             Shop
                         </Link>
+                        <Link href={APPLIANCE_CARE_HREF} className={navLinkClass}>
+                            Appliance Care
+                        </Link>
+                        <Link href={CAT_BOXES_HREF} className={navLinkClass}>
+                            Cat Litter Boxes
+                        </Link>
 
-                        {/* Scenario Dropdown */}
+                        {/* Reviews dropdown (reviews, comparison, quiz + scenario guides) */}
                         <div
                             className="relative"
-                            onMouseEnter={() => setIsScenarioOpen(true)}
-                            onMouseLeave={() => setIsScenarioOpen(false)}
+                            onMouseEnter={() => setIsReviewsOpen(true)}
+                            onMouseLeave={() => setIsReviewsOpen(false)}
                         >
                             <button
                                 type="button"
-                                className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors flex items-center gap-1 py-2"
+                                className={`${navLinkClass} flex items-center gap-1 py-2`}
                             >
-                                Best by Scenario
-                                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isScenarioOpen ? 'rotate-180 text-primary-600' : ''}`} />
+                                Reviews
+                                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isReviewsOpen ? 'rotate-180 text-primary-600' : ''}`} />
                             </button>
 
-                            {isScenarioOpen && (
+                            {isReviewsOpen && (
                                 <div className="absolute top-full left-0 w-72 bg-white rounded-2xl border border-[#E5E4E1] shadow-xl p-2.5 space-y-1 animate-fade-in z-50">
-                                    {scenarios.map((sc) => (
+                                    {reviewsLinks.map((sc) => (
                                         <Link
                                             key={sc.label}
                                             href={sc.href}
                                             className="block p-2.5 rounded-xl hover:bg-surface-bg transition-colors"
-                                            onClick={() => setIsScenarioOpen(false)}
+                                            onClick={() => setIsReviewsOpen(false)}
                                         >
                                             <p className="text-xs font-bold text-text-primary">{sc.label}</p>
                                             <p className="text-[11px] text-text-muted mt-0.5">{sc.desc}</p>
                                         </Link>
                                     ))}
-                                    <div className="border-t border-gray-100 pt-1.5 mt-1">
-                                        <Link
-                                            href="/compare"
-                                            className="block p-2 text-center text-xs font-bold text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
-                                            onClick={() => setIsScenarioOpen(false)}
-                                        >
-                                            Compare Top Models →
-                                        </Link>
+                                    <div className="border-t border-gray-100 pt-2 mt-1 px-2.5 pb-1">
+                                        <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Best by Scenario</span>
+                                    </div>
+                                    <div className="space-y-0.5">
+                                        {scenarios.map((sc) => (
+                                            <Link
+                                                key={sc.label}
+                                                href={sc.href}
+                                                className="block px-2.5 py-1.5 rounded-lg text-xs font-semibold text-text-secondary hover:bg-surface-bg hover:text-primary-600 transition-colors"
+                                                onClick={() => setIsReviewsOpen(false)}
+                                            >
+                                                {sc.label}
+                                            </Link>
+                                        ))}
                                     </div>
                                 </div>
                             )}
                         </div>
 
-                        <Link
-                            href="/quiz"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-50 border border-primary-100 text-primary-800 rounded-full font-bold text-[13px] hover:bg-primary-100 transition-colors"
-                        >
-                            Litter Box Quiz
-                        </Link>
-
-                        <Link
-                            href="/best"
-                            className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors"
-                        >
-                            Reviews
-                        </Link>
-
-                        <Link
-                            href="/blog"
-                            className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors"
-                        >
+                        <Link href="/blog" className={navLinkClass}>
                             Guides
+                        </Link>
+                        <Link href="/about" className={navLinkClass}>
+                            About
                         </Link>
                     </div>
 
@@ -214,7 +232,13 @@ const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
                 {isMenuOpen && (
                     <div className="lg:hidden py-4 border-t border-[#E5E4E1] space-y-2 animate-fade-in">
                         <Link href="/shop" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            Shop
+                            Shop All Products
+                        </Link>
+                        <Link href={APPLIANCE_CARE_HREF} className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
+                            Appliance Care Tablets
+                        </Link>
+                        <Link href={CAT_BOXES_HREF} className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
+                            Cat Litter Boxes &amp; Enclosures
                         </Link>
                         <Link href="/quiz" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-primary-800 bg-primary-50" onClick={() => setIsMenuOpen(false)}>
                             Litter Box Quiz
@@ -235,6 +259,15 @@ const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
                         </div>
                         <Link href="/blog" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
                             Guides &amp; Blog
+                        </Link>
+                        <Link href="/about" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
+                            About Us
+                        </Link>
+                        <Link href="/contact" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
+                            Contact &amp; Support
+                        </Link>
+                        <Link href="/dashboard" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
+                            Track My Order
                         </Link>
                         <Link href="/shop/affiliate/dashboard" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-emerald-700 bg-emerald-50" onClick={() => setIsMenuOpen(false)}>
                             Affiliate Partner Program

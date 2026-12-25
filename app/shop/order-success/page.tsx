@@ -18,10 +18,10 @@ function OrderSuccessContent() {
             <CheckCircle className="w-20 h-20 text-primary-600 mx-auto mb-6" />
             <h1 className="text-3xl font-bold text-text-primary mb-4">Payment Successful!</h1>
             <p className="text-text-secondary leading-relaxed mb-8">
-                Thank you for your order. We are preparing it for shipment from our US warehouse and will email tracking details as soon as it ships.
+                Thank you for your order. We&apos;re preparing it for shipment from our US warehouse — orders are usually handed to the carrier within 1–2 business days. Keep your order reference below: you will need it if you contact support about this order.
             </p>
             {orderId && (
-                <div className="bg-surface-bg p-4 rounded-xl mb-8">
+                <div className="bg-surface-bg p-4 rounded-xl mb-6">
                     <p className="text-sm font-bold text-text-primary">Order Reference ID</p>
                     <p className="text-lg font-mono text-text-muted mt-1 break-all">{orderId}</p>
                     {Number.isFinite(value) && value > 0 && (
@@ -31,6 +31,13 @@ function OrderSuccessContent() {
                     )}
                 </div>
             )}
+            <p className="text-xs text-text-muted mb-6">
+                Need tracking or have a question? Email{' '}
+                <a href="mailto:support@alit.togomol.com" className="text-primary-700 font-semibold hover:underline">support@alit.togomol.com</a>{' '}
+                with your order reference — we reply within 1 business day. See our{' '}
+                <Link href="/shipping" className="text-primary-700 font-semibold hover:underline">Shipping Policy</Link> and{' '}
+                <Link href="/returns" className="text-primary-700 font-semibold hover:underline">Returns</Link> pages.
+            </p>
             <Link
                 href="/shop"
                 className="inline-block w-full py-4 bg-primary-600 hover:bg-[#2D6A44] text-white font-bold text-lg rounded-xl transition-all shadow-lg"

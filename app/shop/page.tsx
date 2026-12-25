@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, useState, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
     Search, LayoutGrid, List, ChevronDown, Package,
     ChevronLeft, ChevronRight, Truck, Sparkles, SlidersHorizontal
@@ -9,11 +10,15 @@ import ShopProductCard from '@/components/ShopProductCard';
 import ShopProductListItem from '@/components/ShopProductListItem';
 import type { ShopProduct } from '@/lib/shopProducts';
 
-export default function ShopPage() {
+function ShopPageInner() {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const categoryParam = searchParams.get('category') || '';
+
     const [products, setProducts] = useState<ShopProduct[]>([]);
     const [categories, setCategories] = useState<string[]>([]);
     const [loading, setLoading] = useState(true);
-    const [selectedCategory, setSelectedCategory] = useState<string>('');
+    const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam);
     const [sortBy, setSortBy] = useState('newest');
     const [searchQuery, setSearchQuery] = useState('');
     const [page, setPage] = useState(1);
@@ -21,6 +26,24 @@ export default function ShopPage() {
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
     const [totalPages, setTotalPages] = useState(1);
     const [total, setTotal] = useState(0);
+    const [freeThreshold, setFreeThreshold] = useState(50);
+
+    // Keep the selected category in sync with the URL (?category=...) so nav links
+    // and shared links always land on the right category.
+    useEffect(() => {
+        setSelectedCategory(categoryParam);
+        setPage(1);
+    }, [categoryParam]);
+
+    useEffect(() => {
+        fetch('/api/settings')
+            .then((res) => res.json())
+            .then((data) => {
+                const ft = Number(data?.data?.shipping?.freeShippingThreshold);
+                if (Number.isFinite(ft) && ft >= 0) setFreeThreshold(ft);
+            })
+            .catch(() => { /* keep default */ });
+    }, []);
 
     useEffect(() => {
         fetchProducts();
@@ -54,6 +77,11 @@ export default function ShopPage() {
     function handleCategoryChange(cat: string) {
         setSelectedCategory(cat);
         setPage(1);
+        const params = new URLSearchParams(searchParams.toString());
+        if (cat) params.set('category', cat);
+        else params.delete('category');
+        const qs = params.toString();
+        router.replace(qs ? `/shop?${qs}` : '/shop', { scroll: false });
     }
 
     function handleSortChange(s: string) {
@@ -81,7 +109,7 @@ export default function ShopPage() {
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-full shadow-2xs">
                         <Truck className="w-3.5 h-3.5 text-emerald-600" />
                         <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
-                            US Warehouse Stock &amp; Free Shipping Over $50
+                            US Warehouse Stock &amp; Free Shipping Over ${freeThreshold}
                         </span>
                     </div>
 
@@ -90,7 +118,7 @@ export default function ShopPage() {
                     </h1>
 
                     <p className="text-xs sm:text-base text-text-secondary max-w-2xl mx-auto font-medium">
-                        Curated appliance-care consumables — cleaning tablets for garbage disposals, washing machines, and coffee machines — plus a small, hand-picked selection of US-warehouse cat litter boxes and enclosures. Free US shipping on orders over $50.
+                        Curated appliance-care consumables — cleaning tablets for garbage disposals, washing machines, and coffee machines — plus a small, hand-picked selection of US-warehouse cat litter boxes and enclosures. Free US shipping on orders over ${freeThreshold}.
                     </p>
                 </div>
             </section>
@@ -190,7 +218,7 @@ export default function ShopPage() {
                                             ? 'bg-white text-primary-700 shadow-2xs'
                                             : 'text-text-muted hover:text-text-primary'
                                     }`}
-                                    title="Grid View (网格视图)"
+                                    title="Grid View"
                                     aria-label="Grid View"
                                 >
                                     <LayoutGrid className="w-4 h-4" />
@@ -203,7 +231,7 @@ export default function ShopPage() {
                                             ? 'bg-white text-primary-700 shadow-2xs'
                                             : 'text-text-muted hover:text-text-primary'
                                     }`}
-                                    title="List View (列表视图)"
+                                    title="List View"
                                     aria-label="List View"
                                 >
                                     <List className="w-4 h-4" />
@@ -311,12 +339,29 @@ export default function ShopPage() {
                             <p className="text-xs text-text-muted max-w-sm px-4">
                                 {searchQuery
                                     ? 'Try adjusting your search terms or selecting another category filter.'
-                                    : 'Products will appear here once synchronized with CJ Dropshipping.'}
+                                    : 'No in-stock products in this category right now. We hide items as soon as they sell out — check back soon or browse all products.'}
                             </p>
+                            {!searchQuery && selectedCategory && (
+                                <button
+                                    type="button"
+                                    onClick={() => handleCategoryChange('')}
+                                    className="mt-4 px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-500 text-white text-xs font-bold transition-colors"
+                                >
+                                    Browse All Products
+                                </button>
+                            )}
                         </div>
                     )}
                 </div>
             </section>
         </div>
+    );
+}
+
+export default function ShopPage() {
+    return (
+        <Suspense fallback={<div className="min-h-screen bg-surface-bg" />}>
+            <ShopPageInner />
+        </Suspense>
     );
 }

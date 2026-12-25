@@ -1,17 +1,57 @@
 'use client';
 
-import React from 'react';
-import { X, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import React, { useMemo } from 'react';
+import { X, Minus, Plus, ShoppingBag, Trash2, Tag } from 'lucide-react';
 import SafeImage from './SafeImage';
 import { useCart } from '@/lib/CartContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { DEFAULT_SETTINGS } from '@/lib/settingsShared';
+import { DEFAULT_SETTINGS, type CouponSetting } from '@/lib/settingsShared';
 
-export default function CartDrawer({ freeShippingThreshold }: { freeShippingThreshold?: number }) {
+interface CartDrawerProps {
+    freeShippingThreshold?: number;
+    coupons?: CouponSetting[];
+    returnWindowDays?: number;
+}
+
+type SavingsTip =
+    | { kind: 'apply'; code: string; discount: number }
+    | { kind: 'unlock'; code: string; gap: number; desc: string };
+
+export default function CartDrawer({ freeShippingThreshold, coupons, returnWindowDays }: CartDrawerProps) {
     const router = useRouter();
     const { items, isOpen, closeCart, itemCount, subtotal, updateQuantity, removeFromCart, clearCart } = useCart();
     const threshold = freeShippingThreshold ?? DEFAULT_SETTINGS.shipping.freeShippingThreshold;
+    const returnDays = returnWindowDays ?? DEFAULT_SETTINGS.trust.returnWindowDays;
+
+    const savingsTip: SavingsTip | null = useMemo(() => {
+        if (subtotal <= 0) return null;
+        const now = Date.now();
+        const active = (coupons ?? DEFAULT_SETTINGS.marketing.coupons).filter(
+            (c) => c.isActive && (!c.expiryDate || new Date(c.expiryDate).getTime() > now)
+        );
+        if (active.length === 0) return null;
+        let best: { code: string; discount: number } | null = null;
+        for (const c of active) {
+            if (c.minSubtotal && subtotal < c.minSubtotal) continue;
+            const raw = c.type === 'percentage' ? subtotal * c.value : c.value;
+            const discount = Math.round(Math.min(subtotal, raw) * 100) / 100;
+            if (discount > 0 && (!best || discount > best.discount)) best = { code: c.code, discount };
+        }
+        if (best) return { kind: 'apply', code: best.code, discount: best.discount };
+        const upcoming = active
+            .filter((c) => c.minSubtotal && subtotal < c.minSubtotal)
+            .sort((a, b) => (a.minSubtotal || 0) - (b.minSubtotal || 0))[0];
+        if (upcoming) {
+            return {
+                kind: 'unlock',
+                code: upcoming.code,
+                gap: Math.round(((upcoming.minSubtotal || 0) - subtotal) * 100) / 100,
+                desc: upcoming.description || '',
+            };
+        }
+        return null;
+    }, [subtotal, coupons]);
 
     if (!isOpen) return null;
 
@@ -65,11 +105,30 @@ export default function CartDrawer({ freeShippingThreshold }: { freeShippingThre
                         </div>
                     )}
 
+                    {/* Coupon / savings tip (from Admin → Site Settings coupons) */}
+                    {items.length > 0 && savingsTip && (
+                        <div className="mb-6 -mt-2 p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-2">
+                            <Tag className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                            {savingsTip.kind === 'apply' ? (
+                                <p>
+                                    <strong>Save ${savingsTip.discount.toFixed(2)}:</strong> use code{' '}
+                                    <span className="font-mono font-black">{savingsTip.code}</span> at checkout.
+                                </p>
+                            ) : (
+                                <p>
+                                    Add <strong>${savingsTip.gap.toFixed(2)}</strong> more to unlock{' '}
+                                    <span className="font-mono font-black">{savingsTip.code}</span>
+                                    {savingsTip.desc ? ` — ${savingsTip.desc}` : ''}.
+                                </p>
+                            )}
+                        </div>
+                    )}
+
                     {items.length === 0 ? (
                         <div className="flex flex-col items-center justify-center h-full text-center">
                             <ShoppingBag className="w-16 h-16 text-[#D1D0CD] mb-4" />
                             <p className="text-lg font-semibold text-text-primary mb-2">Your cart is empty</p>
-                            <p className="text-text-muted text-sm mb-6">Browse our shop to find great products for your cat!</p>
+                            <p className="text-text-muted text-sm mb-6">Browse the shop for appliance care essentials and cat litter boxes.</p>
                             <Link
                                 href="/shop"
                                 onClick={closeCart}
@@ -155,7 +214,7 @@ export default function CartDrawer({ freeShippingThreshold }: { freeShippingThre
                             <span>•</span>
                             <span>PayPal Buyer Protection</span>
                             <span>•</span>
-                            <span>30-Day Returns</span>
+                            <span>{returnDays}-Day Returns</span>
                         </div>
                         <button
                             onClick={clearCart}

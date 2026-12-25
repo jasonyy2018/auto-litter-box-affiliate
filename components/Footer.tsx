@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Cat, ShieldCheck, Truck, RotateCcw, Lock } from 'lucide-react';
+import { Sparkles, ShieldCheck, Truck, RotateCcw, Lock } from 'lucide-react';
 import NewsletterForm from './NewsletterForm';
 import type { SiteSettings } from '@/lib/settingsShared';
 import { DEFAULT_SETTINGS } from '@/lib/settingsShared';
@@ -11,33 +11,51 @@ interface FooterProps {
     settings?: SiteSettings;
 }
 
+const APPLIANCE_CARE_HREF = `/shop?category=${encodeURIComponent('Appliance Care')}`;
+const CAT_BOXES_HREF = `/shop?category=${encodeURIComponent('Cat Litter Boxes & Enclosures')}`;
+
+function splitBrand(name: string): [string, string] {
+    const trimmed = (name || '').trim();
+    const idx = trimmed.lastIndexOf(' ');
+    if (idx <= 0) return [trimmed, ''];
+    return [trimmed.slice(0, idx), trimmed.slice(idx)];
+}
+
 const Footer = ({ settings = DEFAULT_SETTINGS }: FooterProps) => {
-    const footerLinks = {
-        'Shop by Scenario': [
-            { label: 'Multi-Cat Households', href: '/best/for-multiple-cats' },
-            { label: 'Large Cats (Maine Coons)', href: '/best/for-large-cats' },
-            { label: 'Studio & Small Apartments', href: '/best/for-small-apartments' },
-            { label: 'Budget-Friendly Picks', href: '/best/budget-friendly' },
-            { label: 'Smart App Picks', href: '/best/self-cleaning' },
-            { label: 'All Catalog Products', href: '/shop' },
-        ],
-        'Reviews & Comparisons': [
-            { label: 'Nebula Pro Self-Cleaning Litter Box', href: '/reviews/nebula-pro-self-cleaning-litter-box' },
-            { label: 'Aura Max Odor-Control Litter Box', href: '/reviews/aura-max-odor-control-litter-box' },
-            { label: 'Orbit Smart Self-Cleaning Litter Box', href: '/reviews/orbit-smart-litter-box' },
-            { label: 'Full Comparison', href: '/compare' },
-            { label: 'Litter Box Quiz', href: '/quiz' },
-        ],
-        'Customer Care': [
+    const [brandLead, brandTail] = splitBrand(settings.store.name || DEFAULT_SETTINGS.store.name);
+    const tagline = settings.store.tagline || DEFAULT_SETTINGS.store.tagline;
+
+    const footerLinks: Record<string, { label: string; href: string }[]> = {
+        'Shop': [
+            { label: 'Appliance Care Tablets', href: APPLIANCE_CARE_HREF },
+            { label: 'Cat Litter Boxes & Enclosures', href: CAT_BOXES_HREF },
+            { label: 'All Products', href: '/shop' },
+            { label: 'Deals & Coupons', href: '/deals' },
             { label: 'Track Your Order', href: '/dashboard' },
-            { label: `${settings.trust.returnWindowDays}-Day Return Policy`, href: '/terms#returns' },
-            { label: 'Shipping Terms', href: '/terms#shipping' },
+        ],
+        'Reviews & Guides': [
+            { label: 'Best Automatic Litter Boxes', href: '/best' },
+            { label: 'Compare Top Models', href: '/compare' },
+            { label: 'Litter Box Quiz', href: '/quiz' },
+            { label: 'Buying Guides & Blog', href: '/blog' },
+            { label: 'Multi-Cat Households', href: '/best/for-multiple-cats' },
+        ],
+        'Company': [
+            { label: 'About Us', href: '/about' },
+            { label: 'Contact Us', href: '/contact' },
             { label: 'Affiliate Partner Program', href: '/shop/affiliate/dashboard' },
-            { label: 'Admin Login', href: '/admin/products' },
+        ],
+        'Help': [
+            { label: 'FAQ', href: '/faq' },
+            { label: 'Shipping Policy', href: '/shipping' },
+            { label: 'Returns & Refunds', href: '/returns' },
+            { label: 'Terms of Service', href: '/terms' },
+            { label: 'Privacy Policy', href: '/privacy' },
         ],
     };
 
     const freeShipping = settings.shipping.freeShippingThreshold;
+    const returnDays = settings.trust.returnWindowDays;
 
     return (
         <footer className="bg-slate-950 text-slate-400 font-sans border-t border-slate-800">
@@ -72,19 +90,24 @@ const Footer = ({ settings = DEFAULT_SETTINGS }: FooterProps) => {
 
             {/* Main Footer Links */}
             <div className="max-w-7xl mx-auto px-6 lg:px-20 pt-16 pb-12">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-10 mb-12">
                     {/* Brand */}
-                    <div className="lg:col-span-2 space-y-4">
+                    <div className="col-span-2 space-y-4">
                         <Link href="/" className="flex items-center gap-2.5 group">
                             <div className="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm">
-                                <Cat className="w-5 h-5 text-white" />
+                                <Sparkles className="w-5 h-5 text-white" />
                             </div>
-                            <span className="font-extrabold text-[22px] text-white tracking-tight leading-none">
-                                Auto<span className="text-primary-500">Litter</span>
-                            </span>
+                            <div className="flex flex-col">
+                                <span className="font-extrabold text-[21px] text-white tracking-tight leading-none">
+                                    {brandLead}<span className="text-primary-500">{brandTail}</span>
+                                </span>
+                                <span className="text-[9px] font-bold tracking-[0.12em] text-slate-400 uppercase mt-0.5">
+                                    {tagline}
+                                </span>
+                            </div>
                         </Link>
                         <p className="text-sm leading-relaxed text-slate-300 max-w-sm">
-                            An independent shop and review site for self-cleaning litter boxes, litter box accessories, and everyday cat supplies. Ships from our US warehouse.
+                            An independent US-warehouse store for home and appliance care essentials — plus hand-picked cat litter boxes and enclosures. Stock is checked daily and every order ships from the United States.
                         </p>
 
                         {/* Trust Badges Minimal */}
@@ -95,11 +118,11 @@ const Footer = ({ settings = DEFAULT_SETTINGS }: FooterProps) => {
                             </div>
                             <div className="flex items-center gap-2 text-xs text-slate-300">
                                 <RotateCcw className="w-4 h-4 text-blue-400 shrink-0" />
-                                <span>{settings.trust.returnWindowDays}-Day Returns</span>
+                                <span>{returnDays}-Day Returns</span>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-slate-300">
                                 <Lock className="w-4 h-4 text-amber-400 shrink-0" />
-                                <span>Secure Checkout</span>
+                                <span>Secure PayPal Checkout</span>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-slate-300">
                                 <ShieldCheck className="w-4 h-4 text-purple-400 shrink-0" />

@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: {
-      default: `${siteName} - Automatic Litter Box Reviews, Comparisons & Shop`,
+      default: `${siteName} - Home & Appliance Care Essentials`,
       template: `%s | ${siteName}`,
     },
     description: siteConfig.description,

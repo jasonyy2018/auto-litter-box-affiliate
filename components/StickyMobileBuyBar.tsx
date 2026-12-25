@@ -3,13 +3,11 @@
 import React, { useState, useEffect } from 'react';
 import SafeImage from './SafeImage';
 import BuyButton from './BuyButton';
-import { Star } from 'lucide-react';
 
 interface StickyMobileBuyBarProps {
     productSlug: string;
     productName: string;
     price: number;
-    rating: number;
     image: string;
 }
 
@@ -17,7 +15,6 @@ export default function StickyMobileBuyBar({
     productSlug,
     productName,
     price,
-    rating,
     image,
 }: StickyMobileBuyBarProps) {
     const [isVisible, setIsVisible] = useState(false);
@@ -49,10 +46,6 @@ export default function StickyMobileBuyBar({
                         <h4 className="text-xs font-bold text-text-primary truncate">{productName}</h4>
                         <div className="flex items-center gap-1.5 mt-0.5">
                             <span className="text-sm font-extrabold text-primary-600">${price}</span>
-                            <div className="flex text-yellow-400 items-center">
-                                <Star className="w-3 h-3 fill-current" />
-                                <span className="text-[10px] font-bold text-text-muted ml-0.5">{rating}</span>
-                            </div>
                         </div>
                     </div>
                 </div>

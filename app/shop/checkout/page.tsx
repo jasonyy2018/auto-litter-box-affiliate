@@ -1,18 +1,35 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useCart } from '@/lib/CartContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Shield, Lock, Truck, AlertCircle, CheckCircle, ArrowLeft } from 'lucide-react';
+import { Shield, Lock, Truck, AlertCircle, CheckCircle, ArrowLeft, Tag, X } from 'lucide-react';
 import { PayPalScriptProvider, PayPalButtons } from '@paypal/react-paypal-js';
+
+interface ShippingSettings {
+    freeShippingThreshold: number;
+    fallbackBaseRate: number;
+    fallbackPerItemRate: number;
+    standardLabel: string;
+    currency: string;
+}
+
+const DEFAULT_SHIPPING: ShippingSettings = {
+    freeShippingThreshold: 50,
+    fallbackBaseRate: 9.95,
+    fallbackPerItemRate: 1.5,
+    standardLabel: 'Standard Shipping',
+    currency: 'USD',
+};
 
 export default function CheckoutPage() {
     const { items, subtotal, clearCart, itemCount } = useCart();
     const router = useRouter();
     const [clientId, setClientId] = useState<string | null>(null);
     const [isClientLoaded, setIsClientLoaded] = useState(false);
+    const [shippingSettings, setShippingSettings] = useState<ShippingSettings>(DEFAULT_SHIPPING);
 
     // Shipping address state
     const [fullName, setFullName] = useState('');
@@ -22,66 +39,105 @@ export default function CheckoutPage() {
     const [zip, setZip] = useState('');
 
     // Shipping calculation states
-    const [shippingCost, setShippingCost] = useState<number | null>(subtotal >= 50 ? 0 : null);
+    const [shippingCost, setShippingCost] = useState<number | null>(null);
     const [isCalculating, setIsCalculating] = useState(false);
-    const [shippingMessage, setShippingMessage] = useState(
-        subtotal >= 50 ? 'Free Shipping on orders over $50!' : 'Enter a 5-digit US ZIP code to calculate shipping.'
-    );
-    const [shippingMethod, setShippingMethod] = useState(subtotal >= 50 ? 'Free Standard Shipping' : '');
+    const [shippingMessage, setShippingMessage] = useState('Enter a 5-digit US ZIP code to calculate shipping.');
+    const [shippingMethod, setShippingMethod] = useState('');
+
+    // Coupon state
+    const [couponInput, setCouponInput] = useState('');
+    const [couponLoading, setCouponLoading] = useState(false);
+    const [couponError, setCouponError] = useState('');
+    const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discountAmount: number; message: string } | null>(null);
+    const [couponForSubtotal, setCouponForSubtotal] = useState<number | null>(null);
+
+    // Totals returned by the server when the PayPal order is created
+    const [serverOrder, setServerOrder] = useState<{ orderID: string; total: number; currency: string } | null>(null);
+
+    const freeThreshold = shippingSettings.freeShippingThreshold;
+    const currency = shippingSettings.currency;
 
     useEffect(() => {
-        // Fetch PayPal client config
         fetch('/api/paypal/config')
-            .then(res => res.json())
-            .then(data => {
-                if (data.clientId) {
-                    setClientId(data.clientId);
+            .then((res) => res.json())
+            .then((data) => {
+                if (data.clientId) setClientId(data.clientId);
+            })
+            .catch((err) => console.error('Failed to load PayPal config', err));
+
+        fetch('/api/settings')
+            .then((res) => res.json())
+            .then((data) => {
+                const s = data?.data?.shipping;
+                if (s) {
+                    setShippingSettings({
+                        freeShippingThreshold: Number(s.freeShippingThreshold ?? 50),
+                        fallbackBaseRate: Number(s.fallbackBaseRate ?? 9.95),
+                        fallbackPerItemRate: Number(s.fallbackPerItemRate ?? 1.5),
+                        standardLabel: s.standardLabel || 'Standard Shipping',
+                        currency: data?.data?.store?.currency || 'USD',
+                    });
                 }
             })
-            .catch(err => console.error('Failed to load PayPal config', err));
-            
-        setIsClientLoaded(true);
+            .catch((err) => console.error('Failed to load store settings', err))
+            .finally(() => setIsClientLoaded(true));
     }, []);
 
     useEffect(() => {
         if (isClientLoaded && itemCount === 0) {
-            // Nothing to checkout!
             router.push('/shop');
         }
     }, [isClientLoaded, itemCount, router]);
 
+    // Re-validate an applied coupon whenever the cart subtotal changes
+    useEffect(() => {
+        if (appliedCoupon && couponForSubtotal !== null && Math.abs(couponForSubtotal - subtotal) > 0.005) {
+            setAppliedCoupon(null);
+            setCouponForSubtotal(null);
+            setCouponError('Your cart changed — please apply the code again.');
+        }
+    }, [subtotal, appliedCoupon, couponForSubtotal]);
+
     // Handle real-time shipping cost fetching
     useEffect(() => {
-        if (subtotal >= 50) {
+        if (subtotal >= freeThreshold) {
             setShippingCost(0);
-            setShippingMessage('Free Shipping on orders over $50!');
+            setShippingMessage(`Free shipping on orders over $${freeThreshold}`);
             setShippingMethod('Free Standard Shipping');
             return;
         }
 
-        if (zip.length === 5 && /^\d{5}$/.test(zip)) {
+        if (/^\d{5}$/.test(zip)) {
             const fetchShippingCost = async () => {
                 setIsCalculating(true);
                 try {
                     const res = await fetch('/api/cj/shipping', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ zip, items })
+                        body: JSON.stringify({
+                            zip,
+                            items: items.map((i) => ({
+                                productId: i.id,
+                                variantId: i.variantId,
+                                quantity: i.quantity,
+                            })),
+                        }),
                     });
                     const data = await res.json();
                     if (data.shippingCost !== undefined) {
                         setShippingCost(data.shippingCost);
                         setShippingMessage(data.message || 'Calculated shipping cost');
-                        setShippingMethod(data.method || 'Standard Shipping');
+                        setShippingMethod(data.method || shippingSettings.standardLabel);
                     } else {
-                        setShippingCost(9.95);
-                        setShippingMessage('Failed to calculate. Using Standard rate.');
-                        setShippingMethod('Standard Shipping');
+                        setShippingCost(shippingSettings.fallbackBaseRate);
+                        setShippingMessage(`Calculated via ${shippingSettings.standardLabel}`);
+                        setShippingMethod(shippingSettings.standardLabel);
                     }
                 } catch (err) {
                     console.error('Error fetching shipping cost:', err);
-                    setShippingCost(9.95);
-                    setShippingMessage('Standard Shipping');
+                    setShippingCost(shippingSettings.fallbackBaseRate);
+                    setShippingMessage(`Calculated via ${shippingSettings.standardLabel}`);
+                    setShippingMethod(shippingSettings.standardLabel);
                 } finally {
                     setIsCalculating(false);
                 }
@@ -92,23 +148,59 @@ export default function CheckoutPage() {
             setShippingMessage('Please enter a 5-digit US ZIP code to calculate shipping.');
             setShippingMethod('');
         }
-    }, [zip, subtotal, items]);
+    }, [zip, subtotal, items, freeThreshold, shippingSettings.fallbackBaseRate, shippingSettings.standardLabel]);
 
-    if (!isClientLoaded) return null;
-    if (itemCount === 0) return null;
+    const discount = appliedCoupon?.discountAmount || 0;
+    const finalShippingCost = shippingCost !== null ? shippingCost : (subtotal >= freeThreshold ? 0 : shippingSettings.fallbackBaseRate);
+    const orderTotal = Math.max(0, subtotal - discount) + finalShippingCost;
 
-    const finalShippingCost = shippingCost !== null ? shippingCost : (subtotal >= 50 ? 0 : 9.95);
-    const orderTotal = subtotal + finalShippingCost;
-
-    // Check if the address form is completely filled and shipping is calculated
-    const isAddressValid = 
-        fullName.trim() !== '' && 
-        streetAddress.trim() !== '' && 
-        city.trim() !== '' && 
-        state.trim() !== '' && 
+    const isAddressValid =
+        fullName.trim() !== '' &&
+        streetAddress.trim() !== '' &&
+        city.trim() !== '' &&
+        state.trim() !== '' &&
         /^\d{5}$/.test(zip);
 
     const canPay = isAddressValid && shippingCost !== null;
+
+    const cartItemKey = useMemo(() => items.map((i) => `${i.id}:${i.variantId || ''}:${i.quantity}`).join('|'), [items]);
+
+    const applyCoupon = async () => {
+        const code = couponInput.trim();
+        if (!code) return;
+        setCouponLoading(true);
+        setCouponError('');
+        try {
+            const res = await fetch('/api/coupons/validate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code, subtotal }),
+            });
+            const data = await res.json();
+            if (data.isValid) {
+                setAppliedCoupon({ code: code.toUpperCase(), discountAmount: data.discountAmount, message: data.message });
+                setCouponForSubtotal(subtotal);
+                setCouponError('');
+            } else {
+                setAppliedCoupon(null);
+                setCouponError(data.message || 'Invalid coupon code.');
+            }
+        } catch {
+            setCouponError('Could not validate coupon. Please try again.');
+        } finally {
+            setCouponLoading(false);
+        }
+    };
+
+    const removeCoupon = () => {
+        setAppliedCoupon(null);
+        setCouponForSubtotal(null);
+        setCouponInput('');
+        setCouponError('');
+    };
+
+    if (!isClientLoaded) return null;
+    if (itemCount === 0) return null;
 
     return (
         <div className="bg-[#FAF9F6] min-h-screen pt-12 pb-24">
@@ -123,35 +215,34 @@ export default function CheckoutPage() {
                         Secure Checkout
                     </h1>
                 </div>
-                
+
                 <div className="grid lg:grid-cols-12 gap-12 items-start">
-                    
                     {/* Left Column: Address Form */}
                     <div className="lg:col-span-7 bg-white p-8 rounded-3xl border border-[#E5E4E1] shadow-sm">
                         <h2 className="text-2xl font-bold mb-6 text-text-primary flex items-center gap-2 border-b pb-4">
                             <Truck className="w-6 h-6 text-primary-600" />
                             1. Shipping Details
                         </h2>
-                        
+
                         <div className="space-y-6">
                             <div>
                                 <label className="block text-sm font-semibold text-text-secondary mb-2">Full Name</label>
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     value={fullName}
                                     onChange={(e) => setFullName(e.target.value)}
-                                    placeholder="John Doe" 
+                                    placeholder="John Doe"
                                     className="w-full px-4 py-3 rounded-xl border border-[#E5E4E1] focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all"
                                 />
                             </div>
 
                             <div>
                                 <label className="block text-sm font-semibold text-text-secondary mb-2">Street Address</label>
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     value={streetAddress}
                                     onChange={(e) => setStreetAddress(e.target.value)}
-                                    placeholder="123 Main St, Apt 4B" 
+                                    placeholder="123 Main St, Apt 4B"
                                     className="w-full px-4 py-3 rounded-xl border border-[#E5E4E1] focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all"
                                 />
                             </div>
@@ -159,21 +250,21 @@ export default function CheckoutPage() {
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
                                     <label className="block text-sm font-semibold text-text-secondary mb-2">City</label>
-                                    <input 
-                                        type="text" 
+                                    <input
+                                        type="text"
                                         value={city}
                                         onChange={(e) => setCity(e.target.value)}
-                                        placeholder="Los Angeles" 
+                                        placeholder="Los Angeles"
                                         className="w-full px-4 py-3 rounded-xl border border-[#E5E4E1] focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all"
                                     />
                                 </div>
                                 <div>
                                     <label className="block text-sm font-semibold text-text-secondary mb-2">State</label>
-                                    <input 
-                                        type="text" 
+                                    <input
+                                        type="text"
                                         value={state}
                                         onChange={(e) => setState(e.target.value)}
-                                        placeholder="CA" 
+                                        placeholder="CA"
                                         className="w-full px-4 py-3 rounded-xl border border-[#E5E4E1] focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all"
                                     />
                                 </div>
@@ -182,19 +273,19 @@ export default function CheckoutPage() {
                             <div>
                                 <label className="block text-sm font-semibold text-text-secondary mb-2">
                                     US ZIP Code
-                                    {subtotal < 50 && (
+                                    {subtotal < freeThreshold && (
                                         <span className="text-xs text-primary-600 font-normal ml-2">
                                             (Required for live shipping cost calculation)
                                         </span>
                                     )}
                                 </label>
                                 <div className="relative">
-                                    <input 
-                                        type="text" 
+                                    <input
+                                        type="text"
                                         maxLength={5}
                                         value={zip}
                                         onChange={(e) => setZip(e.target.value.replace(/\D/g, ''))}
-                                        placeholder="90001" 
+                                        placeholder="90001"
                                         className="w-full px-4 py-3 rounded-xl border border-[#E5E4E1] focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none transition-all font-mono tracking-wider"
                                     />
                                     {isCalculating && (
@@ -209,7 +300,6 @@ export default function CheckoutPage() {
 
                     {/* Right Column: Order Summary & Pay */}
                     <div className="lg:col-span-5 space-y-8">
-                        
                         {/* Order Summary */}
                         <div className="bg-white p-8 rounded-3xl border border-[#E5E4E1] shadow-sm">
                             <h2 className="text-xl font-bold mb-6 text-text-primary border-b pb-4">Order Summary</h2>
@@ -230,12 +320,53 @@ export default function CheckoutPage() {
                                     </div>
                                 ))}
                             </div>
-                            
+
+                            {/* Coupon */}
+                            <div className="border-t border-[#E5E4E1] pt-4 pb-2">
+                                {appliedCoupon ? (
+                                    <div className="flex items-center justify-between bg-green-50 border border-green-200 rounded-xl px-3 py-2.5 text-sm">
+                                        <span className="flex items-center gap-2 font-bold text-green-800">
+                                            <Tag className="w-4 h-4" /> {appliedCoupon.code} · -${appliedCoupon.discountAmount.toFixed(2)}
+                                        </span>
+                                        <button type="button" onClick={removeCoupon} className="text-green-700 hover:text-green-900" aria-label="Remove coupon">
+                                            <X className="w-4 h-4" />
+                                        </button>
+                                    </div>
+                                ) : (
+                                    <div>
+                                        <div className="flex gap-2">
+                                            <input
+                                                type="text"
+                                                value={couponInput}
+                                                onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                                                placeholder="Coupon code"
+                                                className="flex-1 px-3 py-2.5 rounded-xl border border-[#E5E4E1] text-sm font-mono uppercase focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 outline-none"
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={applyCoupon}
+                                                disabled={couponLoading || !couponInput.trim()}
+                                                className="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 disabled:opacity-50"
+                                            >
+                                                {couponLoading ? '...' : 'Apply'}
+                                            </button>
+                                        </div>
+                                        {couponError && <p className="text-xs text-red-600 mt-1.5">{couponError}</p>}
+                                    </div>
+                                )}
+                            </div>
+
                             <div className="border-t border-[#E5E4E1] pt-4 space-y-3">
                                 <div className="flex justify-between text-text-secondary text-sm">
                                     <span>Subtotal</span>
                                     <span>${subtotal.toFixed(2)}</span>
                                 </div>
+                                {discount > 0 && (
+                                    <div className="flex justify-between text-green-700 text-sm font-medium">
+                                        <span>Coupon discount</span>
+                                        <span>-${discount.toFixed(2)}</span>
+                                    </div>
+                                )}
                                 <div className="flex justify-between text-text-secondary text-sm items-center">
                                     <span>Shipping</span>
                                     {shippingCost === null ? (
@@ -244,12 +375,12 @@ export default function CheckoutPage() {
                                             Pending ZIP code
                                         </span>
                                     ) : (
-                                        <span className={shippingCost === 0 ? "text-green-600 font-bold" : "text-text-primary font-medium"}>
+                                        <span className={shippingCost === 0 ? 'text-green-600 font-bold' : 'text-text-primary font-medium'}>
                                             {shippingCost === 0 ? 'Free' : `$${shippingCost.toFixed(2)}`}
                                         </span>
                                     )}
                                 </div>
-                                
+
                                 {/* Shipping details card inside summary */}
                                 <div className={`text-xs p-3 rounded-xl transition-all duration-300 ${
                                     shippingCost === null ? 'bg-orange-50 text-orange-800 border border-orange-100' : 'bg-green-50 text-green-800 border border-green-100'
@@ -271,8 +402,11 @@ export default function CheckoutPage() {
 
                                 <div className="flex justify-between text-lg font-bold text-text-primary mt-4 pt-4 border-t border-[#E5E4E1]">
                                     <span>Total</span>
-                                    <span>${orderTotal.toFixed(2)}</span>
+                                    <span>${orderTotal.toFixed(2)} {currency}</span>
                                 </div>
+                                <p className="text-[11px] text-text-muted">
+                                    Prices, discounts and shipping are confirmed by our server when you click Pay.
+                                </p>
                             </div>
                         </div>
 
@@ -282,7 +416,7 @@ export default function CheckoutPage() {
                                 <Lock className="w-5 h-5 text-primary-600" />
                                 2. Payment Method
                             </h2>
-                            
+
                             {!canPay ? (
                                 <div className="bg-orange-50 text-orange-800 p-6 rounded-2xl border border-orange-200 text-sm">
                                     <p className="font-bold mb-2 flex items-center gap-2">
@@ -300,63 +434,68 @@ export default function CheckoutPage() {
                                 </div>
                             ) : (
                                 <div className="bg-white rounded-2xl relative z-0">
-                                    <PayPalScriptProvider options={{ "clientId": clientId, currency: "USD" }}>
+                                    <PayPalScriptProvider key={currency} options={{ clientId, currency }}>
                                         <PayPalButtons
+                                            key={cartItemKey + (appliedCoupon?.code || '')}
                                             createOrder={async () => {
                                                 const res = await fetch('/api/paypal/create-order', {
                                                     method: 'POST',
                                                     headers: { 'Content-Type': 'application/json' },
                                                     body: JSON.stringify({
-                                                        amount: orderTotal.toString(),
-                                                        items: items.map(i => ({
-                                                            name: i.name,
+                                                        items: items.map((i) => ({
+                                                            productId: i.id,
+                                                            variantId: i.variantId,
                                                             quantity: i.quantity,
-                                                            price: i.price.toString()
-                                                        }))
-                                                    })
+                                                        })),
+                                                        zip,
+                                                        couponCode: appliedCoupon?.code,
+                                                    }),
                                                 });
                                                 const orderData = await res.json();
                                                 if (orderData.orderID) {
+                                                    setServerOrder({
+                                                        orderID: orderData.orderID,
+                                                        total: orderData.total,
+                                                        currency: orderData.currency || currency,
+                                                    });
                                                     return orderData.orderID;
-                                                } else {
-                                                    throw new Error(orderData.error || 'Failed to create PayPal order');
                                                 }
+                                                const message = orderData.error || 'Failed to create PayPal order';
+                                                setCouponError(message);
+                                                alert(message);
+                                                throw new Error(message);
                                             }}
-                                            onApprove={async (data: any, actions: any) => {
+                                            onApprove={async (data: any) => {
                                                 const res = await fetch('/api/paypal/capture-order', {
                                                     method: 'POST',
                                                     headers: { 'Content-Type': 'application/json' },
-                                                    body: JSON.stringify({ 
+                                                    body: JSON.stringify({
                                                         orderID: data.orderID,
                                                         shippingAddress: {
                                                             fullName,
                                                             streetAddress,
                                                             city,
                                                             state,
-                                                            zip
+                                                            zip,
                                                         },
                                                         referredBy: localStorage.getItem('referred_by') || undefined,
-                                                        items: items.map(i => ({
-                                                            productId: i.id,
-                                                            price: i.price,
-                                                            quantity: i.quantity,
-                                                            name: i.name
-                                                        })),
-                                                        subtotal: subtotal
-                                                    })
+                                                    }),
                                                 });
                                                 const captureData = await res.json();
                                                 if (captureData.success) {
+                                                    const paidValue = serverOrder?.orderID === data.orderID ? (serverOrder?.total ?? orderTotal) : orderTotal;
                                                     clearCart();
-                                                    router.push('/shop/order-success?orderId=' + data.orderID);
+                                                    router.push(
+                                                        `/shop/order-success?orderId=${encodeURIComponent(data.orderID)}&value=${paidValue.toFixed(2)}&currency=${encodeURIComponent(currency)}`
+                                                    );
                                                 } else {
                                                     alert('Payment failed: ' + captureData.error);
                                                 }
                                             }}
                                             onError={(err) => {
-                                                console.error("PayPal Checkout Error:", err);
+                                                console.error('PayPal Checkout Error:', err);
                                             }}
-                                            style={{ layout: "vertical", color: "blue", shape: "rect", label: "pay" }}
+                                            style={{ layout: 'vertical', color: 'blue', shape: 'rect', label: 'pay' }}
                                         />
                                     </PayPalScriptProvider>
                                 </div>
@@ -365,7 +504,7 @@ export default function CheckoutPage() {
                             <div className="mt-6 flex items-start gap-3 text-xs text-text-muted">
                                 <Shield className="w-5 h-5 text-primary-600 shrink-0" />
                                 <p>
-                                    Payments are securely processed. Your delivery address will be safely passed to CJDropshipping to prepare shipment.
+                                    Payments are processed securely by PayPal. Your delivery address is shared with our US fulfilment partner to prepare shipment.
                                 </p>
                             </div>
                         </div>
@@ -375,4 +514,3 @@ export default function CheckoutPage() {
         </div>
     );
 }
-

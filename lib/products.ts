@@ -9,8 +9,6 @@ export interface Product {
   description: string;
   price: number;
   originalPrice?: number;
-  rating: number;
-  reviewCount: number;
   image: string;
   images: string[];
   affiliateUrl: string;

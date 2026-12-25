@@ -1,61 +1,25 @@
-import fs from 'fs';
-import path from 'path';
+import { getSettings, type CouponSetting } from './settings';
 
-const COUPONS_FILE = path.join(process.cwd(), 'data', 'coupons.json');
+export type Coupon = CouponSetting;
 
-export interface Coupon {
-    code: string;           // E.g. "SAVE10", "OFF50"
-    type: 'percentage' | 'fixed';
-    value: number;          // 0.10 for 10%, or 50 for $50.00
-    minSubtotal?: number;   // Minimum purchase subtotal required
-    expiryDate?: string;    // ISO date string
-    isActive: boolean;
-}
-
-function readCoupons(): Coupon[] {
-    try {
-        if (!fs.existsSync(COUPONS_FILE)) {
-            const dir = path.dirname(COUPONS_FILE);
-            if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-            
-            // Create default high-value mock coupons for conversion
-            const defaultCoupons: Coupon[] = [
-                {
-                    code: 'SAVE10',
-                    type: 'percentage',
-                    value: 0.10,
-                    minSubtotal: 0,
-                    expiryDate: '2030-12-31T23:59:59.000Z',
-                    isActive: true
-                },
-                {
-                    code: 'LITTER50',
-                    type: 'fixed',
-                    value: 50.00,
-                    minSubtotal: 200,
-                    expiryDate: '2030-12-31T23:59:59.000Z',
-                    isActive: true
-                }
-            ];
-            fs.writeFileSync(COUPONS_FILE, JSON.stringify(defaultCoupons, null, 2), 'utf-8');
-            return defaultCoupons;
-        }
-        const data = fs.readFileSync(COUPONS_FILE, 'utf-8');
-        return JSON.parse(data);
-    } catch {
-        return [];
-    }
-}
-
-export function validateCoupon(code: string, subtotal: number): {
+export interface CouponValidationResult {
     isValid: boolean;
     discountAmount: number;
     message: string;
-    coupon?: Coupon;
-} {
-    const list = readCoupons();
-    const cleanCode = code.trim().toUpperCase();
-    const coupon = list.find(c => c.code === cleanCode);
+    coupon?: CouponSetting;
+}
+
+/**
+ * Validate a coupon against an explicit coupon list (used by server-side order pricing
+ * so the cart total and the PayPal charge always use the same rules).
+ */
+export function validateCouponList(
+    list: CouponSetting[],
+    code: string,
+    subtotal: number
+): CouponValidationResult {
+    const cleanCode = String(code || '').trim().toUpperCase();
+    const coupon = list.find((c) => c.code === cleanCode);
 
     if (!coupon) {
         return { isValid: false, discountAmount: 0, message: 'Invalid coupon code.' };
@@ -70,31 +34,36 @@ export function validateCoupon(code: string, subtotal: number): {
     }
 
     if (coupon.minSubtotal && subtotal < coupon.minSubtotal) {
-        return { 
-            isValid: false, 
-            discountAmount: 0, 
-            message: `Minimum purchase of $${coupon.minSubtotal.toFixed(2)} required for this coupon.` 
+        return {
+            isValid: false,
+            discountAmount: 0,
+            message: `Minimum purchase of $${coupon.minSubtotal.toFixed(2)} required for this coupon.`,
         };
     }
 
     let discountAmount = 0;
     if (coupon.type === 'percentage') {
         discountAmount = subtotal * coupon.value;
-    } else if (coupon.type === 'fixed') {
+    } else {
         discountAmount = coupon.value;
     }
 
-    // Limit discount to subtotal
-    if (discountAmount > subtotal) {
-        discountAmount = subtotal;
-    }
+    if (discountAmount > subtotal) discountAmount = subtotal;
 
     return {
         isValid: true,
         discountAmount: parseFloat(discountAmount.toFixed(2)),
-        message: coupon.type === 'percentage' 
-            ? `${(coupon.value * 100).toFixed(0)}% Discount Applied!` 
-            : `$${coupon.value.toFixed(2)} Discount Applied!`,
-        coupon
+        message: coupon.type === 'percentage'
+            ? `${(coupon.value * 100).toFixed(0)}% discount applied`
+            : `$${coupon.value.toFixed(2)} discount applied`,
+        coupon,
     };
+}
+
+/**
+ * Validate a coupon using the coupon list stored in Admin → Site Settings.
+ */
+export async function validateCoupon(code: string, subtotal: number): Promise<CouponValidationResult> {
+    const settings = await getSettings();
+    return validateCouponList(settings.marketing.coupons, code, subtotal);
 }

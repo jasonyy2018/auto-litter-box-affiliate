@@ -7,7 +7,7 @@ const blogPostsMeta: Record<string, { slug: string; title: string; description: 
     'is-automatic-litter-box-worth-it': {
         slug: 'is-automatic-litter-box-worth-it',
         title: 'Is an Automatic Litter Box Worth It? Honest Review',
-        description: 'We break down the real costs, convenience gains, and potential drawbacks of automatic litter boxes. Read our honest take after 6 months of testing.',
+        description: 'We break down the real costs, convenience gains, and potential drawbacks of automatic litter boxes.',
         image: 'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=800',
     },
     'how-to-transition-cat': {

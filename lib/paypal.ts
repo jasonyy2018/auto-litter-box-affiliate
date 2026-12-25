@@ -194,7 +194,8 @@ export class PayPalClient {
         currency: string = 'USD',
         items: PayPalOrderItem[] = [],
         returnUrl?: string,
-        cancelUrl?: string
+        cancelUrl?: string,
+        breakdown?: { shipping?: string; discount?: string }
     ): Promise<PayPalOrderResult> {
         const purchaseUnit: Record<string, unknown> = {
             amount: {
@@ -209,15 +210,29 @@ export class PayPalClient {
                 (sum, item) => sum + parseFloat(item.unitPrice) * item.quantity, 0
             ).toFixed(2);
 
+            const amountBreakdown: Record<string, unknown> = {
+                item_total: {
+                    currency_code: currency,
+                    value: itemTotal,
+                },
+            };
+            if (breakdown?.shipping && parseFloat(breakdown.shipping) > 0) {
+                amountBreakdown.shipping = {
+                    currency_code: currency,
+                    value: parseFloat(breakdown.shipping).toFixed(2),
+                };
+            }
+            if (breakdown?.discount && parseFloat(breakdown.discount) > 0) {
+                amountBreakdown.discount = {
+                    currency_code: currency,
+                    value: parseFloat(breakdown.discount).toFixed(2),
+                };
+            }
+
             purchaseUnit.amount = {
                 currency_code: currency,
                 value: amount,
-                breakdown: {
-                    item_total: {
-                        currency_code: currency,
-                        value: itemTotal,
-                    },
-                },
+                breakdown: amountBreakdown,
             };
 
             purchaseUnit.items = items.map(item => ({
@@ -241,7 +256,7 @@ export class PayPalClient {
                 return_url: returnUrl,
                 cancel_url: cancelUrl,
                 brand_name: 'AutoLitterBox Pro',
-                shipping_preference: 'GET_FROM_FILE',
+                shipping_preference: 'NO_SHIPPING',
                 user_action: 'PAY_NOW',
             };
         }

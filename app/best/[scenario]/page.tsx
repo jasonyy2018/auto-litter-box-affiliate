@@ -27,132 +27,132 @@ interface ScenarioData {
 
 const SCENARIOS: Record<string, ScenarioData> = {
     'for-multiple-cats': {
-        title: 'Best Automatic Litter Box for Multiple Cats (2026 Tested)',
+        title: 'Best Automatic Litter Box for Multiple Cats (2026 Guide)',
         headline: 'Best Automatic Litter Boxes for Multiple Cats in 2026',
-        subtitle: 'Tested with 2 to 4 cats: find heavy-duty models that prevent jamming, track individual weights, and require emptying only once every 1-2 weeks.',
-        badge: 'Multi-Cat Tested',
-        description: 'Multi-cat homes put extreme demands on automatic litter boxes. Standard models easily jam or fill up in 2 days. We tested the top automated models across multi-feline households to find the most durable, rapid-sifting units.',
-        primaryWinnerIndex: 0, // Litter-Robot 4
-        secondaryWinnerIndex: 2, // CatLink Scooper
-        winnerTagline: 'Top Pick: Litter-Robot 4 (Handles Up to 4 Cats with Multi-Cat Weight Detection)',
+        subtitle: 'What to look for in a household with 2 to 4 cats: capacity, drawer size, and reliable sensors.',
+        badge: 'Multi-Cat Guide',
+        description: 'With several cats, the waste drawer and cleaning cycle get a real workout. These are the two models in our lineup best suited to multi-cat homes, based on listed capacity and drawer volume.',
+        primaryWinnerIndex: 0,
+        secondaryWinnerIndex: 2,
+        winnerTagline: 'Top Pick: Nebula Pro Self-Cleaning Litter Box (listed for up to 4 cats)',
         whyItWins: [
-            'OmniSense laser safety curtain resets instantly after each cat exits, enabling back-to-back usage.',
-            'Smart Whisker App tracks each cat\'s individual weight and bathroom frequency to spot urinary issues early.',
-            'Whisper-quiet 54 dB motor prevents nervous cats from getting scared away.',
-            'Deep globe accommodates high-frequency daily usage without litter scatter.'
+            'Lists support for up to 4 cats at up to 25 lbs each.',
+            'Companion app logs visits and weight trends per cat.',
+            'Rated under 35 dB for quieter cycles.',
+            'Deep drum and sealed drawer handle frequent daily use.'
         ],
         faqs: [
             {
                 question: 'How many automatic litter boxes do I need for 3 cats?',
-                answer: 'While the traditional rule is "number of cats + 1" for manual boxes, a high-capacity automatic litter box like the Litter-Robot 4 or CatLink Scooper can comfortably support 3 to 4 cats because it self-cleans after every single use.',
+                answer: 'Start with one box rated for your cat count, and add a second if you notice queues or the drawer filling every 1 to 2 days. Some cats prefer separate boxes even when one unit is rated for the whole household.',
             },
             {
-                question: 'Can automatic litter boxes distinguish between two different cats?',
-                answer: 'Yes! Advanced models like the Litter-Robot 4 and CatLink Luxury Pro feature multi-point scale sensors that log each cat\'s specific weight, bathroom duration, and daily visit count directly to your smartphone.',
+                question: 'Can automatic litter boxes tell cats apart?',
+                answer: 'Models with a weight scale can log visits by weight, which usually lets the app separate cats of different sizes. Cats of similar weight may be grouped together.',
             },
         ],
     },
     'for-large-cats': {
         title: 'Best Automatic Litter Box for Large Cats (Maine Coons & Big Breeds)',
         headline: 'Best Automatic Litter Boxes for Large Cats (15 to 25+ lbs)',
-        subtitle: 'Designed for big felines, Maine Coons, Ragdolls, and large breeds that need a wide entryway, high ceiling, and generous turning diameter.',
-        badge: 'Big Cat Approved',
-        description: 'Large breed cats often refuse enclosed automatic boxes because they feel claustrophobic or hit their heads during rotation. We measured interior globe volumes and entrance widths to find models with true big-cat ergonomics.',
-        primaryWinnerIndex: 0, // Litter-Robot 4
-        secondaryWinnerIndex: 1, // PETKIT Pura Max
-        winnerTagline: 'Top Pick: Litter-Robot 4 (19" Ultra-Wide Bezel & Spacious Interior)',
+        subtitle: 'For big felines and Maine Coons: check entry width, interior space, and the per-cat weight limit.',
+        badge: 'Big Cat Guide',
+        description: 'Large cats need room to turn around and a weight limit that fits them. We compared the listed entry width, drum size, and per-cat weight limits in our lineup to pick the best fit.',
+        primaryWinnerIndex: 0,
+        secondaryWinnerIndex: 1,
+        winnerTagline: 'Top Pick: Nebula Pro Self-Cleaning Litter Box (wide entry, 25 lbs per-cat limit)',
         whyItWins: [
-            '19-inch wide open entrance gives large cats a clear panoramic sightline without claustrophobia.',
-            'Tested and certified for cats weighing up to 25+ lbs with generous internal turning diameter.',
-            'Robust anti-pinch weight sensors never trigger false alarms under heavier felines.',
-            'High-rim fence prevents urine leakage or high-peeing accidents from tall cats.'
+            'Wide 19-inch entry gives large cats room to turn around.',
+            'Listed for cats up to 25 lbs each.',
+            'Weight and radar sensors pause the cycle when a cat approaches.',
+            'Dimensions are 22" W x 24" D x 26" H — measure your space first.'
         ],
         faqs: [
             {
                 question: 'Will a 20 lb Maine Coon fit in an automatic litter box?',
-                answer: 'Yes, the Litter-Robot 4 is specifically engineered for large breeds up to 25 lbs, boasting the largest open entryway (19 inches wide) and an expansive internal globe.',
+                answer: 'Look for a model listed for at least 25 lbs per cat and a wide entry. In our lineup the Nebula Pro is the best fit for large breeds; the Orbit is not intended for cats over 20 lbs.',
             },
             {
                 question: 'What happens if a large cat steps inside mid-cycle?',
-                answer: 'All modern models feature instant-stop weight sensors and laser curtains. If a heavy cat steps onto the threshold, the cycle freezes immediately and resumes only after the cat steps away safely.',
+                answer: 'The models we stock use weight and infrared sensors to pause the cycle when a cat approaches. Check the manual for your model before relying on this feature with very heavy cats.',
             },
         ],
     },
     'for-small-apartments': {
         title: 'Best Automatic Litter Box for Small Apartments & Odor Control',
-        headline: 'Best Automatic Litter Boxes for Small Apartments & Zero Odor',
-        subtitle: 'Compact footprints with airtight magnetic seals and active deodorizing sprays to keep studio apartments and tight spaces completely odor-free.',
-        badge: 'Zero Odor Pick',
-        description: 'Living in a compact apartment or studio means litter box odor can quickly take over your living space. We tested the best sealed, compact automatic litter boxes featuring multi-stage filtration and active odor neutralization.',
-        primaryWinnerIndex: 1, // PETKIT Pura Max
-        secondaryWinnerIndex: 0, // Litter-Robot 4
-        winnerTagline: 'Top Pick: PETKIT Pura Max (Airtight Trapdoor + Pura Air Smart Spray)',
+        headline: 'Best Automatic Litter Boxes for Small Apartments',
+        subtitle: 'Compact footprints and sealed waste drawers that help keep odors out of a studio living space.',
+        badge: 'Apartment Guide',
+        description: 'In a compact apartment, odor control and footprint matter most. These models pair a sealed waste drawer with a carbon filter, and the Aura Max adds a built-in deodorizing spray.',
+        primaryWinnerIndex: 1,
+        secondaryWinnerIndex: 0,
+        winnerTagline: 'Top Pick: Aura Max Odor-Control Litter Box (deodorizing spray + low step)',
         whyItWins: [
-            'Sealed automatic waste trapdoor locks in 99.8% of unpleasant odors immediately after cycling.',
-            'Integrated Pura Air smart aerosol dispenser releases plant-based neutralizing mist after every visit.',
-            'Compact cubic design (24" x 21") fits neatly into bathroom corners or closet alcoves.',
-            'Low 7.8-inch entry step makes it effortless for cats of all mobility levels to enter.'
+            'Airtight waste trapdoor plus a built-in deodorizing spray.',
+            '65L drum suits cats up to 20 lbs.',
+            'Low 7.8-inch entry step helps older cats and kittens.',
+            'Dimensions are 20.5" W x 21" D x 24" H — one of the more compact footprints in our lineup.'
         ],
         faqs: [
             {
-                question: 'How do automatic litter boxes eliminate smells in small apartments?',
-                answer: 'Unlike open traditional boxes where waste sits exposed for hours, automatic boxes drop clumps into an airtight sealed compartment within minutes, supplemented by carbon filters or automatic neutralizing sprays.',
+                question: 'How do automatic litter boxes reduce smells in small apartments?',
+                answer: 'Waste clumps drop into a sealed drawer within minutes instead of sitting in open air. Carbon filters and deodorizing sprays help further; empty the drawer on schedule for best results.',
             },
             {
-                question: 'How noisy are automatic litter boxes during the night in a studio?',
-                answer: 'The PETKIT Pura Max and Litter-Robot 4 operate at just 50 to 54 dB—quieter than a soft refrigerator hum—and can be placed in "Do Not Disturb" sleep mode during bedtime hours.',
+                question: 'How noisy are automatic litter boxes at night?',
+                answer: 'The models in our lineup are rated under 35 to 45 dB depending on the model. Check the app or manual for a sleep or do-not-disturb schedule.',
             },
         ],
     },
     'budget-friendly': {
         title: 'Best Budget Automatic Litter Box (High Value Picks for 2026)',
-        headline: 'Best Budget Automatic Litter Boxes: Maximum Value per Dollar',
-        subtitle: 'Skip the $700 price tag. Discover the most reliable, fully automated self-cleaning litter boxes under $350-$490 without sacrificing safety.',
-        badge: 'Best Value',
-        description: 'You don\'t need to spend $700+ to eliminate daily scooping. We benchmarked affordable automatic litter boxes that deliver reliable clumping, smart health logs, and solid safety mechanisms at a fraction of the cost.',
-        primaryWinnerIndex: 2, // CatLink Scooper
-        secondaryWinnerIndex: 1, // PETKIT Pura Max
-        winnerTagline: 'Top Pick: CatLink Scooper Luxury Pro (Massive 13L Capacity Under $500)',
+        headline: 'Best Budget Automatic Litter Boxes',
+        subtitle: 'Self-cleaning litter boxes under $260 that still include app tracking and sensor safety.',
+        badge: 'Best Value Guide',
+        description: 'You do not need to spend $700+ to stop scooping. Our lineup covers three price points, and the Orbit is the most affordable at $189.99 while still offering a 13L waste drawer and app tracking.',
+        primaryWinnerIndex: 2,
+        secondaryWinnerIndex: 1,
+        winnerTagline: 'Top Pick: Orbit Smart Self-Cleaning Litter Box ($189.99, 13L drawer)',
         whyItWins: [
-            'Priced hundreds of dollars less than flagship competitors while offering double the waste drawer volume (13 Liters).',
-            'Full smartphone app integration with health logs, temperature sensors, and UV light sanitation.',
-            'Works seamlessly with any standard clumping clay litter and standard garbage bags (no proprietary bag lock-in).',
-            'Heavy-duty motor built for 5+ years of dependable daily operation.'
+            'Lowest price in our lineup at $189.99.',
+            'Large 13L waste drawer needs emptying less often.',
+            'Simple sifting drum mechanism.',
+            'One-button litter dump cycle, Wi-Fi app, and weight trend charting.'
         ],
         faqs: [
             {
                 question: 'Are cheaper automatic litter boxes safe for cats?',
-                answer: 'Yes, provided you choose reputable brands like CatLink and PETKIT with certified multi-sensor safety (gravity sensors, infrared anti-pinch, motor overload detection). Avoid unbranded $100 knock-offs lacking pinch protection.',
+                answer: 'Look for weight and infrared anti-pinch sensors and a listed weight range that matches your cats. Whichever model you choose, read the manual and follow the minimum cat weight and litter type guidance.',
             },
             {
-                question: 'Do budget automatic litter boxes require expensive proprietary bags?',
-                answer: 'No! The CatLink Scooper and PETKIT Pura Max accommodate standard generic trash bags or low-cost biodegradable liners, saving you up to $100/year in consumable refills.',
+                question: 'Do budget automatic litter boxes need proprietary bags?',
+                answer: 'Check the manual for your model. Our lineup works with standard liners or bags, and we carry liners and carbon filters in the shop.',
             },
         ],
     },
     'self-cleaning': {
-        title: 'Best Smart Self-Cleaning Cat Litter Boxes with App & Health Tracking',
-        headline: 'Ultimate Smart Self-Cleaning Litter Boxes (2026 Guide)',
-        subtitle: 'Next-generation automatic litter boxes with veterinary-grade health metrics, urinary health alerts, and hands-free automated cleaning cycles.',
-        badge: 'Smart Health Tech',
-        description: 'Modern automatic litter boxes do far more than just sift waste—they act as early detection diagnostic stations for feline urinary infections, diabetes, and digestive irregularities through continuous AI health tracking.',
-        primaryWinnerIndex: 0, // Litter-Robot 4
-        secondaryWinnerIndex: 2, // CatLink Scooper
-        winnerTagline: 'Top Pick: Litter-Robot 4 (Whisker AI Real-Time Health & Waste Telemetry)',
+        title: 'Best Smart Self-Cleaning Cat Litter Boxes with App Tracking',
+        headline: 'Smart Self-Cleaning Litter Boxes with App Tracking',
+        subtitle: 'Automatic litter boxes with Wi-Fi app logs, weight trend charting, and scheduled cleaning cycles.',
+        badge: 'Smart App Guide',
+        description: 'If you want to see visit counts and weight trends in an app, these models include Wi-Fi connectivity and companion apps. Note that app data is informational and is not a medical diagnosis.',
+        primaryWinnerIndex: 0,
+        secondaryWinnerIndex: 2,
+        winnerTagline: 'Top Pick: Nebula Pro Self-Cleaning Litter Box (app weight logs and visit history)',
         whyItWins: [
-            'Precision multi-cat weight curve algorithms detect subtle weight loss or gain patterns.',
-            'Bathroom visit frequency tracking alerts you to early signs of FLUTD, cystitis, or urinary blockages.',
-            'Real-time waste drawer level indicators ensure you never encounter an unexpected overflow.',
-            'Over-the-air firmware updates continuously improve safety sensor sensitivity and cycle algorithms.'
+            'Weight trend charts and visit logs in the companion app.',
+            'Wi-Fi 2.4GHz plus Bluetooth connectivity.',
+            'Real-time waste drawer level indicator.',
+            'Up to 4 cats tracked by weight.'
         ],
         faqs: [
             {
-                question: 'How can a smart litter box detect cat health problems?',
-                answer: 'Cats hiding urinary discomfort will often visit the box 10+ times a day without producing normal waste. Smart litter box apps monitor visit spikes and alert pet owners days before visible symptoms appear.',
+                question: 'How can a smart litter box help me monitor my cat health?',
+                answer: 'Visit frequency and weight trends can be useful context to share with your vet. App data is informational only and is not a diagnosis; contact a veterinarian if you notice changes in your cat behaviour or weight.',
             },
             {
                 question: 'Can I control the cleaning delay after my cat uses the box?',
-                answer: 'Yes! Most companion apps let you set custom wait timers (from 3 to 15 minutes) before the cycle starts, allowing clumps to properly firm up before sifting.',
+                answer: 'Yes. The companion apps let you adjust the wait time before a cycle starts and set quiet hours.',
             },
         ],
     },
@@ -231,8 +231,8 @@ export default async function ScenarioPage({ params }: { params: Promise<{ scena
                         {data.subtitle}
                     </p>
                     <div className="flex items-center justify-center gap-6 pt-2 text-xs text-text-muted font-semibold">
-                        <span className="flex items-center gap-1.5"><Award className="w-4 h-4 text-amber-500" /> Tested by Pet Experts</span>
-                        <span className="flex items-center gap-1.5"><Shield className="w-4 h-4 text-emerald-600" /> 100% Cat Safety Certified</span>
+                        <span className="flex items-center gap-1.5"><Award className="w-4 h-4 text-amber-500" /> Based on listed specifications</span>
+                        <span className="flex items-center gap-1.5"><Shield className="w-4 h-4 text-emerald-600" /> Weight & infrared safety sensors</span>
                     </div>
                 </div>
             </section>
@@ -347,7 +347,7 @@ export default async function ScenarioPage({ params }: { params: Promise<{ scena
                             href="/quiz"
                             className="px-4 py-2 rounded-xl text-xs font-bold bg-primary-600 text-white hover:bg-primary-700 transition-all"
                         >
-                            Take 30s Quiz ✨
+                            Take the Quiz
                         </Link>
                     </div>
                 </div>

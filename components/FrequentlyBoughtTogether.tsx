@@ -204,7 +204,7 @@ export const FrequentlyBoughtTogether: React.FC<FrequentlyBoughtTogetherProps> =
 
                     <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-text-secondary">
                         <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Eligible for <strong>Free 1-3 Day Express Shipping</strong> &amp; 30-Day Returns</span>
+                        <span>Eligible for <strong>Free US Shipping over $50</strong> &amp; 30-Day Returns</span>
                     </div>
                 </div>
             </div>

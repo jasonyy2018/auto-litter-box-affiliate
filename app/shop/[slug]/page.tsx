@@ -160,7 +160,7 @@ export default function ShopProductDetailPage() {
                             <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10">
                                 <span className="bg-slate-900/90 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-2xs flex items-center gap-1">
                                     <Truck className="w-3 h-3 text-emerald-400" />
-                                    <span>1-3 Day US Stock</span>
+                                    <span>US Warehouse Stock</span>
                                 </span>
                             </div>
 
@@ -323,9 +323,9 @@ export default function ShopProductDetailPage() {
                         {/* Trust Badges */}
                         <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-[#E5E4E1]">
                             {[
-                                { icon: <Truck className="w-4 h-4 sm:w-5 sm:h-5" />, label: '1-3 Day Express', desc: 'Free over $49' },
-                                { icon: <Shield className="w-4 h-4 sm:w-5 sm:h-5" />, label: 'PayPal Protected', desc: '256-Bit SSL' },
-                                { icon: <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />, label: '30-Day Trial', desc: 'Hassle-free' },
+                                { icon: <Truck className="w-4 h-4 sm:w-5 sm:h-5" />, label: 'US Warehouse', desc: 'Free over $50' },
+                                { icon: <Shield className="w-4 h-4 sm:w-5 sm:h-5" />, label: 'PayPal Protected', desc: 'Secure Checkout' },
+                                { icon: <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />, label: '30-Day Returns', desc: 'Hassle-free' },
                             ].map((item, i) => (
                                 <div key={i} className="text-center p-2 rounded-xl bg-surface-bg/60">
                                     <div className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full flex items-center justify-center mx-auto mb-1.5 text-primary-600 shadow-2xs border border-gray-100">

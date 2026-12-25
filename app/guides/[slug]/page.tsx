@@ -34,11 +34,11 @@ const guides: Record<string, {
                   </div>
                   <div className="bg-white p-6 rounded-xl border border-[#E5E4E1]">
                      <div className="text-xs font-bold text-[#9C9B99] uppercase mb-2">Medium Cats</div>
-                     <div className="font-bold text-[#1A1918]">PETKIT Pura Max</div>
+                     <div className="font-bold text-[#1A1918]">Aura Max</div>
                   </div>
                   <div className="bg-white p-6 rounded-xl border border-[#E5E4E1]">
                      <div className="text-xs font-bold text-[#9C9B99] uppercase mb-2">Large Cats</div>
-                     <div className="font-bold text-[#3D8A5A]">Litter-Robot 4</div>
+                     <div className="font-bold text-[#3D8A5A]">Nebula Pro</div>
                   </div>
                </div>
             </section>
@@ -56,7 +56,7 @@ const guides: Record<string, {
                      </div>
                      <div>
                         <h4 className="font-bold text-[#1A1918] mb-1">Ultra-Quiet</h4>
-                        <p className="text-sm text-[#6D6C6A]">LR4 is under 50dB, barely audible in the next room.</p>
+                        <p className="text-sm text-[#6D6C6A]">Look for models rated under 50 dB if the box sits near living or sleeping areas.</p>
                      </div>
                   </div>
                   <div className="flex items-start gap-4">
@@ -194,7 +194,7 @@ const guides: Record<string, {
                <h2 className="text-2xl font-bold text-[#1A1918] mb-3">Our Verdict</h2>
                <p className="text-[#6D6C6A] leading-relaxed">
                   For most cat owners, automatic litter boxes are worth the investment. If you want to compare our
-                  tested models side by side, read our{' '}
+                  recommended models side by side, read our{' '}
                   <Link href="/compare" className="text-[#3D8A5A] font-bold underline">comparison guide</Link>{' '}
                   or try the <Link href="/quiz" className="text-[#3D8A5A] font-bold underline">30-second finder quiz</Link>.
                </p>
@@ -296,7 +296,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                <section className="mt-16 bg-[#3D8A5A] rounded-2xl sm:rounded-[32px] p-8 sm:p-12 text-center text-white shadow-xl">
                   <h2 className="text-2xl sm:text-[36px] font-bold mb-6">Ready to Find Your Match?</h2>
                   <p className="text-base sm:text-[18px] opacity-90 mb-8 sm:mb-10 max-w-xl mx-auto">
-                     Our experts have narrowed down the market to the top 3 contenders for 2026.
+                     Compare three models across specs, features and price for 2026.
                   </p>
                   <Link
                      href="/best"

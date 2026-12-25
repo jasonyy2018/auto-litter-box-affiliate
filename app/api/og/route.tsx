@@ -8,9 +8,9 @@ export async function GET(request: NextRequest) {
         const { searchParams } = new URL(request.url);
 
         const title = (searchParams.get('title') || 'Best Automatic Litter Boxes 2026').slice(0, 90);
-        const subtitle = (searchParams.get('subtitle') || 'Tested by Cat Care Experts').slice(0, 120);
+        const subtitle = (searchParams.get('subtitle') || 'Reviews, comparisons and US warehouse shipping').slice(0, 120);
         const price = (searchParams.get('price') || '').replace(/[^0-9.,]/g, '').slice(0, 10);
-        const badge = (searchParams.get('badge') || 'Expert Pick').slice(0, 28);
+        const badge = (searchParams.get('badge') || 'Review').slice(0, 28);
 
         return new ImageResponse(
             (
@@ -96,7 +96,7 @@ export async function GET(request: NextRequest) {
                         }}
                     >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#3D8A5A', fontSize: '20px', fontWeight: 'bold' }}>
-                            4.8 Rating • 6+ Months Real Home Testing
+                            Reviews &amp; buying guides • US warehouse shipping
                         </div>
                         {price && (
                             <div

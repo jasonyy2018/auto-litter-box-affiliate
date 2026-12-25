@@ -10,8 +10,6 @@ interface Recommendation {
     slug: string;
     price: number;
     originalPrice: number;
-    rating: number;
-    reviewsCount: number;
     image: string;
     highlight: string;
     reason: string;
@@ -51,8 +49,6 @@ export const CatProfileSelector: React.FC = () => {
                     slug: 'smart-max-fully-automatic-cat-litter-box-large',
                     price: 368.50,
                     originalPrice: 479.00,
-                    rating: 4.9,
-                    reviewsCount: 142,
                     image: 'https://oss-cf.cjdropshipping.com/product/2026/01/16/05/2ba585fa-1b3a-4d1d-af02-6edb2d516ff2_trans.jpeg',
                     highlight: 'Best for Large & Multi-Cat Households',
                     reason: '68L spacious internal drum with 10.5L waste container. Fits cats up to 25 lbs easily.',
@@ -63,8 +59,6 @@ export const CatProfileSelector: React.FC = () => {
                     slug: '60l-automatic-cat-litter-box-smart-app-control',
                     price: 389.90,
                     originalPrice: 499.00,
-                    rating: 4.8,
-                    reviewsCount: 98,
                     image: 'https://cf.cjdropshipping.com/8d79aca9-de4b-4638-bfa8-f296b2b17b98.jpg',
                     highlight: 'Jumbo Drum & Weight Sensor',
                     reason: 'Multi-cat weight recognition algorithm tracks individual cat health via Wi-Fi App.',
@@ -80,8 +74,6 @@ export const CatProfileSelector: React.FC = () => {
                     slug: 'smart-fully-enclosed-cat-litter-box',
                     price: 293.38,
                     originalPrice: 381.39,
-                    rating: 4.9,
-                    reviewsCount: 186,
                     image: 'https://oss-cf.cjdropshipping.com/product/2026/01/16/05/2ba585fa-1b3a-4d1d-af02-6edb2d516ff2_trans.jpeg',
                     highlight: 'Top Smart App Companion',
                     reason: 'Includes real-time health notifications, litter level reminders, and remote cleaning controls.',
@@ -92,8 +84,6 @@ export const CatProfileSelector: React.FC = () => {
                     slug: 'smart-max-fully-automatic-cat-litter-box-large',
                     price: 368.50,
                     originalPrice: 479.00,
-                    rating: 4.8,
-                    reviewsCount: 142,
                     image: 'https://cf.cjdropshipping.com/8d79aca9-de4b-4638-bfa8-f296b2b17b98.jpg',
                     highlight: 'Multi-Cat App Analytics',
                     reason: 'Tracks daily visit duration, frequency, and weight change trends for each cat.',
@@ -108,8 +98,6 @@ export const CatProfileSelector: React.FC = () => {
                 slug: 'smart-fully-enclosed-cat-litter-box',
                 price: 293.38,
                 originalPrice: 381.39,
-                rating: 4.9,
-                reviewsCount: 186,
                 image: 'https://oss-cf.cjdropshipping.com/product/2026/01/16/05/2ba585fa-1b3a-4d1d-af02-6edb2d516ff2_trans.jpeg',
                 highlight: '#1 ALitter Top Pick',
                 reason: 'Triple odor lock sealed drawer, 35dB quiet motor, and 15-day hands-free operation.',
@@ -120,8 +108,6 @@ export const CatProfileSelector: React.FC = () => {
                 slug: 'automatic-litter-box-cat-toilet-smart-pooper-scooper',
                 price: 219.99,
                 originalPrice: 289.00,
-                rating: 4.7,
-                reviewsCount: 76,
                 image: 'https://cf.cjdropshipping.com/8d79aca9-de4b-4638-bfa8-f296b2b17b98.jpg',
                 highlight: 'Best Value Self-Cleaning Box',
                 reason: 'Ultra-fast 3-minute rake cycle with anti-tracking pedal mat included.',
@@ -143,7 +129,7 @@ export const CatProfileSelector: React.FC = () => {
                 Find the Perfect Litter Box for Your Cat
             </h2>
             <p className="text-text-secondary text-sm lg:text-base max-w-2xl mb-8">
-                Answer 3 quick questions about your cat household to get personalized, vet-tested automatic litter box recommendations.
+                Answer 3 quick questions about your cat household to get practical automatic litter box recommendations based on your answers.
             </p>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -240,7 +226,7 @@ export const CatProfileSelector: React.FC = () => {
                             <h3 className="font-bold text-lg text-text-primary">Your Recommended Match</h3>
                         </div>
                         <span className="text-xs font-semibold px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full">
-                            99.4% Compatibility
+                            Suggested match
                         </span>
                     </div>
 
@@ -285,7 +271,7 @@ export const CatProfileSelector: React.FC = () => {
 
                     <div className="mt-5 pt-4 border-t border-[#E5E4E1] flex items-center justify-between text-xs text-text-secondary">
                         <span className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600" /> 365-Day ALitter Guarantee
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600" /> 30-Day Return Policy
                         </span>
                         <Link href="/shop" className="font-bold text-primary-600 hover:underline">
                             View All Litter Boxes &rarr;

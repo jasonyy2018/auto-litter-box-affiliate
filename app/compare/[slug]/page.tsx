@@ -10,15 +10,15 @@ import BuyButton from '@/components/BuyButton';
 import FAQ from '@/components/FAQ';
 
 const comparisons: Record<string, { slugs: string[]; title: string; description: string }> = {
-  'litter-robot-vs-petkit': {
-    slugs: ['litter-robot-4', 'petkit-pura-max'],
-    title: 'Litter-Robot 4 vs PETKIT Pura Max',
-    description: 'Compare the Litter-Robot 4 and PETKIT Pura Max automatic litter boxes. Which one is right for your cat?',
+  'nebula-vs-aura': {
+    slugs: ['nebula-pro-self-cleaning-litter-box', 'aura-max-odor-control-litter-box'],
+    title: 'Nebula Pro vs Aura Max',
+    description: 'Compare the Nebula Pro and Aura Max self-cleaning litter boxes on capacity, noise, odor control, and price.',
   },
-  'petkit-vs-catlink': {
-    slugs: ['petkit-pura-max', 'catlink-scooper'],
-    title: 'PETKIT Pura Max vs CatLink Scooper',
-    description: 'Compare PETKIT Pura Max and CatLink Scooper. Find out which mid-range automatic litter box offers better value.',
+  'aura-vs-orbit': {
+    slugs: ['aura-max-odor-control-litter-box', 'orbit-smart-litter-box'],
+    title: 'Aura Max vs Orbit',
+    description: 'Compare the Aura Max and Orbit automatic litter boxes to see which mid-range or budget option fits your home.',
   },
 };
 
@@ -66,7 +66,7 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
             {product1.name} <span className="text-[#9C9B99] font-normal italic mx-2">vs</span> {product2.name}
           </h1>
           <p className="text-lg text-[#6D6C6A] max-w-2xl mx-auto font-medium">
-            We tested both models side-by-side in real-world homes to see which one deserves your investment.
+            Here is how the two models compare on specifications, features, and price so you can pick the better fit for your household.
           </p>
         </div>
       </section>
@@ -116,8 +116,8 @@ export default async function ComparisonPage({ params }: { params: Promise<{ slu
             </div>
             <h2 className="text-3xl md:text-4xl font-bold mb-8">Which Should You Buy?</h2>
             <p className="text-[#9C9B99] text-xl mb-12 max-w-2xl mx-auto leading-relaxed font-medium">
-               If budget is no object and you want the <span className="text-white font-bold">quietest, most advanced experience</span>, go with the {product1.name}. 
-               If you want <span className="text-white font-bold">90% of the performance for 70% of the price</span>, the {product2.name} is the winner.
+               If you want the <span className="text-white font-bold">larger capacity and more features</span>, go with the {product1.name}.
+               If you would rather <span className="text-white font-bold">spend less and keep things simple</span>, the {product2.name} is the better fit.
             </p>
             <div className="flex flex-wrap justify-center gap-6">
                <BuyButton productSlug={product1.slug} productName={product1.name} label={`Get ${product1.name}`} className="px-10 py-4" />

@@ -32,7 +32,7 @@ export async function GET() {
       <guid>${baseUrl}/reviews/${prod.slug}</guid>
       <description><![CDATA[${prod.tagline || prod.description || prod.name}]]></description>
       <pubDate>${new Date(prod.lastUpdated || Date.now()).toUTCString()}</pubDate>
-      <author>AutoLitterBox Pro Expert Team</author>
+      <author>AutoLitterBox Pro</author>
     </item>`)
     ].join('\n');
 

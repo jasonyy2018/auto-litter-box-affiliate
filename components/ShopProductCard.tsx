@@ -71,7 +71,7 @@ export default function ShopProductCard({ product }: ShopProductCardProps) {
                     {!isDiscontinued && (
                         <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 bg-slate-900/85 backdrop-blur-xs text-white text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full z-10 shadow-2xs flex items-center gap-1">
                             <Truck className="w-2.5 h-2.5 text-emerald-400" />
-                            <span>1-3 Day US</span>
+                            <span>US Warehouse</span>
                         </div>
                     )}
 

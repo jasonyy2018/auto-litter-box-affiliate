@@ -49,7 +49,7 @@ export default function AdminPinterestPage() {
         const cleanImage = item.image.startsWith('http') ? item.image : `https://alit.togomol.com${item.image}`;
         
         const priceText = item.price ? ` ($${item.price.toFixed(2)})` : '';
-        const defaultCaption = `${item.title}${priceText} — 🐾 Eliminate daily scooping with smart automatic cat litter tech! Free 1-3 Day US Express Shipping on orders $49+. Check out reviews & exclusive deals! #cats #catlitterbox #smartpets #petcare #catmom #catlovers`;
+        const defaultCaption = `${item.title}${priceText} — Self-cleaning litter box setup, care tips and honest specs. Free US shipping on orders $50+. #cats #catlitterbox #catcare #catmom #catlovers`;
         const description = encodeURIComponent(item.desc || defaultCaption);
 
         return `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(fullUrl)}&media=${encodeURIComponent(cleanImage)}&description=${description}`;
@@ -101,7 +101,7 @@ export default function AdminPinterestPage() {
                 <div className="flex flex-wrap items-center gap-2">
                     {[
                         { id: 'shop', label: `Shop Products (${shopProducts.length})`, icon: <ShoppingBag className="w-4 h-4" /> },
-                        { id: 'reviews', label: `Lab Reviews & Top Picks (${reviewProducts.length})`, icon: <BookOpen className="w-4 h-4" /> },
+                        { id: 'reviews', label: `Reviews & Top Picks (${reviewProducts.length})`, icon: <BookOpen className="w-4 h-4" /> },
                         { id: 'custom', label: 'Custom Pin Creator', icon: <Plus className="w-4 h-4" /> },
                     ].map(t => (
                         <button
@@ -156,7 +156,7 @@ export default function AdminPinterestPage() {
                                     image: mainImg,
                                     title: p.name,
                                     price: p.price,
-                                    desc: `🐾 ${p.name} ($${p.price.toFixed(2)}) — Self-cleaning automatic cat litter box. 100% US Warehouse with Free 1-3 Day Express Shipping on orders $49+! #cats #catlitterbox #smartpet #petcare #catmom`
+                                    desc: `${p.name} ($${p.price.toFixed(2)}) — automatic self-cleaning cat litter box. US warehouse shipping, free on orders $50+. #cats #catlitterbox #petcare #catmom`
                                 });
 
                                 return (
@@ -224,9 +224,9 @@ export default function AdminPinterestPage() {
                         const pinUrl = generatePinUrl({
                             url: `/reviews/${p.slug}`,
                             image: p.image,
-                            title: `${p.name} Review (2026 Lab Tested)`,
+                            title: `${p.name} Review (2026)`,
                             price: p.price,
-                            desc: `🏆 In-Depth Testing Review: ${p.name} ($${p.price}) — Is it worth the investment? Pros, cons, odor control rating, and multi-cat performance analysis. #cats #litterrobot #petkit #catreview #catcare`
+                            desc: `${p.name} Review ($${p.price}) — specs, pros and cons, odor control and multi-cat fit. #cats #catcare #catreview #catlitterbox`
                         });
 
                         return (
@@ -239,7 +239,7 @@ export default function AdminPinterestPage() {
                                         className="object-cover p-2"
                                     />
                                     <span className="absolute top-3 left-3 bg-emerald-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
-                                        {p.badge || 'Expert Tested'}
+                                        {p.badge || 'Review'}
                                     </span>
                                 </div>
 

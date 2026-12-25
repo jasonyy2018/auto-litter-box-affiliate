@@ -269,7 +269,7 @@ export default function AdminAiCustomerServicePage() {
                                 <span className="text-[11px] text-text-muted font-mono">{config.systemPrompt.length} chars</span>
                             </div>
                             <p className="text-xs text-text-muted">
-                                Defines tone, store return policies, $15 promo codes (`SMARTCAT15`), 1-3 day shipping rules, and model compatibility instructions.
+                                Defines tone and how the assistant talks about products. Live shipping thresholds, return window and active coupons are appended automatically from Site Settings.
                             </p>
                             <textarea
                                 rows={10}

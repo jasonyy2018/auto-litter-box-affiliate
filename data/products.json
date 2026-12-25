@@ -1,15 +1,13 @@
 [
   {
-    "id": "litter-robot-4",
-    "slug": "litter-robot-4",
-    "name": "Galaxy Smart Pro Max (LR4 Spec)",
-    "brand": "Galaxy Smart",
-    "tagline": "The ultimate self-cleaning smart litter box — premium whisper-quiet motor & app health monitoring.",
-    "description": "The gold standard in automated pet care. Features dual laser OmniSense safety detection, whisper-quiet operation under 35 dB, and real-time feline weight and bathroom tracking via companion app.",
+    "id": "nebula-pro",
+    "slug": "nebula-pro-self-cleaning-litter-box",
+    "name": "Nebula Pro Self-Cleaning Litter Box",
+    "brand": "AutoLitter Select",
+    "tagline": "A full-featured self-cleaning litter box with app tracking, an odor-sealing waste drawer, and a wide entry for big cats.",
+    "description": "The Nebula Pro automates the daily scoop with a rotating sifting drum, weight and radar sensors that pause the cycle when a cat approaches, and a sealed carbon-filtered waste drawer. The companion app logs visits and weight trends for up to four cats.",
     "price": 258.99,
     "originalPrice": 329.99,
-    "rating": 4.9,
-    "reviewCount": 2847,
     "image": "https://oss-cf.cjdropshipping.com/product/2026/01/16/05/2ba585fa-1b3a-4d1d-af02-6edb2d516ff2_trans.jpeg",
     "images": [
       "https://oss-cf.cjdropshipping.com/product/2026/01/16/05/2ba585fa-1b3a-4d1d-af02-6edb2d516ff2_trans.jpeg",
@@ -17,22 +15,22 @@
     ],
     "affiliateUrl": "/shop",
     "features": [
-      "OmniSense anti-pinch multi-radar detection",
-      "Whisper-quiet auto cleaning cycle (< 35 dB)",
-      "Real-time cat weight tracking & visit logs",
-      "Supports up to 4 cats (up to 25 lbs each)",
-      "30-day risk-free in-home trial"
+      "Radar and weight sensors pause the cycle if a cat approaches",
+      "Quiet cleaning cycle rated under 35 dB",
+      "Tracks cat weight and visit history in the companion app",
+      "Suits households with up to 4 cats (up to 25 lbs each)",
+      "30-day return window"
     ],
     "pros": [
-      "Airtight carbon-sealed waste drawer traps 99.8% of odors",
-      "Whisper-quiet operation — suitable for bedrooms & studios",
-      "Smart app with weight trend charts & health alerts",
-      "19-inch ultra-wide panoramic entry fits Maine Coons",
-      "Compatible with any standard clumping clay or mixed litter"
+      "Sealed waste drawer with carbon filter helps contain odors",
+      "Quiet enough for bedrooms and small apartments",
+      "App shows weight trends and daily visit counts",
+      "Wide 19-inch entry works well for large breeds",
+      "Works with standard clumping clay or mixed tofu litter"
     ],
     "cons": [
-      "Requires dedicated floor space (22\" x 24\")",
-      "Needs occasional globe deep wipe-down every 3-4 months"
+      "Needs about 22\" x 24\" of floor space",
+      "Drum benefits from a deep wipe-down every 3-4 months"
     ],
     "specs": {
       "dimensions": "22\" W x 24\" D x 26\" H",
@@ -41,24 +39,22 @@
       "litterType": "Clumping clay / Mixed Tofu",
       "cleaningCycle": "3 minutes",
       "noiseLevel": "< 35 dB",
-      "warranty": "1 Year Standard Warranty",
+      "warranty": "1-Year Limited Warranty",
       "connectivity": "WiFi 2.4GHz + Bluetooth"
     },
     "badge": "Best Overall",
     "rank": 1,
-    "lastUpdated": "2026-08-15"
+    "lastUpdated": "2026-12-20"
   },
   {
-    "id": "petkit-pura-max",
-    "slug": "petkit-pura-max",
-    "name": "Pura Max Pro Deodorizing Pod",
-    "brand": "PetCare Tech",
-    "tagline": "Best value automatic litter box with active aerosol deodorizer & low-entry step.",
-    "description": "Engineered for tight spaces and superior odor control. Features an airtight motorized trapdoor and built-in ionic deodorizer spray that neutralizes smells immediately after each cat visit.",
+    "id": "aura-max",
+    "slug": "aura-max-odor-control-litter-box",
+    "name": "Aura Max Odor-Control Litter Box",
+    "brand": "AutoLitter Select",
+    "tagline": "A mid-size automatic litter box with an odor-neutralizing spray and a low step-in height that suits older cats.",
+    "description": "The Aura Max pairs an airtight waste trapdoor with a built-in deodorizing spray that runs after each visit. A 65L drum and a low 7.8-inch entry make it a practical fit for apartments and households with senior cats.",
     "price": 229.99,
     "originalPrice": 289.99,
-    "rating": 4.8,
-    "reviewCount": 1893,
     "image": "https://oss-cf.cjdropshipping.com/product/2026/01/16/05/fda1eaf5-7d5a-4ee1-8642-38c2dc566305_trans.jpeg",
     "images": [
       "https://oss-cf.cjdropshipping.com/product/2026/01/16/05/fda1eaf5-7d5a-4ee1-8642-38c2dc566305_trans.jpeg",
@@ -66,22 +62,22 @@
     ],
     "affiliateUrl": "/shop",
     "features": [
-      "xSecure 5-point infrared safety detection system",
-      "N50 active ionic spray deodorizer technology",
-      "Extra-large 65L cylinder volume (cats up to 20 lbs)",
-      "Smart app with usage statistics & schedule customization",
-      "Low 7.8\" entry step ideal for senior cats & kittens"
+      "Five-point infrared sensors pause the cycle on contact",
+      "Built-in deodorizing spray with refill cartridge",
+      "65L drum suited to cats up to 20 lbs",
+      "App controls schedules and shows usage stats",
+      "Low 7.8-inch entry step"
     ],
     "pros": [
-      "Outstanding odor elimination with active fragrance mist",
-      "Low step entry makes it effortless for older cats to enter",
-      "Multiple infrared safety beams for peace of mind",
-      "Easy disassemble design for 10-minute water cleaning",
-      "Modern minimalist white aesthetics"
+      "Helps control odors between emptyings",
+      "Low entry suits older cats and kittens",
+      "Multiple infrared sensors for safety",
+      "Tool-free disassembly for rinsing",
+      "Clean white finish that blends into most rooms"
     ],
     "cons": [
-      "Aerosol fragrance refill cartridges replace every 45 days",
-      "Slightly smaller waste bin for 3+ cats (empty every 5 days)"
+      "Deodorizer cartridges last about 45 days and need replacing",
+      "Waste drawer fills faster in homes with 3+ cats"
     ],
     "specs": {
       "dimensions": "20.5\" W x 21\" D x 24\" H",
@@ -90,24 +86,22 @@
       "litterType": "Clumping litter",
       "cleaningCycle": "4 minutes",
       "noiseLevel": "< 40 dB",
-      "warranty": "1 Year Standard Warranty",
+      "warranty": "1-Year Limited Warranty",
       "connectivity": "WiFi 2.4GHz"
     },
     "badge": "Best Value",
     "rank": 2,
-    "lastUpdated": "2026-08-15"
+    "lastUpdated": "2026-12-20"
   },
   {
-    "id": "catlink-scooper",
-    "slug": "catlink-scooper",
-    "name": "CatLink Scooper Smart Luxury",
-    "brand": "CatLink",
-    "tagline": "Budget-friendly automatic litter box with double carbon filtration & health scale.",
-    "description": "High-efficiency self-cleaning litter box with oversized 13L bottom waste drawer. Delivers reliable motorized sifting, dual carbon filtration, and automatic cat weight tracking at the most accessible price point.",
+    "id": "orbit",
+    "slug": "orbit-smart-litter-box",
+    "name": "Orbit Smart Self-Cleaning Litter Box",
+    "brand": "AutoLitter Select",
+    "tagline": "An affordable entry into self-cleaning litter boxes, with a large waste drawer and dual carbon filters.",
+    "description": "The Orbit keeps things simple: a motorized sifting drum, a 13L waste drawer, and a weight scale that feeds trends to the app. It is a solid choice for single- or two-cat homes watching the budget.",
     "price": 189.99,
     "originalPrice": 249.99,
-    "rating": 4.6,
-    "reviewCount": 1256,
     "image": "https://oss-cf.cjdropshipping.com/product/2026/01/16/05/07b18a05-279c-4eda-92c8-d528608fadd5_trans.jpeg",
     "images": [
       "https://oss-cf.cjdropshipping.com/product/2026/01/16/05/07b18a05-279c-4eda-92c8-d528608fadd5_trans.jpeg",
@@ -115,22 +109,22 @@
     ],
     "affiliateUrl": "/shop",
     "features": [
-      "Double active carbon odor filtration & sealed drawer",
-      "Precision weight scale with health trend charting",
-      "Easy-slide 13L waste drawer (14-day capacity for 1 cat)",
-      "Compact footprint suited for apartment bathrooms",
-      "One-click empty mode for complete litter changes"
+      "Dual carbon filter and sealed waste drawer",
+      "Weight scale with trend charting in the app",
+      "13L waste drawer (about 14 days for one cat)",
+      "Compact footprint for bathrooms and closets",
+      "One-button empty mode for full litter changes"
     ],
     "pros": [
-      "Best budget-friendly price point at $189.99",
-      "Huge 13L waste compartment requires less frequent emptying",
-      "High reliability with simple mechanical sifting drum",
-      "Quick 1-button litter replacement dump cycle",
-      "Clear LED screen display on front console"
+      "Lowest-priced model in our lineup at $189.99",
+      "Large 13L waste drawer needs emptying less often",
+      "Simple sifting drum mechanism",
+      "One-button litter dump cycle",
+      "Front LED status display"
     ],
     "cons": [
-      "Not designed for oversized cats over 20 lbs",
-      "Slightly heavier unit body (23 lbs)"
+      "Not intended for cats over 20 lbs",
+      "Heavier body at about 23 lbs"
     ],
     "specs": {
       "dimensions": "19\" W x 22\" D x 24\" H",
@@ -139,11 +133,11 @@
       "litterType": "Clumping clay / Mineral",
       "cleaningCycle": "5 minutes",
       "noiseLevel": "< 45 dB",
-      "warranty": "1 Year Standard Warranty",
+      "warranty": "1-Year Limited Warranty",
       "connectivity": "WiFi 2.4GHz"
     },
     "badge": "Budget Pick",
     "rank": 3,
-    "lastUpdated": "2026-08-15"
+    "lastUpdated": "2026-12-20"
   }
 ]

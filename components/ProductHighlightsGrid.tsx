@@ -8,15 +8,15 @@ export const ProductHighlightsGrid: React.FC = () => {
         {
             icon: ShieldAlert,
             title: 'Multi-Sensor Anti-Pinch Safety',
-            desc: 'Infrared & weight sensors immediately stop rotation if your cat approaches during a cycle.',
-            tag: 'VET APPROVED',
+            desc: 'Infrared and weight sensors pause rotation if a cat approaches during a cycle.',
+            tag: 'SAFETY FIRST',
             tagColor: 'bg-emerald-100 text-emerald-800',
         },
         {
             icon: Wind,
-            title: 'Triple-Action Odor Elimination',
-            desc: 'Sealed waste trap with activated carbon filters and ionic air purifier locks 99.2% of odor.',
-            tag: 'ODOR LOCK',
+            title: 'Sealed Waste Drawer + Carbon Filter',
+            desc: 'Clumps drop into a sealed compartment with an activated carbon filter to help contain odors.',
+            tag: 'ODOR CONTROL',
             tagColor: 'bg-blue-100 text-blue-800',
         },
         {
@@ -55,10 +55,10 @@ export const ProductHighlightsGrid: React.FC = () => {
                 <span className="p-1.5 bg-primary-100 text-primary-700 rounded-xl">
                     <Award className="w-4 h-4" />
                 </span>
-                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-primary-600">ALitter Quality Standards</span>
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-primary-600">What to Look For</span>
             </div>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-text-primary tracking-tight mb-6 sm:mb-8">
-                Why Pet Parents Love Our Smart Litter Boxes
+                Features That Matter in a Smart Litter Box
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">

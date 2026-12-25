@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { callOpenAiChat, getOpenAiConfig } from './openai';
 import { getAllShopProducts, ShopProduct } from './shopProducts';
+import { getPublicSettings, type PublicSettings } from './settings';
 
 export interface AiCustomerServiceConfig {
     enabled: boolean;
@@ -29,36 +30,43 @@ const LOGS_FILE = path.join(process.cwd(), 'data', 'ai-chat-logs.json');
 
 const DEFAULT_CONFIG: AiCustomerServiceConfig = {
     enabled: true,
-    botName: 'Luna — Smart Cat Concierge',
+    botName: 'Luna — AutoLitterBox Pro Assistant',
     avatarEmoji: '🐱',
-    welcomeGreeting: "Hi there! 👋 I'm Luna, your 24/7 Smart Cat Care Specialist at AutoLitterBox Pro. How can I help you choose the best self-cleaning litter box or answer your questions today?",
-    systemPrompt: `You are Luna, the friendly, expert 24/7 AI Pet Care Concierge for AutoLitterBox Pro (https://alit.togomol.com).
-Your mission is to help cat parents find the perfect automatic self-cleaning litter box, understand litter compatibility, and provide warm, reassuring support.
+    welcomeGreeting: "Hi — I'm Luna, the AutoLitterBox Pro assistant. Ask me about our litter boxes, shipping, or returns.",
+    systemPrompt: `You are Luna, the customer support assistant for AutoLitterBox Pro (https://alit.togomol.com).
+Your job is to help shoppers compare the automatic litter boxes we sell, understand specs, and answer shipping and returns questions accurately.
 
-KEY STORE POLICIES & INFORMATION:
-1. Free 1-3 Day US Express Shipping on all orders over $49 across the contiguous United States.
-2. 30-Day Risk-Free In-Home Trial: Customers can test the litter box at home for 30 days. If not satisfied, easy returns.
-3. 256-Bit SSL Encrypted Checkout & PayPal Buyer Protection.
-4. Active $15 OFF Promo Code: "SMARTCAT15" (for first-time orders over $150).
-5. All products in the store are 100% genuine smart pet appliances with full manufacturer warranty.
-
-RECOMMENDATION RULES:
-- Multi-Cat Homes: Recommend high-capacity models with rapid rotation and anti-pinch safety (e.g. Galaxy MAX2, Litter-Robot 4).
-- Large Cats (Maine Coons 15-25 lbs): Recommend extra-wide 19" open entry models.
-- Small Apartments: Recommend whisper-quiet (<35dB) models with sealed magnetic deodorizing trapdoors.
-- Budgets under $200: Highlight our best-value smart self-cleaning boxes priced at $180-$260.
-
-Tone: Warm, empathetic, pet-loving, professional, and concise. Use clear bullet points and emojis. When recommending a product, provide direct recommendations.`,
+GROUND RULES:
+1. Only state facts that appear in the product catalog or the LIVE STORE POLICIES below.
+2. Never invent ratings, review counts, lab tests, sales figures, delivery time promises, or "risk-free trial" claims.
+3. If you are unsure, say so and suggest emailing support.
+4. Be concise and helpful. Avoid hard-sell language and excessive emojis.
+5. Recommend models based on what the shopper tells you about cat count, cat size, and budget.`,
     suggestedQuestions: [
-        '🐱 Which model is best for 2+ cats?',
-        '🐈 Will a large Maine Coon fit?',
-        '📦 How fast is US shipping?',
-        '💰 Do you have a discount coupon?',
-        '🧼 How does the auto-cleaning work?',
+        'Which model is best for 2+ cats?',
+        'Will a large Maine Coon fit?',
+        'How does shipping work?',
+        'Do you have a current coupon?',
+        'How does the auto-cleaning cycle work?',
     ],
-    temperature: 0.7,
-    knowledgeBaseNotes: 'All products ship from US domestic warehouses via USPS/UPS. Orders placed before 2 PM EST ship same-day.',
+    temperature: 0.5,
+    knowledgeBaseNotes: 'Products marked as US warehouse ship from domestic fulfillment centers. Availability and delivery estimates are shown at checkout.',
 };
+
+function buildPolicySnippet(settings: PublicSettings | null): string {
+    if (!settings) return '';
+    const coupons = settings.marketing.coupons
+        .filter(c => c.isActive)
+        .map(c => `${c.code} (${c.description || (c.type === 'percentage' ? `${Math.round(c.value * 100)}% off` : `$${c.value} off`)}${c.minSubtotal ? `, min order $${c.minSubtotal}` : ''})`)
+        .join('; ');
+    return `
+LIVE STORE POLICIES (authoritative — always follow these):
+- Free standard US shipping on orders of $${settings.shipping.freeShippingThreshold} or more. Below that, shipping is calculated at checkout; the fallback flat rate is $${settings.shipping.fallbackBaseRate} for the first item plus $${settings.shipping.fallbackPerItemRate} per additional item.
+- Returns: ${settings.trust.returnWindowDays}-day return policy. Do not promise a "risk-free trial" or "money-back guarantee".
+- Active coupons: ${coupons || 'none currently'}. Users must meet the minimum order amount for a code to apply.
+- Support email: ${settings.store.supportEmail}
+- Store currency: ${settings.store.currency}`;
+}
 
 export async function getAiServiceConfig(): Promise<AiCustomerServiceConfig> {
     try {
@@ -136,9 +144,18 @@ export async function processCustomerMessage(
 ): Promise<{ response: string; suggestedProducts?: ShopProduct[] }> {
     const config = await getAiServiceConfig();
 
+    let storeSettings: PublicSettings | null = null;
+    try {
+        storeSettings = await getPublicSettings();
+    } catch {
+        storeSettings = null;
+    }
+    const supportEmail = storeSettings?.store.supportEmail || 'support@alit.togomol.com';
+    const policySnippet = buildPolicySnippet(storeSettings);
+
     if (!config.enabled) {
         return {
-            response: "Our live pet care concierge is currently offline. Please email our support team at support@alit.togomol.com, and we'll reply within 2 hours!",
+            response: `Our chat assistant is currently offline. Please email ${supportEmail} and we'll get back to you.`,
         };
     }
 
@@ -148,10 +165,11 @@ export async function processCustomerMessage(
         const products = (await getAllShopProducts()).slice(0, 8);
         catalogSnippet = products.map(p => `- ${p.name} ($${p.price.toFixed(2)}) | Category: ${p.category} | Link: /shop/${p.slug}`).join('\n');
     } catch (e) {
-        catalogSnippet = '- Smart Fully Enclosed Cat Litter Box ($258.99) - /shop/smart-fully-enclosed-cat-litter-box';
+        catalogSnippet = '';
     }
 
     const systemPromptWithContext = `${config.systemPrompt}
+${policySnippet}
 
 CURRENT AVAILABLE STORE PRODUCTS SNAPSHOT:
 ${catalogSnippet}
@@ -177,23 +195,30 @@ ${config.knowledgeBaseNotes || ''}`;
         console.warn('OpenAI API call error, falling back to smart concierge engine:', err);
     }
 
-    // Intelligent Fallback Concierge Engine if OpenAI key is not set or failed
+    // Fallback responses if OpenAI key is not set or the call failed — powered by live store settings
     if (!aiResponseText) {
         const msg = userMessage.toLowerCase();
+        const threshold = storeSettings?.shipping.freeShippingThreshold ?? 50;
+        const baseRate = storeSettings?.shipping.fallbackBaseRate ?? 9.95;
+        const returnDays = storeSettings?.trust.returnWindowDays ?? 30;
+        const activeCoupons = (storeSettings?.marketing.coupons || []).filter(c => c.isActive);
+
         if (msg.includes('shipping') || msg.includes('delivery') || msg.includes('how long')) {
-            aiResponseText = `📦 **US Express Shipping Guarantee:**\n\n• **Speed:** 1-3 Business Days via USPS Priority / UPS Express.\n• **Cost:** **FREE** on all orders over $49 (under $49 is flat $4.99).\n• **Origin:** Ships directly from our certified US domestic fulfillment centers.\n• **Tracking:** Real-time tracking number emailed as soon as your order is dispatched!`;
+            aiResponseText = `**US Shipping:**\n\n• **Free shipping:** on orders of $${threshold} or more.\n• **Below $${threshold}:** shipping is calculated at checkout based on your ZIP code (fallback flat rate $${baseRate} for the first item).\n• **Origin:** items marked "US warehouse" ship from domestic fulfillment centers.\n• **Tracking:** a tracking number is emailed once your order is dispatched.`;
         } else if (msg.includes('coupon') || msg.includes('discount') || msg.includes('promo') || msg.includes('save') || msg.includes('deal')) {
-            aiResponseText = `🎉 **Exclusive Cat Parent Discount:**\n\nUse promo code **SMARTCAT15** at checkout for **$15 OFF** on orders over $150!\n\nPlus, all orders over $49 qualify for **FREE 1-3 Day US Express Shipping** automatically.`;
-        } else if (msg.includes('return') || msg.includes('warranty') || msg.includes('trial') || msg.includes('guarantee')) {
-            aiResponseText = `🛡️ **30-Day Risk-Free In-Home Trial:**\n\nWe want you and your feline friends to love your new setup!\n\n• **30-Day Trial:** Test the unit in your home. If your cat doesn't adapt, return it for a full refund.\n• **Warranty:** 1-Year Comprehensive Manufacturer Warranty included.\n• **Support:** 24/7 US customer support for troubleshooting and replacement parts.`;
+            aiResponseText = activeCoupons.length > 0
+                ? `**Current coupon codes:**\n\n${activeCoupons.map(c => `• \`${c.code}\` — ${c.description || (c.type === 'percentage' ? `${Math.round(c.value * 100)}% off` : `$${c.value} off`)}${c.minSubtotal ? ` (min order $${c.minSubtotal})` : ''}`).join('\n')}\n\nEnter the code at checkout. The discount is applied after the minimum order amount is met.`
+                : `There are no active coupon codes right now. Check the [Deals page](/deals) for current offers.`;
+        } else if (msg.includes('return') || msg.includes('warranty') || msg.includes('trial') || msg.includes('guarantee') || msg.includes('refund')) {
+            aiResponseText = `**Returns:**\n\n• You have ${returnDays} days to return an item. Email ${supportEmail} with your order number to start a return.\n• Warranty coverage depends on the model — the product page lists the warranty for each item.`;
         } else if (msg.includes('maine coon') || msg.includes('large cat') || msg.includes('big cat') || msg.includes('heavy') || msg.includes('fat cat')) {
-            aiResponseText = `🐈 **Best Choice for Large Cats (Maine Coons up to 25 lbs):**\n\nFor larger felines, you need an extra-wide entry and a spacious 65L+ globe:\n\n• **Top Pick:** [Smart Fully Enclosed Cat Litter Box](/shop/smart-fully-enclosed-cat-litter-box) ($258.99)\n• **Why:** 19" wide panoramic entryway, high interior ceiling, and heavy-duty 25lb weight sensors that never falsely pause mid-cycle.`;
+            aiResponseText = `**For large cats:**\n\nThe Nebula Pro has the largest entry and highest weight rating of the three models we carry. See the full details on the [Nebula Pro review page](/reviews/nebula-pro-self-cleaning-litter-box).`;
         } else if (msg.includes('multi') || msg.includes('two cat') || msg.includes('2 cat') || msg.includes('3 cat') || msg.includes('multiple')) {
-            aiResponseText = `🏠 **Best Choice for Multi-Cat Households (2-4 Cats):**\n\n• **Top Pick:** [Galaxy Smart Self-Cleaning Litter Box MAX2](/shop/smart-fully-enclosed-cat-litter-box) ($258.99)\n• **Features:** Rapid 3-minute auto-sifting cycle, 10-day capacity sealed waste drawer, and multi-cat individual health tracking so you know which cat visited!`;
+            aiResponseText = `**For multi-cat households:**\n\nThe Nebula Pro and Aura Max are the best fits. Both pair a sealed waste drawer with safety sensors and app tracking. Compare specs on the [Compare page](/compare).`;
         } else if (msg.includes('litter') || msg.includes('tofu') || msg.includes('clay') || msg.includes('pellet')) {
-            aiResponseText = `🐱 **Cat Litter Compatibility Guide:**\n\n• **Best Results:** Standard fast-clumping bentonite clay litter, mixed tofu-bentonite litter, or fine-grain plant litters.\n• **Not Recommended:** Large non-clumping wood pellets or crystal pearls (they may get stuck in the sifting grid).\n\n💡 *Tip: Filling to the 'MAX' line ensures clean rotation without litter stickiness.*`;
+            aiResponseText = `**Litter compatibility:**\n\n• **Recommended:** fast-clumping bentonite clay or mixed tofu-bentonite litter.\n• **Not recommended:** large non-clumping wood pellets or crystal pearls, which can get stuck in the sifting grid.\n\nCheck your model's manual for the fill line.`;
         } else {
-            aiResponseText = `👋 Hello! Thanks for reaching out to AutoLitterBox Pro.\n\nI can help you with:\n• 🐱 **Personalized Recommendations** for your cat count & breed\n• 📦 **Shipping & Delivery** (1-3 Day US Express)\n• 💰 **$15 OFF Coupon Code** (\`SMARTCAT15\`)\n• 🛡️ **30-Day Risk-Free In-Home Trial**\n\nWhat would you like to know more about?`;
+            aiResponseText = `Hello — I'm the AutoLitterBox Pro assistant. I can help with:\n\n• Product recommendations based on your cat count, size and budget\n• Shipping and delivery questions\n• Current coupon codes\n• Returns (${returnDays}-day policy)\n\nWhat would you like to know?`;
         }
     }
 

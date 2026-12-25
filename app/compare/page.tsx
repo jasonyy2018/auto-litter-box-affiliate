@@ -7,22 +7,22 @@ import ComparisonTable from '@/components/ComparisonTable';
 
 export const metadata: Metadata = generateSeoMetadata({
   title: 'Automatic Litter Box Comparisons - Side by Side Guide',
-  description: 'Side-by-side comparisons of top automatic litter boxes. See how Litter-Robot 4, PETKIT Pura Max, and CatLink Scooper compare in price, features, and performance.',
+  description: 'Side-by-side comparisons of the Nebula Pro, Aura Max, and Orbit automatic litter boxes. Compare price, features, and specifications.',
   path: '/compare',
 });
 
 const popularComparisons = [
   {
-    title: 'Litter-Robot 4 vs PETKIT Pura Max',
-    slug: 'litter-robot-vs-petkit',
-    description: 'Premium choice vs Best value',
+    title: 'Nebula Pro vs Aura Max',
+    slug: 'nebula-vs-aura',
+    description: 'Best overall vs best value',
     badge: 'Most Popular',
     badgeColor: 'bg-[#3D8A5A]',
   },
   {
-    title: 'PETKIT Pura Max vs CatLink Scooper',
-    slug: 'petkit-vs-catlink',
-    description: 'Mid-range battle for your home',
+    title: 'Aura Max vs Orbit',
+    slug: 'aura-vs-orbit',
+    description: 'Mid-range vs budget pick',
     badge: 'Comparison',
     badgeColor: 'bg-[#1A1918]',
   },
@@ -98,10 +98,10 @@ export default function ComparePage() {
           <h2 className="text-3xl font-bold text-[#1A1918] mb-12">Quick Choice Guide</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: 'Best for Large Cats', desc: 'The Litter-Robot 4 leads with a 25 lbs capacity.', icon: <Box className="w-6 h-6" /> },
-              { title: 'Best for Multi-Cat', desc: 'LR4 and PETKIT are our top picks for busy boxes.', icon: <Check className="w-6 h-6" /> },
-              { title: 'Best on a Budget', desc: 'CatLink Scooper offers the best entry price.', icon: <Scale className="w-6 h-6" /> },
-              { title: 'Best Odor Control', desc: 'PETKIT Pura Max features active deodorization.', icon: <Sparkles className="w-6 h-6" /> },
+              { title: 'Best for Large Cats', desc: 'Nebula Pro lists a 25 lbs per-cat limit and a 19-inch entry.', icon: <Box className="w-6 h-6" /> },
+              { title: 'Best for Multi-Cat Homes', desc: 'Nebula Pro and Aura Max both list support for up to 3-4 cats.', icon: <Check className="w-6 h-6" /> },
+              { title: 'Best on a Budget', desc: 'Orbit is our lowest-priced pick at $189.99.', icon: <Scale className="w-6 h-6" /> },
+              { title: 'Best Odor Control', desc: 'Aura Max adds a built-in deodorizing spray to its sealed trapdoor.', icon: <Sparkles className="w-6 h-6" /> },
             ].map((item, i) => (
               <div key={i} className="bg-white p-8 rounded-3xl border border-[#E5E4E1] shadow-sm transition-all hover:shadow-md">
                 <div className="w-12 h-12 bg-[#F5F4F1] rounded-2xl flex items-center justify-center text-[#3D8A5A] mb-6">

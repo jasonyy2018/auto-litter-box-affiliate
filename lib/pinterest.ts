@@ -159,8 +159,7 @@ export function productToPin(product: Product, boardId: string): CreatePinParams
         '',
         product.description.slice(0, 300),
         '',
-        `💰 $${product.price}${product.originalPrice ? ` (was $${product.originalPrice})` : ''}`,
-        `⭐ ${product.rating}/5 (${product.reviewCount} reviews)`,
+        `$${product.price}${product.originalPrice ? ` (was $${product.originalPrice})` : ''}`,
         '',
         hashtags,
     ].join('\n');

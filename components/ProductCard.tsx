@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Star, ArrowRight, CheckCircle2, ChevronRight, Truck, ShieldCheck } from 'lucide-react';
+import { ChevronRight, CheckCircle2, Truck } from 'lucide-react';
 import SafeImage from './SafeImage';
 import { Product } from '@/lib/products';
 import BuyButton from './BuyButton';
@@ -30,7 +30,10 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
   };
 
   const formattedPrice = product.price ? product.price.toFixed(2) : '199.99';
-  const originalPrice = product.originalPrice ? product.originalPrice.toFixed(2) : (product.price * 1.25).toFixed(2);
+  const hasDiscount = !!product.originalPrice && product.originalPrice > product.price;
+  const salePercent = hasDiscount
+    ? Math.round(((product.originalPrice! - product.price) / product.originalPrice!) * 100)
+    : 0;
 
   if (variant === 'horizontal') {
     return (
@@ -59,31 +62,32 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
             sizes="(max-width: 768px) 100vw, 400px"
           />
           <div className="absolute bottom-4 left-4 bg-slate-900/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
-            <Truck className="w-3 h-3 text-emerald-400" /> 1-3 Day US Express
+            <Truck className="w-3 h-3 text-emerald-400" /> Ships from US warehouse
           </div>
         </div>
 
         {/* Right: Content */}
         <div className="flex-1 p-10 flex flex-col justify-between">
           <div>
-            <div className="flex flex-wrap items-center gap-4 mb-3">
-              <div className="flex text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-current' : 'text-gray-200'}`} />
-                ))}
-              </div>
-              <span className="text-sm font-semibold text-text-primary">{product.rating}</span>
-              <span className="text-sm text-text-muted font-medium">({product.reviewCount} verified reviews)</span>
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">{product.brand}</span>
+              {product.badge && (
+                <span className="text-[11px] font-bold uppercase tracking-wider text-primary-700">· {product.badge}</span>
+              )}
             </div>
 
             <h3 className="text-[28px] lg:text-[32px] font-extrabold text-text-primary mb-2 leading-tight">{product.name}</h3>
 
             <div className="flex items-center gap-3 mb-4">
               <div className="text-[28px] font-extrabold text-primary-600">${formattedPrice}</div>
-              <div className="text-sm text-text-muted line-through">${originalPrice}</div>
-              <div className="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase rounded-full border border-emerald-100">
-                25% OFF
-              </div>
+              {hasDiscount && (
+                <>
+                  <div className="text-sm text-text-muted line-through">${product.originalPrice!.toFixed(2)}</div>
+                  <div className="px-2.5 py-0.5 bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase rounded-full border border-emerald-100">
+                    Save {salePercent}%
+                  </div>
+                </>
+              )}
             </div>
 
             <p className="text-text-secondary leading-relaxed mb-6 font-medium text-sm">
@@ -91,7 +95,7 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
             </p>
 
             <div className="mb-8">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-text-muted mb-3">Lab Tested Highlights</div>
+              <div className="text-xs font-extrabold uppercase tracking-wider text-text-muted mb-3">Key Features</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6">
                 {product.features.slice(0, 4).map((feature, i) => (
                   <div key={i} className="flex items-start gap-2 text-xs text-text-secondary font-semibold">
@@ -117,7 +121,7 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
               href={`/reviews/${product.slug}`}
               className="px-6 py-4 bg-white border border-[#D1D0CD] text-text-primary font-bold text-sm rounded-2xl hover:bg-gray-50 transition-colors flex items-center gap-2"
             >
-              Read Lab Review <ChevronRight className="w-4 h-4" />
+              Read Full Review <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -150,7 +154,7 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
           sizes="(max-width: 768px) 100vw, 33vw"
         />
         <div className="absolute bottom-3 left-3 bg-slate-900/85 text-white text-[9px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
-          <Truck className="w-2.5 h-2.5 text-emerald-400" /> 1-3 Day US
+          <Truck className="w-2.5 h-2.5 text-emerald-400" /> US warehouse
         </div>
       </div>
 
@@ -158,15 +162,16 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
       <div className="p-6 flex flex-col grow justify-between">
         <div>
           <div className="flex flex-col items-center text-center mb-4">
-            <div className="flex text-amber-400 mb-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className={`w-3.5 h-3.5 ${i < Math.floor(product.rating) ? 'fill-current' : 'text-gray-200'}`} />
-              ))}
-            </div>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted mb-1">{product.brand}</span>
             <h3 className="text-xl font-extrabold text-text-primary mb-1 line-clamp-1">{product.name}</h3>
             <div className="flex items-center gap-2">
               <span className="text-xl font-extrabold text-primary-600">${formattedPrice}</span>
-              <span className="text-xs text-text-muted line-through">${originalPrice}</span>
+              {hasDiscount && (
+                <>
+                  <span className="text-xs text-text-muted line-through">${product.originalPrice!.toFixed(2)}</span>
+                  <span className="text-[10px] font-bold text-emerald-700">Save {salePercent}%</span>
+                </>
+              )}
             </div>
           </div>
 
@@ -198,7 +203,7 @@ export default function ProductCard({ product, rank, variant = 'vertical' }: Pro
             href={`/reviews/${product.slug}`}
             className="w-full py-2.5 bg-surface-bg hover:bg-gray-200 text-text-secondary text-xs font-bold rounded-xl text-center transition-colors"
           >
-            View Lab Test Review →
+            Read Full Review →
           </Link>
         </div>
       </div>

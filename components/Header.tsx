@@ -2,44 +2,59 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Cat, Menu, X, ShoppingBag, User, Sparkles, ChevronDown, ShieldCheck, Truck, Percent } from 'lucide-react';
+import { Cat, Menu, X, ShoppingBag, User, ChevronDown, ShieldCheck, Truck, Percent } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
 import { useSession, signOut } from 'next-auth/react';
+import type { SiteSettings } from '@/lib/settingsShared';
+import { DEFAULT_SETTINGS } from '@/lib/settingsShared';
 
-const Header = () => {
+interface HeaderProps {
+    settings?: SiteSettings;
+}
+
+const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
     const [isScenarioOpen, setIsScenarioOpen] = useState(false);
     const { itemCount, toggleCart } = useCart();
     const { data: session } = useSession();
+    const { announcement } = settings;
 
     const scenarios = [
-        { label: 'Multi-Cat Homes', href: '/best/for-multiple-cats', desc: 'Heavy-duty 2+ cat capacity' },
-        { label: 'Large Cats (Maine Coons)', href: '/best/for-large-cats', desc: 'Extra wide opening up to 25 lbs' },
-        { label: 'Small Apartments & Studio', href: '/best/for-small-apartments', desc: 'Whisper-quiet & active carbon seal' },
-        { label: 'Budget-Friendly Under $199', href: '/best/budget-friendly', desc: 'Best value self-cleaning tech' },
-        { label: 'Full Health Monitoring', href: '/best/self-cleaning', desc: 'Weight tracking & health apps' },
+        { label: 'Multi-Cat Homes', href: '/best/for-multiple-cats', desc: 'Listed for 2+ cat households' },
+        { label: 'Large Cats (Maine Coons)', href: '/best/for-large-cats', desc: 'Wide entry, up to 25 lbs per cat' },
+        { label: 'Small Apartments & Studios', href: '/best/for-small-apartments', desc: 'Compact footprint, sealed waste drawer' },
+        { label: 'Budget-Friendly Under $200', href: '/best/budget-friendly', desc: 'Lowest-priced self-cleaning pick' },
+        { label: 'Smart App Tracking', href: '/best/self-cleaning', desc: 'Weight trends and visit logs' },
     ];
 
     return (
         <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E5E4E1] shadow-xs font-sans">
-            {/* Top Announcement Bar */}
-            <div className="bg-slate-950 text-white text-[12px] py-2 px-4 border-b border-slate-800">
-                <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                    <div className="hidden sm:flex items-center gap-2 text-slate-300 font-medium">
-                        <Truck className="w-3.5 h-3.5 text-emerald-400" />
-                        <span><strong>🇺🇸 US Warehouse:</strong> Free 1-3 Day Express Shipping on Orders $49+</span>
-                    </div>
-                    <div className="mx-auto sm:mx-0 flex items-center gap-2 font-semibold text-amber-300">
-                        <Percent className="w-3.5 h-3.5" />
-                        <span>Use Code <span className="bg-amber-400/20 text-amber-300 px-1.5 py-0.5 rounded font-mono font-bold">SMARTCAT15</span> for $15 OFF</span>
-                    </div>
-                    <div className="hidden lg:flex items-center gap-2 text-slate-400 text-[11px]">
-                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>30-Day Risk-Free In-Home Trial</span>
+            {/* Top Announcement Bar (managed in Admin → Site Settings) */}
+            {announcement.enabled && (announcement.shippingText || announcement.promoText || announcement.returnsText) && (
+                <div className="bg-slate-950 text-white text-[12px] py-2 px-4 border-b border-slate-800">
+                    <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+                        {announcement.shippingText && (
+                            <div className="hidden sm:flex items-center gap-2 text-slate-300 font-medium">
+                                <Truck className="w-3.5 h-3.5 text-emerald-400" />
+                                <span>{announcement.shippingText}</span>
+                            </div>
+                        )}
+                        {announcement.promoText && (
+                            <div className="mx-auto sm:mx-0 flex items-center gap-2 font-semibold text-amber-300">
+                                <Percent className="w-3.5 h-3.5" />
+                                <span>{announcement.promoText}</span>
+                            </div>
+                        )}
+                        {announcement.returnsText && (
+                            <div className="hidden lg:flex items-center gap-2 text-slate-400 text-[11px]">
+                                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                                <span>{announcement.returnsText}</span>
+                            </div>
+                        )}
                     </div>
                 </div>
-            </div>
+            )}
 
             <nav className="max-w-7xl mx-auto px-6 lg:px-12">
                 <div className="flex justify-between items-center h-[76px]">
@@ -52,7 +67,7 @@ const Header = () => {
                             <span className="font-extrabold text-[22px] text-text-primary tracking-tight leading-none">
                                 Auto<span className="text-primary-600">Litter</span>
                             </span>
-                            <span className="text-[9px] font-bold tracking-widest text-text-muted uppercase mt-0.5">Pro Pet Tech</span>
+                            <span className="text-[9px] font-bold tracking-widest text-text-muted uppercase mt-0.5">Smart Cat Essentials</span>
                         </div>
                     </Link>
 
@@ -62,7 +77,7 @@ const Header = () => {
                             href="/shop"
                             className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors"
                         >
-                            Shop Catalog
+                            Shop
                         </Link>
 
                         {/* Scenario Dropdown */}
@@ -98,7 +113,7 @@ const Header = () => {
                                             className="block p-2 text-center text-xs font-bold text-primary-700 bg-primary-50 hover:bg-primary-100 rounded-lg transition-colors"
                                             onClick={() => setIsScenarioOpen(false)}
                                         >
-                                            Compare All 15+ Models →
+                                            Compare Top Models →
                                         </Link>
                                     </div>
                                 </div>
@@ -107,24 +122,23 @@ const Header = () => {
 
                         <Link
                             href="/quiz"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-500/10 to-primary-600/10 border border-amber-500/20 text-amber-900 rounded-full font-extrabold text-[13px] hover:scale-105 transition-transform shadow-2xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-primary-50 border border-primary-100 text-primary-800 rounded-full font-bold text-[13px] hover:bg-primary-100 transition-colors"
                         >
-                            <Sparkles className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
-                            30s Cat Quiz ✨
+                            Litter Box Quiz
                         </Link>
 
                         <Link
                             href="/best"
                             className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors"
                         >
-                            Lab Reviews
+                            Reviews
                         </Link>
 
                         <Link
                             href="/blog"
                             className="text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors"
                         >
-                            Guides & Tips
+                            Guides
                         </Link>
                     </div>
 
@@ -160,11 +174,11 @@ const Header = () => {
                                             My Orders
                                         </Link>
                                         <Link href="/shop/affiliate/dashboard" className="block px-4 py-2 text-xs font-semibold text-text-secondary hover:bg-surface-bg hover:text-primary-600" onClick={() => setIsUserMenuOpen(false)}>
-                                            Affiliate Hub 💰
+                                            Affiliate Hub
                                         </Link>
                                         {session.user?.role === 'ADMIN' && (
-                                            <Link href="/admin/products" className="block px-4 py-2 text-xs font-bold text-indigo-600 hover:bg-indigo-50" onClick={() => setIsUserMenuOpen(false)}>
-                                                Admin Dashboard ⚡
+                                            <Link href="/admin" className="block px-4 py-2 text-xs font-bold text-indigo-600 hover:bg-indigo-50" onClick={() => setIsUserMenuOpen(false)}>
+                                                Admin Dashboard
                                             </Link>
                                         )}
                                         <button
@@ -200,19 +214,19 @@ const Header = () => {
                 {isMenuOpen && (
                     <div className="lg:hidden py-4 border-t border-[#E5E4E1] space-y-2 animate-fade-in">
                         <Link href="/shop" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            🛍️ Shop Catalog
+                            Shop
                         </Link>
-                        <Link href="/quiz" className="block px-4 py-2.5 rounded-xl font-extrabold text-sm text-amber-900 bg-amber-50" onClick={() => setIsMenuOpen(false)}>
-                            ✨ 30s Cat Quiz (Find Perfect Match)
+                        <Link href="/quiz" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-primary-800 bg-primary-50" onClick={() => setIsMenuOpen(false)}>
+                            Litter Box Quiz
                         </Link>
                         <Link href="/best" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            🏆 Best Overall Picks 2026
+                            Reviews &amp; Top Picks
                         </Link>
                         <Link href="/compare" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            ⚖️ Side-by-Side Comparison
+                            Side-by-Side Comparison
                         </Link>
                         <div className="pl-4 py-1 space-y-1 border-l-2 border-primary-200 my-2">
-                            <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Top Scenarios</span>
+                            <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Best by Scenario</span>
                             {scenarios.map(s => (
                                 <Link key={s.label} href={s.href} className="block py-1 text-xs text-text-secondary hover:text-primary-600" onClick={() => setIsMenuOpen(false)}>
                                     {s.label}
@@ -220,10 +234,10 @@ const Header = () => {
                             ))}
                         </div>
                         <Link href="/blog" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            📖 Guides & Blog
+                            Guides &amp; Blog
                         </Link>
                         <Link href="/shop/affiliate/dashboard" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-emerald-700 bg-emerald-50" onClick={() => setIsMenuOpen(false)}>
-                            💰 Affiliate & Partner Program
+                            Affiliate Partner Program
                         </Link>
                     </div>
                 )}

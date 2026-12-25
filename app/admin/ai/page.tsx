@@ -424,7 +424,7 @@ export default function AdminAiStudioPage() {
                                     type="text"
                                     value={blogTopic}
                                     onChange={(e) => setBlogTopic(e.target.value)}
-                                    placeholder="e.g. Is Litter-Robot 4 Worth It for Multiple Cats? (2026 In-Depth Analysis)"
+                                    placeholder="e.g. How to stop cat litter tracking in small apartments"
                                     className="w-full px-4 py-3.5 bg-surface-bg rounded-xl text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary-600/30 font-medium"
                                 />
                                 <div className="flex flex-wrap items-center gap-2 mt-2">
@@ -432,7 +432,7 @@ export default function AdminAiStudioPage() {
                                     {[
                                         'How to stop cat litter tracking in small apartments',
                                         'Top 5 automatic litter boxes for Maine Coon large cats',
-                                        'Litter-Robot 4 vs PETKIT Pura Max head to head comparison',
+                                        'Nebula Pro vs Aura Max head to head comparison',
                                     ].map(idea => (
                                         <button
                                             key={idea}

@@ -21,15 +21,15 @@ export const metadata: Metadata = {
 const quizFaqs = [
     {
         question: 'How does the Automatic Litter Box Finder Quiz work?',
-        answer: 'Our algorithm factors in your cat count, weight/body size, home layout, and odor sensitivity against our lab test benchmarks for 20+ top-rated automatic litter boxes to recommend the highest-performing match.',
+        answer: 'It asks about your cat count, your cats weight and size, and your top priority, then matches your answers against the listed capacity, entry height, and features of the models in our lineup.',
     },
     {
         question: 'Are automatic litter boxes safe for kittens or senior cats?',
-        answer: 'Yes, but model selection is crucial. Kittens under 5 lbs and senior arthritic cats require low-step entry (under 8 inches) and multi-zone laser safety curtains like those found on the PETKIT Pura Max.',
+        answer: 'Kittens below the minimum weight listed in the manual and senior cats with mobility issues need extra care. A low step-in height, such as the 7.8-inch entry on the Aura Max, can make getting in easier, and kittens should use manual mode until they reach the listed minimum weight.',
     },
     {
         question: 'How much money does an automatic litter box save per year?',
-        answer: 'Because automatic sifting only removes soiled clumps and eliminates accidental clean-litter waste, pet owners typically save 30% to 40% on cat litter costs, equating to $150 to $350 saved annually.',
+        answer: 'Savings depend on how many cats you have and which box you used before. Automatic sifting removes only soiled clumps, which can waste less litter than dumping a full box, but the exact amount varies by household.',
     },
 ];
 
@@ -70,16 +70,16 @@ export default function QuizPage() {
                     Which Automatic Litter Box is Right for You?
                 </h1>
                 <p className="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">
-                    Stop guessing. Answer 3 quick questions about your cats and home to get an unbiased expert recommendation in 30 seconds.
+                    Stop guessing. Answer 3 quick questions about your cats and home to see which models fit.
                 </p>
 
                 {/* Trust Badges */}
                 <div className="flex flex-wrap items-center justify-center gap-6 mt-6 text-xs text-text-muted font-semibold">
                     <span className="flex items-center gap-1.5">
-                        <Award className="w-4 h-4 text-amber-500" /> 500+ Hours Lab Tested
+                        <Award className="w-4 h-4 text-amber-500" /> Based on listed specs
                     </span>
                     <span className="flex items-center gap-1.5">
-                        <ShieldCheck className="w-4 h-4 text-emerald-600" /> 100% Unbiased Algorithm
+                        <ShieldCheck className="w-4 h-4 text-emerald-600" /> Transparent recommendations
                     </span>
                     <span className="flex items-center gap-1.5">
                         <HeartHandshake className="w-4 h-4 text-primary-600" /> Free & No Sign-up Required

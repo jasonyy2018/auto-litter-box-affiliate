@@ -97,7 +97,7 @@ const TOOLS = [
             properties: {
                 topic: {
                     type: 'string',
-                    description: 'The topic or question for the article (e.g. Is Litter-Robot 4 Worth It for Multiple Cats?)',
+                    description: 'The topic or question for the article (e.g. How to stop cat litter tracking in small apartments)',
                 },
                 keywords: {
                     type: 'string',
@@ -120,7 +120,7 @@ const TOOLS = [
             properties: {
                 url: {
                     type: 'string',
-                    description: 'Path or full URL to submit (e.g. /blog/my-new-post or /reviews/litter-robot-4)',
+                    description: 'Path or full URL to submit (e.g. /blog/my-new-post or /reviews/nebula-pro-self-cleaning-litter-box)',
                 },
             },
             required: ['url'],

@@ -80,10 +80,10 @@ export default function BuyButton({
       {showTrustBadges && (
         <div className="flex items-center gap-4 text-[11px] font-semibold text-text-muted mt-1">
           <span className="flex items-center gap-1">
-            <Truck className="w-3.5 h-3.5 text-emerald-600" /> Free US Shipping
+            <Truck className="w-3.5 h-3.5 text-emerald-600" /> Ships from US warehouse
           </span>
           <span className="flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-primary-600" /> 30-Day Guarantee
+            <ShieldCheck className="w-3.5 h-3.5 text-primary-600" /> 30-Day Returns
           </span>
         </div>
       )}

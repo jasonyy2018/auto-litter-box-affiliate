@@ -81,7 +81,7 @@ export default function ShopPage() {
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-full shadow-2xs">
                         <Truck className="w-3.5 h-3.5 text-emerald-600" />
                         <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
-                            100% US Warehouse Express Stock (1-3 Days)
+                            US Warehouse Stock &amp; Free Shipping Over $50
                         </span>
                     </div>
 
@@ -90,7 +90,7 @@ export default function ShopPage() {
                     </h1>
 
                     <p className="text-xs sm:text-base text-text-secondary max-w-2xl mx-auto font-medium">
-                        Curated automatic self-cleaning litter boxes, carbon deodorizers, extra-thick liners, and smart pet feeders. Free 1-3 Day US Express Shipping on orders $49+.
+                        Curated automatic self-cleaning litter boxes, carbon deodorizers, extra-thick liners, and smart pet feeders. Free US shipping on orders over $50.
                     </p>
                 </div>
             </section>

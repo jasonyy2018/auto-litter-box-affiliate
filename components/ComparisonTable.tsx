@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, MinusCircle, Star, Sparkles, Filter, ChevronRight, Zap, Volume2, ShieldCheck, Box, MoveHorizontal } from 'lucide-react';
+import { CheckCircle2, MinusCircle, Sparkles, Filter, ChevronRight, Zap, Volume2, ShieldCheck, Box, MoveHorizontal } from 'lucide-react';
 import SafeImage from './SafeImage';
 import { Product } from '@/lib/products';
 import BuyButton from './BuyButton';
@@ -38,7 +38,7 @@ export default function ComparisonTable({ products, showBuyButton = true }: Comp
     },
     {
       id: 'multiCat',
-      label: 'Multi-Cat Support',
+      label: 'Multi-Cat Capacity',
       icon: <Box className="w-3.5 h-3.5 text-emerald-600" />,
       getValue: (p: Product) => p.specs.capacity,
       isDifferent: new Set(products.map(p => p.specs.capacity)).size > 1,
@@ -48,7 +48,7 @@ export default function ComparisonTable({ products, showBuyButton = true }: Comp
             {p.specs.capacity}
           </span>
           <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-            Anti-Pinch Radar
+            Safety sensors
           </span>
         </div>
       ),
@@ -76,11 +76,11 @@ export default function ComparisonTable({ products, showBuyButton = true }: Comp
       isDifferent: true,
       render: (p: Product) => (
         <span className="text-xs sm:text-sm font-bold text-text-primary block max-w-[180px] mx-auto leading-snug">
-          {p.id === 'litter-robot-4'
-            ? 'Airtight Carbon Seal + 10-Day Drawer'
-            : p.id === 'petkit-pura-max'
-            ? 'Active Ionic Spray Mist + Trapdoor'
-            : 'Dual Carbon Matrix + 13L Bin'}
+          {p.id === 'nebula-pro'
+            ? 'Airtight Carbon Seal + Sealed Drawer'
+            : p.id === 'aura-max'
+            ? 'Deodorizing Spray + Trapdoor'
+            : 'Dual Carbon Filter + 13L Drawer'}
         </span>
       ),
     },
@@ -110,21 +110,15 @@ export default function ComparisonTable({ products, showBuyButton = true }: Comp
       ),
     },
     {
-      id: 'rating',
-      label: 'Lab Score & Reviews',
-      icon: <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />,
-      getValue: (p: Product) => p.rating,
-      isDifferent: new Set(products.map(p => p.rating)).size > 1,
+      id: 'warranty',
+      label: 'Warranty',
+      icon: <ShieldCheck className="w-3.5 h-3.5 text-primary-600" />,
+      getValue: (p: Product) => p.specs.warranty,
+      isDifferent: new Set(products.map(p => p.specs.warranty)).size > 1,
       render: (p: Product) => (
-        <div className="flex flex-col items-center gap-1">
-          <div className="text-sm sm:text-base font-black text-text-primary">{p.rating} / 5.0</div>
-          <div className="flex text-amber-400">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} className={`w-3 h-3 ${i < Math.floor(p.rating) ? 'fill-current' : 'text-gray-200'}`} />
-            ))}
-          </div>
-          <span className="text-[10px] text-text-muted font-medium">({p.reviewCount} verified)</span>
-        </div>
+        <span className="text-xs sm:text-sm font-bold text-text-primary">
+          {p.specs.warranty}
+        </span>
       ),
     },
   ];
@@ -135,7 +129,7 @@ export default function ComparisonTable({ products, showBuyButton = true }: Comp
       <div className="px-6 py-4 bg-surface-bg border-b border-[#E5E4E1] flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-text-primary">
           <Filter className="w-4 h-4 text-primary-600" />
-          <span>Side-by-Side Lab Testing Specs</span>
+          <span>Side-by-Side Specifications</span>
         </div>
 
         <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">

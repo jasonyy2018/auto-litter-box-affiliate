@@ -6,10 +6,12 @@ import SafeImage from './SafeImage';
 import { useCart } from '@/lib/CartContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { DEFAULT_SETTINGS } from '@/lib/settingsShared';
 
-export default function CartDrawer() {
+export default function CartDrawer({ freeShippingThreshold }: { freeShippingThreshold?: number }) {
     const router = useRouter();
     const { items, isOpen, closeCart, itemCount, subtotal, updateQuantity, removeFromCart, clearCart } = useCart();
+    const threshold = freeShippingThreshold ?? DEFAULT_SETTINGS.shipping.freeShippingThreshold;
 
     if (!isOpen) return null;
 
@@ -39,24 +41,23 @@ export default function CartDrawer() {
 
                 {/* Items */}
                 <div className="flex-1 overflow-y-auto px-8 py-6">
-                    {/* Free Shipping Progress Bar for North America */}
-                    {items.length > 0 && (
+                    {/* Free Shipping Progress Bar */}
+                    {items.length > 0 && threshold > 0 && (
                         <div className="mb-6 p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/70">
-                            {subtotal >= 49 ? (
+                            {subtotal >= threshold ? (
                                 <div className="flex items-center gap-2 text-xs font-bold text-emerald-800">
-                                    <span>🎉</span>
-                                    <span>You&apos;ve unlocked <strong>FREE 1-3 Day Express US Shipping!</strong></span>
+                                    <span>You&apos;ve unlocked <strong>FREE Standard US Shipping</strong></span>
                                 </div>
                             ) : (
                                 <div>
                                     <div className="flex justify-between text-xs font-bold text-emerald-950 mb-1.5">
-                                        <span>Add ${(49 - subtotal).toFixed(2)} more for <strong>FREE US Express Shipping</strong></span>
-                                        <span>{Math.round((subtotal / 49) * 100)}%</span>
+                                        <span>Add ${(threshold - subtotal).toFixed(2)} more for <strong>FREE Standard US Shipping</strong></span>
+                                        <span>{Math.round((subtotal / threshold) * 100)}%</span>
                                     </div>
                                     <div className="w-full h-2 bg-emerald-200/50 rounded-full overflow-hidden">
                                         <div
                                             className="h-full bg-emerald-600 rounded-full transition-all duration-500"
-                                            style={{ width: `${Math.min(100, (subtotal / 49) * 100)}%` }}
+                                            style={{ width: `${Math.min(100, (subtotal / threshold) * 100)}%` }}
                                         />
                                     </div>
                                 </div>
@@ -135,9 +136,9 @@ export default function CartDrawer() {
                             <span className="text-2xl font-bold text-text-primary">${subtotal.toFixed(2)}</span>
                         </div>
                         <div className="flex items-center justify-between text-xs text-text-muted">
-                            <span>US Express Shipping:</span>
-                            <span className={subtotal >= 49 ? 'text-emerald-600 font-bold' : ''}>
-                                {subtotal >= 49 ? 'FREE' : 'Calculated at checkout'}
+                            <span>Shipping:</span>
+                            <span className={subtotal >= threshold ? 'text-emerald-600 font-bold' : ''}>
+                                {subtotal >= threshold ? 'FREE' : 'Calculated at checkout'}
                             </span>
                         </div>
                         <button
@@ -150,11 +151,11 @@ export default function CartDrawer() {
                             Proceed to Secure Checkout
                         </button>
                         <div className="flex items-center justify-center gap-4 pt-1 text-[11px] text-text-muted font-medium">
-                            <span>🔒 256-Bit SSL</span>
+                            <span>Secure Checkout</span>
                             <span>•</span>
                             <span>PayPal Buyer Protection</span>
                             <span>•</span>
-                            <span>30-Day Guarantee</span>
+                            <span>30-Day Returns</span>
                         </div>
                         <button
                             onClick={clearCart}

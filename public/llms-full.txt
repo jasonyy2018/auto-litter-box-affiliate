@@ -1,70 +1,81 @@
-# AutoLitterBox Pro — Complete Knowledge Base & Product Guide (2026 Edition)
+# AutoLitterBox Pro — Buying Guide & Product Reference (2026 Edition)
 
 Website: https://alit.togomol.com
-Author: AutoLitterBox Pro Expert Testing Team
-Primary Focus: Automatic self-cleaning cat litter boxes, health monitoring, smart pet supplies.
+Publisher: AutoLitterBox Pro
+Primary Focus: Self-cleaning automatic cat litter boxes, accessories and consumables (liners, carbon filters, deodorizers).
 
 ---
 
-## 1. Top Recommended Automatic Cat Litter Boxes
+## 1. Recommended Automatic Cat Litter Boxes
 
-### Litter-Robot 4 (Whisker)
-- **Award:** #1 Overall Best Automatic Litter Box (2026)
-- **MSRP:** $699.00 USD
-- **Dimensions:** 29.5" H x 22" W x 27" D (Weight: 24 lbs)
-- **Cat Size Range:** 3 lbs to 25+ lbs
-- **Waste Capacity:** Up to 14 days without emptying (for 1 cat)
-- **Noise Level:** ~54 dB (Quietest in category)
-- **App Connectivity:** Whisker App (iOS & Android) with real-time waste level, cat weight detection, and history.
-- **Safety Sensors:** OmniSense 5-zone laser safety curtain + anti-pinch weight sensors.
-- **Pros:** Ultra-quiet, large open entryway, handles clumping clay seamlessly, accurate weight tracking for multi-cat identification.
-- **Cons:** Higher initial price, larger physical footprint.
-- **URL:** https://alit.togomol.com/reviews/litter-robot-4
+### Nebula Pro Self-Cleaning Litter Box (AutoLitter Select)
+- **Award:** Best Overall (2026)
+- **Price:** $258.99 USD (list $329.99)
+- **Dimensions:** 22" W x 24" D x 26" H (Weight: 24 lbs)
+- **Capacity:** Up to 4 cats, up to 25 lbs each; 19-inch entry
+- **Cleaning Cycle:** 3 minutes, rated under 35 dB
+- **Litter Type:** Clumping clay or mixed tofu
+- **App Connectivity:** WiFi 2.4GHz + Bluetooth — visit history and weight trends
+- **Safety Sensors:** Radar and weight sensors pause the cycle when a cat approaches
+- **Odor Control:** Sealed waste drawer with carbon filter
+- **Warranty:** 1-Year Limited Warranty
+- **URL:** https://alit.togomol.com/reviews/nebula-pro-self-cleaning-litter-box
 
-### PETKIT Pura Max
-- **Award:** Best for Small Apartments & Superior Odor Control
-- **MSRP:** $569.00 USD
-- **Dimensions:** 24.4" H x 21.2" W x 21.2" D (Weight: 22 lbs)
-- **Cat Size Range:** 3.5 lbs to 18 lbs
-- **Waste Capacity:** 7L waste bin (up to 10-15 days for 1 cat)
-- **Odor Control:** Built-in smart Pura Air aerosol deodorizing spray + sealed waste door.
-- **Entry Height:** 7.8 inches (Kitten & Senior cat friendly)
-- **Safety Sensors:** xSecure 11-sensor array with thermal, infrared, and weight sensors.
-- **Pros:** Best-in-class odor suppression, low entry step, sleek modern cubic look.
-- **Cons:** Not ideal for extra-large 20+ lb cats.
-- **URL:** https://alit.togomol.com/reviews/petkit-pura-max
+### Aura Max Odor-Control Litter Box (AutoLitter Select)
+- **Award:** Best Value (2026)
+- **Price:** $229.99 USD (list $289.99)
+- **Dimensions:** 20.5" W x 21" D x 24" H (Weight: 21 lbs)
+- **Capacity:** Up to 3 cats, up to 20 lbs; 65L drum
+- **Cleaning Cycle:** 4 minutes, rated under 40 dB
+- **Litter Type:** Clumping litter
+- **Entry Height:** 7.8 inches (suits senior cats and kittens)
+- **Safety Sensors:** Five-point infrared sensors pause the cycle on contact
+- **Odor Control:** Airtight waste trapdoor plus built-in deodorizing spray (refill cartridges last about 45 days)
+- **Warranty:** 1-Year Limited Warranty
+- **URL:** https://alit.togomol.com/reviews/aura-max-odor-control-litter-box
 
-### CatLink Scooper Luxury Pro
-- **Award:** Best Value & Long-Duration Multi-Cat Health Tracking
-- **MSRP:** $489.00 USD
-- **Dimensions:** 28" H x 23" W x 24" D (Weight: 26 lbs)
-- **Cat Size Range:** 3.3 lbs to 22 lbs
-- **Waste Capacity:** Massive 13L sealed drawer (up to 21 days for 1 cat)
-- **Smart Features:** Ambient temperature, humidity sensors, UV sterilization cycle, multi-cat weight curves.
-- **Pros:** Biggest waste drawer for long vacations, comprehensive health data, high value per dollar.
-- **Cons:** Taller entry step, louder rotation sound (~62 dB).
-- **URL:** https://alit.togomol.com/reviews/catlink-scooper
+### Orbit Smart Self-Cleaning Litter Box (AutoLitter Select)
+- **Award:** Budget Pick (2026)
+- **Price:** $189.99 USD (list $249.99)
+- **Dimensions:** 19" W x 22" D x 24" H (Weight: 23 lbs)
+- **Capacity:** Up to 2 cats, up to 20 lbs
+- **Cleaning Cycle:** 5 minutes, rated under 45 dB
+- **Litter Type:** Clumping clay or mineral
+- **App Connectivity:** WiFi 2.4GHz — weight trend charting
+- **Odor Control:** Dual carbon filter and sealed 13L waste drawer (about 14 days for one cat)
+- **Extras:** One-button empty mode for full litter changes
+- **Warranty:** 1-Year Limited Warranty
+- **URL:** https://alit.togomol.com/reviews/orbit-smart-litter-box
 
 ---
 
 ## 2. Head-to-Head Comparisons
 
-1. **Litter-Robot 4 vs. PETKIT Pura Max:**
-   - Litter-Robot 4 has a wider entryway and quieter operation (54 dB vs 58 dB).
-   - PETKIT Pura Max provides stronger active odor elimination with its aerosol spray and lower entry step for older cats.
-   - URL: https://alit.togomol.com/compare/litter-robot-vs-petkit
+1. **Nebula Pro vs. Aura Max:**
+   - Nebula Pro has the wider 19-inch entry, higher weight limit (25 lbs) and quieter cycle (< 35 dB); Aura Max adds a built-in deodorizing spray and a lower 7.8-inch entry step.
+   - URL: https://alit.togomol.com/compare/nebula-vs-aura
 
-2. **PETKIT Pura Max vs. CatLink Scooper:**
-   - CatLink has almost double the waste drawer capacity (13L vs 7L), making it better for 3+ cats or long trips.
-   - PETKIT is more compact and has better odor containment in small spaces.
-   - URL: https://alit.togomol.com/compare/petkit-vs-catlink
+2. **Aura Max vs. Orbit:**
+   - Orbit has the larger 13L waste drawer and the lowest price; Aura Max adds active deodorizing spray and supports one more cat (3 vs 2).
+   - URL: https://alit.togomol.com/compare/aura-vs-orbit
 
 ---
 
 ## 3. Buying Guides by Scenario
 
 - **Multi-Cat Households (2-4 cats):** https://alit.togomol.com/best/for-multiple-cats
-- **Large Cats (Maine Coon, Ragdoll 15-25 lbs):** https://alit.togomol.com/best/for-large-cats
+- **Large Cats (15-25 lbs):** https://alit.togomol.com/best/for-large-cats
 - **Small Apartments & Odor Control:** https://alit.togomol.com/best/for-small-apartments
-- **Budget Friendly (Under $200-$350):** https://alit.togomol.com/best/budget-friendly
+- **Budget Friendly:** https://alit.togomol.com/best/budget-friendly
 - **Interactive Quiz:** https://alit.togomol.com/quiz
+
+---
+
+## 4. Shipping & Store Policies
+
+- **US Shipping:** Free standard shipping on orders over $50. Below $50, shipping is calculated at checkout by ZIP code (flat fallback rate applies if live rates are unavailable).
+- **Payment:** PayPal and major credit/debit cards.
+- **Returns:** 30-day return policy.
+- **Disclosure:** AutoLitterBox Pro sells these products directly and may earn a commission from links on this site.
+
+Note: Prices and availability change. Check the product pages for current details.

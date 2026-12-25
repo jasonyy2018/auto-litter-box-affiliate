@@ -27,16 +27,17 @@ export default function TermsPage() {
 
                <h2 className="text-[#1A1918]">1. Products &amp; Content</h2>
                <p>
-                  Our reviews, ratings, and buying guides reflect our editorial testing and are provided for informational
-                  purposes. Product specifications, availability, and prices may change without notice. We strive to keep
-                  product descriptions and images accurate but do not warrant that every detail is error-free.
+                  Our reviews and buying guides are based on manufacturer specifications and publicly available product
+                  information and are provided for informational purposes. Product specifications, availability, and prices
+                  may change without notice. We strive to keep product descriptions and images accurate but do not warrant
+                  that every detail is error-free.
                </p>
 
-               <h2 id="shipping" className="text-[#1A1918] scroll-mt-28">2. US Express Shipping</h2>
+               <h2 id="shipping" className="text-[#1A1918] scroll-mt-28">2. US Shipping</h2>
                <p>
-                  In-stock orders are fulfilled from US domestic warehouses and typically ship within 1–3 business days.
-                  Orders over $49 qualify for free express shipping; orders under $49 are subject to standard carrier rates
-                  shown at checkout. Once your order ships, tracking information is available in your account dashboard.
+                  In-stock orders are fulfilled from US domestic warehouses, and delivery times depend on the carrier and
+                  your location. Orders over $50 qualify for free standard shipping; orders under $50 are subject to carrier
+                  rates shown at checkout. Once your order ships, tracking information is emailed to you.
                </p>
 
                <h2 id="returns" className="text-[#1A1918] scroll-mt-28">3. 30-Day Return Policy</h2>
@@ -57,7 +58,7 @@ export default function TermsPage() {
                <h2 className="text-[#1A1918]">5. Affiliate &amp; Editorial Disclosure</h2>
                <p>
                   AutoLitterBox Pro is an independent store and review platform. We may earn a commission when you purchase
-                  through certain partner links. This does not affect our testing methodology or ratings.
+                  through certain partner links. This does not affect our editorial assessments.
                </p>
 
                <h2 className="text-[#1A1918]">6. Limitation of Liability</h2>

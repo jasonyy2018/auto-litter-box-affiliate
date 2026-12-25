@@ -10,12 +10,10 @@ export const siteConfig = {
   keywords: [
     'automatic litter box',
     'self-cleaning litter box',
-    'cat litter box',
-    'litter robot',
-    'petkit',
-    'catlink',
     'smart litter box',
+    'cat litter box',
     'best automatic litter box',
+    'litter box reviews',
   ],
 };
 
@@ -100,10 +98,9 @@ export function generateProductSchema(product: {
   description: string;
   image: string;
   price: number;
-  rating: number;
-  reviewCount: number;
   brand: string;
   sku: string;
+  url?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -121,34 +118,12 @@ export function generateProductSchema(product: {
       price: product.price,
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      url: `${siteConfig.url}/reviews/${product.sku}`,
+      url: product.url || `${siteConfig.url}/reviews/${product.sku}`,
       seller: {
         '@type': 'Organization',
         name: siteConfig.name,
       },
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: product.rating,
-      reviewCount: product.reviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    review: [
-      {
-        '@type': 'Review',
-        reviewRating: {
-          '@type': 'Rating',
-          ratingValue: product.rating,
-          bestRating: 5,
-        },
-        author: {
-          '@type': 'Organization',
-          name: 'AutoLitterBox Pro Expert Team',
-        },
-        reviewBody: product.description,
-      },
-    ],
   };
 }
 

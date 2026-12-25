@@ -33,31 +33,31 @@ export default function LitterBoxFinderQuiz() {
 
         if (catSize === 'large' || catCount >= 3) {
             return {
-                primary: products[0], // Litter-Robot 4
+                primary: products[0],
                 matchRate: 98,
-                badge: 'Perfect Match for Large / Multi-Cat',
-                reason: 'With its spacious 19-inch open globe and OmniSense multi-cat weight recognition, the Litter-Robot 4 easily handles big cats and heavy daily usage without jamming.',
-                secondary: products[2], // CatLink
+                badge: 'Best Fit for Large / Multi-Cat Homes',
+                reason: 'The Nebula Pro has the largest entry and the highest weight rating of the three, which makes it the safer choice for big cats and busy multi-cat households.',
+                secondary: products[2],
             };
         }
 
         if (priority === 'odor' || priority === 'senior') {
             return {
-                primary: products[1], // PETKIT Pura Max
+                primary: products[1],
                 matchRate: 99,
-                badge: 'Top Pick for Odor Control & Apartments',
-                reason: 'The sealed automatic cylinder door combined with the smart Pura Air aerosol spray eliminates 99.8% of ammonia odors within seconds of your cat exiting.',
-                secondary: products[0], // LR4
+                badge: 'Best Fit for Odor Control & Apartments',
+                reason: 'The Aura Max pairs a sealed waste drawer with an odor-neutralizing cartridge, and its lower entry step suits older or smaller cats.',
+                secondary: products[0],
             };
         }
 
         // Default or budget/capacity
         return {
-            primary: products[2], // CatLink Scooper
+            primary: products[2],
             matchRate: 96,
-            badge: 'Best Value & Maximum Capacity',
-            reason: 'Featuring a colossal 13-liter waste drawer that lasts up to 21 days for one cat, offering enterprise-grade health telemetry at an unbeatable price.',
-            secondary: products[1], // PETKIT
+            badge: 'Best Fit for Value & Capacity',
+            reason: 'The Orbit keeps the essentials — app control, safety sensors and a generous waste drawer — at the lowest price of the three.',
+            secondary: products[1],
         };
     };
 
@@ -283,10 +283,10 @@ export default function LitterBoxFinderQuiz() {
 
                                     <div className="grid grid-cols-2 gap-2 pt-2 text-xs">
                                         <div className="flex items-center gap-1.5 text-text-secondary font-medium">
-                                            <ShieldCheck className="w-4 h-4 text-primary-600" /> 100% Cat Safe Sensors
+                                            <ShieldCheck className="w-4 h-4 text-primary-600" /> Safety Sensors
                                         </div>
                                         <div className="flex items-center gap-1.5 text-text-secondary font-medium">
-                                            <Heart className="w-4 h-4 text-rose-500" /> 30-Day In-Home Trial
+                                            <Heart className="w-4 h-4 text-rose-500" /> 30-Day Returns
                                         </div>
                                     </div>
 

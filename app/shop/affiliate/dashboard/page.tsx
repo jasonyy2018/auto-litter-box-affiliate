@@ -116,7 +116,7 @@ export default function AffiliateDashboard() {
     };
 
     const handlePinIt = (link: any) => {
-        const caption = `🐾 ${link.name} ($${link.price.toFixed(2)}) — Never scoop cat litter again! Smart self-cleaning tech with odor control. 100% US Warehouse with Free 1-3 Day Express Shipping on orders $49+! #cats #catlitterbox #smartpet #petcare #catmom #catlovers`;
+        const caption = `${link.name} ($${link.price.toFixed(2)}) — automatic self-cleaning cat litter box with odor control. US warehouse shipping, free on orders over $50. #cats #catlitterbox #petcare #catmom #catlovers`;
         const pinUrl = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(link.referralUrl)}&media=${encodeURIComponent(link.image)}&description=${encodeURIComponent(caption)}`;
         window.open(
             pinUrl,

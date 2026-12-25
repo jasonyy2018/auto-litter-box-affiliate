@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Valid subtotal is required' }, { status: 400 });
         }
 
-        const result = validateCoupon(code, parsedSubtotal);
+        const result = await validateCoupon(code, parsedSubtotal);
         return NextResponse.json(result);
 
     } catch (error) {

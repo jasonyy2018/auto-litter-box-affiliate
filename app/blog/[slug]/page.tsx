@@ -33,7 +33,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
          <section className="bg-white py-20 px-6 lg:px-[200px] border-b border-[#E5E4E1] animate-fade-in relative z-10">
             <div className="max-w-[1040px] mx-auto text-center flex flex-col items-center gap-8">
                <div className="inline-flex items-center px-4 py-2 bg-surface-bg rounded-full text-text-muted">
-                  <span className="text-[14px] font-bold uppercase tracking-wider">Expert Insights</span>
+                  <span className="text-[14px] font-bold uppercase tracking-wider">Guides &amp; Notes</span>
                </div>
 
                <h1 className="text-[52px] font-bold text-text-primary leading-[1.1] tracking-tight">
@@ -47,7 +47,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                      </div>
                      <div className="text-left">
                         <div className="text-[15px] font-bold text-text-primary">{post.author}</div>
-                        <div className="text-[13px] text-text-muted font-medium leading-tight">Editorial Lead</div>
+                        <div className="text-[13px] text-text-muted font-medium leading-tight">AutoLitterBox Pro</div>
                      </div>
                   </div>
                   <div className="flex items-center gap-2">
@@ -82,7 +82,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <section className="mt-32 py-20 bg-primary-600 rounded-[64px] text-center text-white px-8 shadow-2xl relative overflow-hidden">
                <div className="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none" />
                <h2 className="text-3xl md:text-[44px] font-bold mb-8 relative z-10">Ready to Make the Switch?</h2>
-               <p className="text-[#C8F0D8] text-xl mb-12 font-medium max-w-xl mx-auto leading-relaxed relative z-10">Join 10,000+ happy cat owners who have reclaimed their time and improved their home&apos;s freshness.</p>
+               <p className="text-[#C8F0D8] text-xl mb-12 font-medium max-w-xl mx-auto leading-relaxed relative z-10">Compare our current lineup, specs and prices side by side.</p>
                <div className="flex flex-wrap justify-center gap-6 relative z-10">
                   <Link href="/best" className="px-12 py-5 bg-white text-primary-600 font-bold rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
                      See 2026 Top Picks

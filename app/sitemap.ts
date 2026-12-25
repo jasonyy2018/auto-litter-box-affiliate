@@ -122,13 +122,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Comparison pages
   const comparisonPages: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}/compare/litter-robot-vs-petkit`,
+      url: `${baseUrl}/compare/nebula-vs-aura`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/compare/petkit-vs-catlink`,
+      url: `${baseUrl}/compare/aura-vs-orbit`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,

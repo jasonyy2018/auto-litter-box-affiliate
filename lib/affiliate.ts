@@ -50,9 +50,9 @@ export function trackAffiliateClick(link: AffiliateLink): void {
  * Direct Store disclosures
  */
 export const affiliateDisclosure = {
-  short: 'All products are shipped directly from certified US warehouses with 100% satisfaction guarantee.',
-  full: `AutoLitterBox Pro is an independent smart pet technology store and review platform. Products are shipped directly from our US fulfillment warehouses with free express shipping on orders over $49.`,
-  ftc: `AutoLitterBox Pro provides curated smart pet solutions. All orders are processed securely with 256-bit SSL encryption and backed by our 30-day money-back guarantee.`,
+  short: 'Disclosure: AutoLitterBox Pro sells these products directly and may earn a commission from links on this page. Prices and availability may change.',
+  full: `AutoLitterBox Pro is an independent shop and review site for automatic litter boxes and cat essentials. Products are shipped from US warehouses, with free standard shipping on qualifying orders.`,
+  ftc: `AutoLitterBox Pro provides curated smart pet solutions. Orders are processed securely through PayPal, and returns are covered by our 30-day return policy.`,
 };
 
 /**
@@ -61,13 +61,13 @@ export const affiliateDisclosure = {
 export const productAffiliateLinks: Record<string, {
   direct?: string;
 }> = {
-  'litter-robot-4': {
+  'nebula-pro-self-cleaning-litter-box': {
     direct: '/shop',
   },
-  'petkit-pura-max': {
+  'aura-max-odor-control-litter-box': {
     direct: '/shop',
   },
-  'catlink-scooper': {
+  'orbit-smart-litter-box': {
     direct: '/shop',
   },
 };

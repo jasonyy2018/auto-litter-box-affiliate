@@ -61,7 +61,7 @@ export default function AiChatWidget() {
                     {
                         id: 'welcome',
                         role: 'assistant',
-                        content: data.data.welcomeGreeting || "Hi there! 👋 I'm Luna, your 24/7 Smart Cat Care Specialist. How can I help you choose the best self-cleaning box today?",
+                        content: data.data.welcomeGreeting || "Hi — I'm Luna, the AutoLitterBox Pro assistant. Ask me about our litter boxes, shipping, or returns.",
                         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                     },
                 ]);
@@ -202,7 +202,7 @@ export default function AiChatWidget() {
                     {/* Speech Prompt Pill */}
                     <div className="absolute right-16 bottom-2 bg-white text-text-primary px-3.5 py-2 rounded-2xl shadow-xl border border-[#E5E4E1] text-xs font-extrabold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none hidden sm:flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                        <span>Chat with Pet Specialist (24/7)</span>
+                        <span>Ask a question</span>
                     </div>
                 </div>
             )}
@@ -249,10 +249,10 @@ export default function AiChatWidget() {
                     {/* Trust Banner inside Chat */}
                     <div className="bg-emerald-50 px-4 py-2 border-b border-emerald-100 flex items-center justify-between text-[10px] font-bold text-emerald-900 shrink-0">
                         <span className="flex items-center gap-1">
-                            <Truck className="w-3 h-3 text-emerald-600" /> Free US Express ($49+)
+                            <Truck className="w-3 h-3 text-emerald-600" /> Free US Shipping ($50+)
                         </span>
                         <span className="flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3 text-primary-600" /> 30-Day Risk-Free Trial
+                            <ShieldCheck className="w-3 h-3 text-primary-600" /> 30-Day Returns
                         </span>
                     </div>
 

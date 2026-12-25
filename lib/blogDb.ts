@@ -1,5 +1,4 @@
 import { prisma } from '@/lib/prisma';
-import { blogPosts as fallbackBlogPosts, BlogPost as FallbackBlogPost } from '@/lib/blogPosts';
 
 export interface UnifiedBlogPost {
     id: string;
@@ -14,9 +13,8 @@ export interface UnifiedBlogPost {
 }
 
 /**
- * Gets all blogs, preferentially from Prisma DB, falling back to static code files 
- * if the DB fails (e.g., when running via docker/github without postgres running correctly)
- * or if the DB is empty.
+ * Gets published blog posts from the database (authored in the admin AI Studio).
+ * Legacy hard-coded demo posts were retired so only reviewed content is published.
  */
 export async function getAllUnifiedBlogs(): Promise<UnifiedBlogPost[]> {
     try {
@@ -24,32 +22,17 @@ export async function getAllUnifiedBlogs(): Promise<UnifiedBlogPost[]> {
             where: { published: true },
             orderBy: { publishedAt: 'desc' }
         });
-        
-        if (dbBlogs.length > 0) {
-            return dbBlogs.map((b: any) => ({
-                ...b,
-                date: b.publishedAt.toLocaleDateString(),
-                faqs: typeof b.faqs === 'string' ? JSON.parse(b.faqs) : (b.faqs as any),
-                author: b.author || 'AutoLitterBox Team',
-                readTime: b.readTime || '5 min read',
-            }));
-        }
-    } catch {
-        // Fallback to static
-    }
 
-    // Static fallback
-    return Object.entries(fallbackBlogPosts).map(([slug, post]) => ({
-        id: slug,
-        slug,
-        title: post.title,
-        description: post.description,
-        readTime: post.readTime,
-        date: post.date,
-        author: post.author,
-        content: post.content,
-        faqs: post.faqs || []
-    }));
+        return dbBlogs.map((b: any) => ({
+            ...b,
+            date: b.publishedAt ? b.publishedAt.toLocaleDateString() : '',
+            faqs: typeof b.faqs === 'string' ? JSON.parse(b.faqs) : (b.faqs as any),
+            author: b.author || 'AutoLitterBox Pro',
+            readTime: b.readTime || '5 min read',
+        }));
+    } catch {
+        return [];
+    }
 }
 
 export async function getUnifiedBlogBySlug(slug: string): Promise<UnifiedBlogPost | null> {
@@ -58,29 +41,15 @@ export async function getUnifiedBlogBySlug(slug: string): Promise<UnifiedBlogPos
         if (dbBlog) {
             return {
                 ...dbBlog,
-                date: dbBlog.publishedAt.toLocaleDateString(),
+                date: dbBlog.publishedAt ? dbBlog.publishedAt.toLocaleDateString() : '',
                 faqs: typeof dbBlog.faqs === 'string' ? JSON.parse(dbBlog.faqs) : (dbBlog.faqs as any),
-                author: dbBlog.author || 'AutoLitterBox Team',
+                author: dbBlog.author || 'AutoLitterBox Pro',
                 readTime: dbBlog.readTime || '5 min read',
             };
         }
     } catch {
-        // Fallback
+        // Database unavailable
     }
 
-    const staticPost = fallbackBlogPosts[slug];
-    if (staticPost) {
-        return {
-            id: slug,
-            slug,
-            title: staticPost.title,
-            description: staticPost.description,
-            readTime: staticPost.readTime,
-            date: staticPost.date,
-            author: staticPost.author,
-            content: staticPost.content,
-            faqs: staticPost.faqs || []
-        };
-    }
     return null;
 }

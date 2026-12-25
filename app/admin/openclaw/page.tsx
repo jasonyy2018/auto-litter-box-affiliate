@@ -62,7 +62,7 @@ export default function OpenClawTester() {
             label: '5. Publish SEO Article (一键生成并发布博客)',
             desc: 'Generate long-form SEO review, add FAQ Schema, and trigger IndexNow',
             defaultArgs: JSON.stringify({
-                topic: 'Is Litter-Robot 4 Worth It for Multiple Cats? (2026 In-Depth Analysis)',
+                topic: 'Is a Self-Cleaning Litter Box Worth It for Multiple Cats? (2026 Guide)',
                 keywords: 'automatic cat litter box, multi cat litter box',
                 autoPublish: true,
             }, null, 2),
@@ -268,7 +268,7 @@ export default function OpenClawTester() {
                 </div>
                 <h1 className="text-3xl font-extrabold text-text-primary">OpenClaw Integration & MCP Tester</h1>
                 <p className="text-text-secondary text-sm mt-1">
-                    Manage OpenClaw auto-discovery endpoints, test native HTTP MCP tools, and verify 24/7 autonomous operations for <code className="bg-surface-bg px-1.5 py-0.5 rounded font-mono text-indigo-700">https://alit.togomol.com</code>.
+                    Manage OpenClaw auto-discovery endpoints, test native HTTP MCP tools, and verify scheduled operations for <code className="bg-surface-bg px-1.5 py-0.5 rounded font-mono text-indigo-700">https://alit.togomol.com</code>.
                 </p>
             </div>
 
@@ -558,7 +558,7 @@ export default function OpenClawTester() {
                             <p>
                                 1. ClawHub reads <code className="font-bold font-mono">https://alit.togomol.com/clawhub.json</code> and <code className="font-bold font-mono">/.well-known/openclaw.json</code>.<br />
                                 2. It automatically sets up the native HTTP MCP endpoint (<code className="font-bold font-mono">https://alit.togomol.com/api/mcp</code>).<br />
-                                3. It imports the autonomous SOP from <code className="font-bold font-mono">https://alit.togomol.com/openclaw/skill.md</code> to start 24/7 autopilot operations.
+                                3. It imports the SOP from <code className="font-bold font-mono">https://alit.togomol.com/openclaw/skill.md</code> to start scheduled operations.
                             </p>
                         </div>
                     </div>

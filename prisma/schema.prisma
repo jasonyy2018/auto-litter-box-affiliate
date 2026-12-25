@@ -168,13 +168,22 @@ model CartItem {
 // ----------------------------------------------------------------------------
 
 model Order {
-  id     String @id @default(cuid())
-  userId String
-  user   User   @relation(fields: [userId], references: [id])
+  id     String  @id @default(cuid())
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id])
 
   status      OrderStatus @default(PENDING)
   totalAmount Float
   currency    String      @default("USD")
+
+  // Guest checkout details (orders can be placed without an account)
+  customerEmail  String?
+  customerName   String?
+  subtotal       Float?
+  shippingCost   Float?
+  discountAmount Float   @default(0)
+  couponCode     String?
+  lineItems      Json? // Snapshot of items at order time: [{ productId, name, variantId, quantity, price }]
 
   // Stripe fields
   stripeSessionId String? @unique
@@ -274,5 +283,28 @@ model AuditLog {
   ip        String?  // Request origin IP
   duration  Int?     // Response time in ms
 
+  createdAt DateTime @default(now())
+}
+
+// ----------------------------------------------------------------------------
+// Site-wide settings (managed from Admin → Site Settings)
+// ----------------------------------------------------------------------------
+
+model SiteSetting {
+  id        String   @id @default("default")
+  data      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ----------------------------------------------------------------------------
+// Newsletter subscribers (captured from the site newsletter form)
+// ----------------------------------------------------------------------------
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  source    String?  @default("footer")
+  isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
 }

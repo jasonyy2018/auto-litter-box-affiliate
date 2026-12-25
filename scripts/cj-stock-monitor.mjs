@@ -146,7 +146,7 @@ async function main() {
 
     for (let i = 0; i < targets.length; i++) {
         const p = targets[i];
-        process.stdout.write(`\r  [${i + 1}/${targets.length}] ${String(p.name || p.id).slice(0, 48).padEnd(48)}`);
+        if (process.stdout.isTTY) process.stdout.write(`\r  [${i + 1}/${targets.length}] ${String(p.name || p.id).slice(0, 48).padEnd(48)}`);
         try {
             const inv = await apiGet(`/product/stock/getInventoryByPid?pid=${encodeURIComponent(p.cjPid)}`);
             const ok = inv.result === true || inv.success === true || inv.code === 200;
@@ -174,7 +174,7 @@ async function main() {
             if (prev) products[p.id] = prev; // keep last known state on API errors
         }
     }
-    process.stdout.write('\r' + ' '.repeat(80) + '\r');
+    if (process.stdout.isTTY) process.stdout.write('\r' + ' '.repeat(80) + '\r');
 
     const out = {
         generatedAt: now,
@@ -191,7 +191,7 @@ async function main() {
         products,
     };
 
-    console.log(`checked ${targets.length} CJ products — in stock: ${inStockCount}, low: ${lowStock.length}, out of stock: ${outOfStock.length}, errors: ${errors.length}`);
+    console.log(`[${now}] checked ${targets.length} CJ products — in stock: ${inStockCount}, low: ${lowStock.length}, out of stock: ${outOfStock.length}, errors: ${errors.length}`);
     if (lowStock.length) {
         console.log('\nLow US stock (< ' + LOW + '):');
         for (const x of lowStock) console.log(`  LOW  us=${String(x.usStock).padStart(4)}  ${x.name}  (${x.id})`);

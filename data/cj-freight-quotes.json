@@ -1,0 +1,462 @@
+[
+  {
+    "vid": "2113692018967363585",
+    "pid": "2113692018703122433",
+    "name": "Home Cleaning Washing Machine Tablets",
+    "variant": "Default",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2113692018967363585",
+    "pid": "2113692018703122433",
+    "name": "Home Cleaning Washing Machine Tablets",
+    "variant": "Default",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2136303565828452354",
+    "pid": "2136303565572599809",
+    "name": "Washing Machine Drum Cleaning Tablets, 12 tablets",
+    "variant": "1 box of 12 cleaning tablets-12 tablets",
+    "zip": "90001",
+    "best": {
+      "name": "USPS US to US",
+      "price": 5.67,
+      "time": "3-7"
+    },
+    "optionCount": 1,
+    "cheapest3": [
+      {
+        "name": "USPS US to US",
+        "price": 5.67,
+        "time": "3-7"
+      }
+    ]
+  },
+  {
+    "vid": "2136303565828452354",
+    "pid": "2136303565572599809",
+    "name": "Washing Machine Drum Cleaning Tablets, 12 tablets",
+    "variant": "1 box of 12 cleaning tablets-12 tablets",
+    "zip": "10001",
+    "best": {
+      "name": "USPS US to US",
+      "price": 5.67,
+      "time": "3-7"
+    },
+    "optionCount": 1,
+    "cheapest3": [
+      {
+        "name": "USPS US to US",
+        "price": 5.67,
+        "time": "3-7"
+      }
+    ]
+  },
+  {
+    "vid": "2114436447850971137",
+    "pid": "2114436447515426818",
+    "name": "Houseld Supplies Dishwasher Cleaning Tablets - Household Dishwasher Cleaning",
+    "variant": "Default",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2114436447850971137",
+    "pid": "2114436447515426818",
+    "name": "Houseld Supplies Dishwasher Cleaning Tablets - Household Dishwasher Cleaning",
+    "variant": "Default",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2113691444126478337",
+    "pid": "2113691444004843521",
+    "name": "Kitchen Cleaning Coffee Machine Tablets",
+    "variant": "Default",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2113691444126478337",
+    "pid": "2113691444004843521",
+    "name": "Kitchen Cleaning Coffee Machine Tablets",
+    "variant": "Default",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2118460335110995970",
+    "pid": "2118460334976778242",
+    "name": "Jakehoe Coffee Machine Cleaning Tablets, Coffee Machine Cleaning, Coffee Stain And Dirt Maintenance, Filter Screen Cleaning, Effervescent Tablets",
+    "variant": "Standard",
+    "zip": "90001",
+    "best": {
+      "name": "Yanwen US to US #3",
+      "price": 7.88,
+      "time": "2-8"
+    },
+    "optionCount": 6,
+    "cheapest3": [
+      {
+        "name": "Yanwen US to US #3",
+        "price": 7.88,
+        "time": "2-8"
+      },
+      {
+        "name": "GOFO EXPRESS US to US #3",
+        "price": 8.26,
+        "time": "2-8"
+      },
+      {
+        "name": "Uniuni US to US",
+        "price": 8.26,
+        "time": "2-8"
+      }
+    ]
+  },
+  {
+    "vid": "2118460335110995970",
+    "pid": "2118460334976778242",
+    "name": "Jakehoe Coffee Machine Cleaning Tablets, Coffee Machine Cleaning, Coffee Stain And Dirt Maintenance, Filter Screen Cleaning, Effervescent Tablets",
+    "variant": "Standard",
+    "zip": "10001",
+    "best": {
+      "name": "Yanwen US to US #3",
+      "price": 7.88,
+      "time": "2-8"
+    },
+    "optionCount": 6,
+    "cheapest3": [
+      {
+        "name": "Yanwen US to US #3",
+        "price": 7.88,
+        "time": "2-8"
+      },
+      {
+        "name": "GOFO EXPRESS US to US #3",
+        "price": 8.26,
+        "time": "2-8"
+      },
+      {
+        "name": "Uniuni US to US",
+        "price": 8.26,
+        "time": "2-8"
+      }
+    ]
+  },
+  {
+    "vid": "2097552363631517698",
+    "pid": "2097552363392442369",
+    "name": "6 Pack Replacement Microfiber Mop Head Refill 360° Spin Easy Cleaning For Mop",
+    "variant": "Default Title",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2097552363631517698",
+    "pid": "2097552363392442369",
+    "name": "6 Pack Replacement Microfiber Mop Head Refill 360° Spin Easy Cleaning For Mop",
+    "variant": "Default Title",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2001526543050317826",
+    "pid": "2001526542702190594",
+    "name": "Air Purifier Filter Replacement, Compatible With KJ420F-A35 Filter Accessories With Precision Mesh Screen, Washable & Reusable, Easy To Replace For Indoor Room Office Humidifying, Blue",
+    "variant": "Blue",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2001526543050317826",
+    "pid": "2001526542702190594",
+    "name": "Air Purifier Filter Replacement, Compatible With KJ420F-A35 Filter Accessories With Precision Mesh Screen, Washable & Reusable, Easy To Replace For Indoor Room Office Humidifying, Blue",
+    "variant": "Blue",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2114424490771939330",
+    "pid": "2114424490654498818",
+    "name": "Bathroom Cleaning Toilet Tablets",
+    "variant": "Default",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2114424490771939330",
+    "pid": "2114424490654498818",
+    "name": "Bathroom Cleaning Toilet Tablets",
+    "variant": "Default",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2113694376321019905",
+    "pid": "2113694376207773698",
+    "name": "Grooming Cat Litter Deodorizer Pot",
+    "variant": "Default",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2113694376321019905",
+    "pid": "2113694376207773698",
+    "name": "Grooming Cat Litter Deodorizer Pot",
+    "variant": "Default",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2135038763387662337",
+    "pid": "2135038763307970561",
+    "name": "Jue Fish Espresso Machine Cleaning Tablets, 100 g",
+    "variant": "1 Bottle-White-100 g",
+    "zip": "90001",
+    "best": {
+      "name": "USPS US to US",
+      "price": 5.67,
+      "time": "3-7"
+    },
+    "optionCount": 1,
+    "cheapest3": [
+      {
+        "name": "USPS US to US",
+        "price": 5.67,
+        "time": "3-7"
+      }
+    ]
+  },
+  {
+    "vid": "2135038763387662337",
+    "pid": "2135038763307970561",
+    "name": "Jue Fish Espresso Machine Cleaning Tablets, 100 g",
+    "variant": "1 Bottle-White-100 g",
+    "zip": "10001",
+    "best": {
+      "name": "USPS US to US",
+      "price": 5.67,
+      "time": "3-7"
+    },
+    "optionCount": 1,
+    "cheapest3": [
+      {
+        "name": "USPS US to US",
+        "price": 5.67,
+        "time": "3-7"
+      }
+    ]
+  },
+  {
+    "vid": "2135668947618795522",
+    "pid": "2135668947522326529",
+    "name": "Jue Fish Garbage Disposal Cleaner Tablets, 24 Pack",
+    "variant": "24 Tablets-White-24 Pieces",
+    "zip": "90001",
+    "best": {
+      "name": "USPS US to US",
+      "price": 5.67,
+      "time": "3-7"
+    },
+    "optionCount": 1,
+    "cheapest3": [
+      {
+        "name": "USPS US to US",
+        "price": 5.67,
+        "time": "3-7"
+      }
+    ]
+  },
+  {
+    "vid": "2135668947618795522",
+    "pid": "2135668947522326529",
+    "name": "Jue Fish Garbage Disposal Cleaner Tablets, 24 Pack",
+    "variant": "24 Tablets-White-24 Pieces",
+    "zip": "10001",
+    "best": {
+      "name": "USPS US to US",
+      "price": 5.67,
+      "time": "3-7"
+    },
+    "optionCount": 1,
+    "cheapest3": [
+      {
+        "name": "USPS US to US",
+        "price": 5.67,
+        "time": "3-7"
+      }
+    ]
+  },
+  {
+    "vid": "2135007609070628865",
+    "pid": "2135007608990937090",
+    "name": "Citrus Scented Garbage Disposal Cleaner Tablets, Pack of 24",
+    "variant": "24 Tablets-Citrus-24 Count",
+    "zip": "90001",
+    "best": {
+      "name": "USPS US to US",
+      "price": 5.67,
+      "time": "3-7"
+    },
+    "optionCount": 1,
+    "cheapest3": [
+      {
+        "name": "USPS US to US",
+        "price": 5.67,
+        "time": "3-7"
+      }
+    ]
+  },
+  {
+    "vid": "2135007609070628865",
+    "pid": "2135007608990937090",
+    "name": "Citrus Scented Garbage Disposal Cleaner Tablets, Pack of 24",
+    "variant": "24 Tablets-Citrus-24 Count",
+    "zip": "10001",
+    "best": {
+      "name": "USPS US to US",
+      "price": 5.67,
+      "time": "3-7"
+    },
+    "optionCount": 1,
+    "cheapest3": [
+      {
+        "name": "USPS US to US",
+        "price": 5.67,
+        "time": "3-7"
+      }
+    ]
+  },
+  {
+    "vid": "1924716207688429569",
+    "pid": "1924716207562600450",
+    "name": "Jakehoe Ice Maker Cleaner Daily Gentle Cleaning Limescale Deodorization Decontamination Care Ice Maker Cleaning",
+    "variant": "1pcs",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "1924716207688429569",
+    "pid": "1924716207562600450",
+    "name": "Jakehoe Ice Maker Cleaner Daily Gentle Cleaning Limescale Deodorization Decontamination Care Ice Maker Cleaning",
+    "variant": "1pcs",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "1924716207688429570",
+    "pid": "1924716207562600450",
+    "name": "Jakehoe Ice Maker Cleaner Daily Gentle Cleaning Limescale Deodorization Decontamination Care Ice Maker Cleaning",
+    "variant": "2pcs",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "1924716207688429570",
+    "pid": "1924716207562600450",
+    "name": "Jakehoe Ice Maker Cleaner Daily Gentle Cleaning Limescale Deodorization Decontamination Care Ice Maker Cleaning",
+    "variant": "2pcs",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "1924716207688429571",
+    "pid": "1924716207562600450",
+    "name": "Jakehoe Ice Maker Cleaner Daily Gentle Cleaning Limescale Deodorization Decontamination Care Ice Maker Cleaning",
+    "variant": "3pcs",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "1924716207688429571",
+    "pid": "1924716207562600450",
+    "name": "Jakehoe Ice Maker Cleaner Daily Gentle Cleaning Limescale Deodorization Decontamination Care Ice Maker Cleaning",
+    "variant": "3pcs",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2000919294353633282",
+    "pid": "2000919294018088962",
+    "name": "Evaporative Humidifier Replacement Filter 2-Pack For 10L/2.64G Model",
+    "variant": "blue",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2000919294353633282",
+    "pid": "2000919294018088962",
+    "name": "Evaporative Humidifier Replacement Filter 2-Pack For 10L/2.64G Model",
+    "variant": "blue",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2036693362038312962",
+    "pid": "2036693361908289538",
+    "name": "Humidifier Replacement Filter, 2 Packs Humidifying Pad Compatible With JC-60/JC-70 Cigar Humidor Water Tank, 3D Multi-Layer Honeycomb Mesh, Cigar Flavor Preservation, Cut-to-Fit For Your Humidor",
+    "variant": "black",
+    "zip": "90001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  },
+  {
+    "vid": "2036693362038312962",
+    "pid": "2036693361908289538",
+    "name": "Humidifier Replacement Filter, 2 Packs Humidifying Pad Compatible With JC-60/JC-70 Cigar Humidor Water Tank, 3D Multi-Layer Honeycomb Mesh, Cigar Flavor Preservation, Cut-to-Fit For Your Humidor",
+    "variant": "black",
+    "zip": "10001",
+    "best": null,
+    "optionCount": 0,
+    "cheapest3": []
+  }
+]

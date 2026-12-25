@@ -121,6 +121,8 @@ export interface CJSearchResult {
 export interface CJApiResponse<T> {
     code: number;
     result: boolean;
+    /** Some CJ endpoints (e.g. /product/stock/getInventoryByPid) return `success` instead of `result`. */
+    success?: boolean;
     message: string;
     data: T;
     requestId: string;
@@ -299,6 +301,100 @@ export async function getProductDetail(pid: string): Promise<CJProduct> {
     return data.data;
 }
 
+export interface CJWarehouseInventory {
+    countryCode?: string;
+    areaEn?: string;
+    totalInventory?: number;
+    cjInventory?: number;
+    factoryInventory?: number;
+    verifiedWarehouse?: number;
+    stock?: Array<{ stockId: string; inventory: number; factoryInventory: number }>;
+}
+
+export interface CJVariantInventory {
+    vid: string;
+    warehouses: CJWarehouseInventory[];
+}
+
+function normalizeWarehouse(w: any): CJWarehouseInventory {
+    return {
+        countryCode: w.countryCode,
+        areaEn: w.areaEn,
+        totalInventory: w.totalInventory ?? w.totalInventoryNum ?? 0,
+        cjInventory: w.cjInventory ?? w.cjInventoryNum ?? 0,
+        factoryInventory: w.factoryInventory ?? w.factoryInventoryNum ?? 0,
+        verifiedWarehouse: w.verifiedWarehouse,
+        stock: w.stock,
+    };
+}
+
+/** CJ responses are inconsistent: most use `result`, stock endpoints use `success`. */
+function isCjSuccess(data: CJApiResponse<any>): boolean {
+    if (data.result === true || data.success === true) return true;
+    if (data.result === false || data.success === false) return false;
+    return data.code === 200;
+}
+
+/**
+ * Get stock per warehouse for a single variant (vid).
+ * Endpoint: GET /product/stock/queryByVid?vid=
+ */
+export async function getVariantStock(vid: string): Promise<CJWarehouseInventory[]> {
+    const token = await getAccessToken();
+
+    const response = await httpsFetch(`${CJ_BASE_URL}/product/stock/queryByVid?vid=${encodeURIComponent(vid)}`, {
+        method: 'GET',
+        headers: {
+            'CJ-Access-Token': token,
+            'Content-Type': 'application/json',
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error(`CJ stock query failed: ${response.status} ${response.statusText}`);
+    }
+
+    const data: CJApiResponse<CJWarehouseInventory[]> = await response.json();
+
+    if (!isCjSuccess(data)) {
+        throw new Error(`CJ stock query error: ${data.message}`);
+    }
+
+    return (data.data || []).map(normalizeWarehouse);
+}
+
+/**
+ * Get stock per warehouse for every variant of a product (pid).
+ * Endpoint: GET /product/stock/getInventoryByPid?pid=
+ */
+export async function getProductInventory(pid: string): Promise<CJVariantInventory[]> {
+    const token = await getAccessToken();
+
+    const response = await httpsFetch(`${CJ_BASE_URL}/product/stock/getInventoryByPid?pid=${encodeURIComponent(pid)}`, {
+        method: 'GET',
+        headers: {
+            'CJ-Access-Token': token,
+            'Content-Type': 'application/json',
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error(`CJ inventory query failed: ${response.status} ${response.statusText}`);
+    }
+
+    const data: CJApiResponse<any> = await response.json();
+
+    if (!isCjSuccess(data)) {
+        throw new Error(`CJ inventory query error: ${data.message}`);
+    }
+
+    const variantInventories: any[] = data.data?.variantInventories || [];
+    return variantInventories.map((v: any) => ({
+        vid: String(v.vid),
+        warehouses: (v.inventory || []).map(normalizeWarehouse),
+    }));
+}
+
 /**
  * Check CJ product availability status
  * Returns whether the product is still active on CJDropshipping
@@ -439,13 +535,19 @@ export async function calculateFreight(req: CJFreightRequest): Promise<CJFreight
         throw new Error(`CJ Freight Calculation error: ${data.message}`);
     }
 
-    // Normalizing the freight results
+    // Normalizing the freight results.
+    // CJ returns { logisticName, logisticsPrice, logisticAging } (NOT freightPrice/shippingTime).
+    // Older/sandbox payloads may still use freightPrice/shippingTime, so accept both.
     const list = data.data || [];
-    return list.map((item: any) => ({
-        logisticName: item.logisticName || item.name || 'Standard Shipping',
-        freightPrice: typeof item.freightPrice === 'number' ? item.freightPrice : parseFloat(item.freightPrice || '0'),
-        shippingTime: item.shippingTime || '7-15 days',
-    }));
+    return list.map((item: any) => {
+        const rawPrice = item.logisticsPrice ?? item.freightPrice ?? item.totalPostageFee ?? 0;
+        const price = typeof rawPrice === 'number' ? rawPrice : parseFloat(String(rawPrice)) || 0;
+        return {
+            logisticName: item.logisticName || item.logisticsName || item.name || 'Standard Shipping',
+            freightPrice: Number.isFinite(price) ? price : 0,
+            shippingTime: item.logisticAging || item.shippingTime || '7-15 days',
+        };
+    });
 }
 
 export interface CJOrderProduct {

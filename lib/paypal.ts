@@ -255,7 +255,7 @@ export class PayPalClient {
             orderData.application_context = {
                 return_url: returnUrl,
                 cancel_url: cancelUrl,
-                brand_name: 'AutoLitterBox Pro',
+                brand_name: 'BrightCycle',
                 shipping_preference: 'NO_SHIPPING',
                 user_action: 'PAY_NOW',
             };

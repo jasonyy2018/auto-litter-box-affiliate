@@ -328,8 +328,8 @@ export default function AdminPinterestPage() {
                                 const url = generatePinUrl({
                                     url: customLink,
                                     image: customImage,
-                                    title: customTitle || 'AutoLitterBox Pro',
-                                    desc: customDesc || `${customTitle} — Check out the best automatic cat litter boxes on AutoLitterBox Pro! #cats #petcare`
+                                    title: customTitle || 'BrightCycle',
+                                    desc: customDesc || `${customTitle || 'BrightCycle'} — Check out home & appliance care essentials and cat litter boxes at BrightCycle! #homecare #appliancecare`
                                 });
                                 handlePinClick(url);
                             }}

@@ -11,7 +11,7 @@ import NewsletterForm from '@/components/NewsletterForm';
 
 export const metadata: Metadata = generateSeoMetadata({
   title: 'Current Deals & Coupon Codes',
-  description: 'Active coupon codes, multi-pack savings and free US shipping offers at AutoLitterBox Pro — plus current prices on our US-warehouse store and top picks.',
+  description: 'Active coupon codes, multi-pack savings and free US shipping offers at BrightCycle — plus current prices on our US-warehouse store and top picks.',
   path: '/deals',
 });
 

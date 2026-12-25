@@ -30,24 +30,24 @@ const LOGS_FILE = path.join(process.cwd(), 'data', 'ai-chat-logs.json');
 
 const DEFAULT_CONFIG: AiCustomerServiceConfig = {
     enabled: true,
-    botName: 'Luna — AutoLitterBox Pro Assistant',
-    avatarEmoji: '🐱',
-    welcomeGreeting: "Hi — I'm Luna, the AutoLitterBox Pro assistant. Ask me about our litter boxes, shipping, or returns.",
-    systemPrompt: `You are Luna, the customer support assistant for AutoLitterBox Pro (https://alit.togomol.com).
-Your job is to help shoppers compare the automatic litter boxes we sell, understand specs, and answer shipping and returns questions accurately.
+    botName: 'Luna — BrightCycle Assistant',
+    avatarEmoji: '✨',
+    welcomeGreeting: "Hi — I'm Luna, the BrightCycle assistant. Ask me about our products, shipping, or returns.",
+    systemPrompt: `You are Luna, the customer support assistant for BrightCycle (https://alit.togomol.com), an independent US-warehouse store for home and appliance care essentials — cleaning and descaling tablets for garbage disposals, washing machines and coffee machines — plus hand-picked cat litter boxes and enclosures.
+Your job is to help shoppers understand the products we sell, answer shipping and returns questions accurately, and point them to the right product or category.
 
 GROUND RULES:
 1. Only state facts that appear in the product catalog or the LIVE STORE POLICIES below.
 2. Never invent ratings, review counts, lab tests, sales figures, delivery time promises, or "risk-free trial" claims.
 3. If you are unsure, say so and suggest emailing support.
 4. Be concise and helpful. Avoid hard-sell language and excessive emojis.
-5. Recommend models based on what the shopper tells you about cat count, cat size, and budget.`,
+5. Recommend products based on what the shopper tells you about their appliance, household, or budget.`,
     suggestedQuestions: [
-        'Which model is best for 2+ cats?',
-        'Will a large Maine Coon fit?',
+        'Which tablets clean a washing machine?',
+        'How do I clean my garbage disposal?',
         'How does shipping work?',
         'Do you have a current coupon?',
-        'How does the auto-cleaning cycle work?',
+        'Which litter box fits multiple cats?',
     ],
     temperature: 0.5,
     knowledgeBaseNotes: 'Products marked as US warehouse ship from domestic fulfillment centers. Availability and delivery estimates are shown at checkout.',
@@ -204,7 +204,7 @@ ${config.knowledgeBaseNotes || ''}`;
         const activeCoupons = (storeSettings?.marketing.coupons || []).filter(c => c.isActive);
 
         if (msg.includes('shipping') || msg.includes('delivery') || msg.includes('how long')) {
-            aiResponseText = `**US Shipping:**\n\n• **Free shipping:** on orders of $${threshold} or more.\n• **Below $${threshold}:** shipping is calculated at checkout based on your ZIP code (fallback flat rate $${baseRate} for the first item).\n• **Origin:** items marked "US warehouse" ship from domestic fulfillment centers.\n• **Tracking:** a tracking number is emailed once your order is dispatched.`;
+            aiResponseText = `**US Shipping:**\n\n• **Free shipping:** on orders of $${threshold} or more.\n• **Below $${threshold}:** shipping is calculated at checkout based on your ZIP code (fallback flat rate $${baseRate} for the first item).\n• **Origin:** items marked "US warehouse" ship from domestic fulfillment centers.\n• **Tracking:** email ${supportEmail} with your order number and we'll send your tracking details.`;
         } else if (msg.includes('coupon') || msg.includes('discount') || msg.includes('promo') || msg.includes('save') || msg.includes('deal')) {
             aiResponseText = activeCoupons.length > 0
                 ? `**Current coupon codes:**\n\n${activeCoupons.map(c => `• \`${c.code}\` — ${c.description || (c.type === 'percentage' ? `${Math.round(c.value * 100)}% off` : `$${c.value} off`)}${c.minSubtotal ? ` (min order $${c.minSubtotal})` : ''}`).join('\n')}\n\nEnter the code at checkout. The discount is applied after the minimum order amount is met.`
@@ -218,7 +218,7 @@ ${config.knowledgeBaseNotes || ''}`;
         } else if (msg.includes('litter') || msg.includes('tofu') || msg.includes('clay') || msg.includes('pellet')) {
             aiResponseText = `**Litter compatibility:**\n\n• **Recommended:** fast-clumping bentonite clay or mixed tofu-bentonite litter.\n• **Not recommended:** large non-clumping wood pellets or crystal pearls, which can get stuck in the sifting grid.\n\nCheck your model's manual for the fill line.`;
         } else {
-            aiResponseText = `Hello — I'm the AutoLitterBox Pro assistant. I can help with:\n\n• Product recommendations based on your cat count, size and budget\n• Shipping and delivery questions\n• Current coupon codes\n• Returns (${returnDays}-day policy)\n\nWhat would you like to know?`;
+            aiResponseText = `Hello — I'm the BrightCycle assistant. I can help with:\n\n• Appliance care (washing machine, coffee machine and garbage disposal tablets)\n• Cat litter boxes and enclosures\n• Shipping and delivery questions\n• Current coupon codes\n• Returns (${returnDays}-day policy)\n\nWhat would you like to know?`;
         }
     }
 

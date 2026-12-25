@@ -21,7 +21,7 @@ const DEFAULTS = {
     buttonLabel: 'Subscribe',
     successMessage: 'Thanks — you are on the list.',
     placeholder: 'Enter your email address',
-    privacyNote: 'We only use your email for updates from AutoLitterBox Pro. Unsubscribe at any time.',
+    privacyNote: 'We only use your email for updates from BrightCycle. Unsubscribe at any time.',
 };
 
 export default function NewsletterForm({

@@ -1,9 +1,9 @@
-// AutoLitterBox Pro — E-Commerce Direct Store & Partner Tracking
+// BrightCycle — E-Commerce Direct Store & Partner Tracking
 
 export const affiliateConfig = {
   tracking: {
     enabled: true,
-    utmSource: 'autolitterboxpro',
+    utmSource: 'brightcycle',
     utmMedium: 'direct',
   },
 };
@@ -50,9 +50,9 @@ export function trackAffiliateClick(link: AffiliateLink): void {
  * Direct Store disclosures
  */
 export const affiliateDisclosure = {
-  short: 'Disclosure: AutoLitterBox Pro sells these products directly and may earn a commission from links on this page. Prices and availability may change.',
-  full: `AutoLitterBox Pro is an independent shop and review site for automatic litter boxes and cat essentials. Products are shipped from US warehouses, with free standard shipping on qualifying orders.`,
-  ftc: `AutoLitterBox Pro provides curated smart pet solutions. Orders are processed securely through PayPal, and returns are covered by our 30-day return policy.`,
+  short: 'Disclosure: BrightCycle sells these products directly and may earn a commission from links on this page. Prices and availability may change.',
+  full: `BrightCycle is an independent US-warehouse store for home and appliance care essentials — cleaning and descaling tablets for garbage disposals, washing machines and coffee machines — plus hand-picked cat litter boxes and enclosures. Products are shipped from US warehouses, with free standard shipping on qualifying orders.`,
+  ftc: `BrightCycle provides curated home and appliance care essentials. Orders are processed securely through PayPal, and returns are covered by our 30-day return policy.`,
 };
 
 /**

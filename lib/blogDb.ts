@@ -27,7 +27,7 @@ export async function getAllUnifiedBlogs(): Promise<UnifiedBlogPost[]> {
             ...b,
             date: b.publishedAt ? b.publishedAt.toLocaleDateString() : '',
             faqs: typeof b.faqs === 'string' ? JSON.parse(b.faqs) : (b.faqs as any),
-            author: b.author || 'AutoLitterBox Pro',
+            author: b.author || 'BrightCycle',
             readTime: b.readTime || '5 min read',
         }));
     } catch {
@@ -43,7 +43,7 @@ export async function getUnifiedBlogBySlug(slug: string): Promise<UnifiedBlogPos
                 ...dbBlog,
                 date: dbBlog.publishedAt ? dbBlog.publishedAt.toLocaleDateString() : '',
                 faqs: typeof dbBlog.faqs === 'string' ? JSON.parse(dbBlog.faqs) : (dbBlog.faqs as any),
-                author: dbBlog.author || 'AutoLitterBox Pro',
+                author: dbBlog.author || 'BrightCycle',
                 readTime: dbBlog.readTime || '5 min read',
             };
         }

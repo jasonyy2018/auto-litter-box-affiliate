@@ -1,4 +1,4 @@
-# AutoLitterBox Pro — OpenClaw MCP Server & Skills 配置指南
+# BrightCycle — OpenClaw MCP Server & Skills 配置指南
 
 本套件支持通过 **OpenClaw CLI、MCP JSON-RPC 与 GitHub 仓库** 直接一键安装并托管 `https://alit.togomol.com`。
 

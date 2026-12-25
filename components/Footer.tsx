@@ -17,8 +17,10 @@ const CAT_BOXES_HREF = `/shop?category=${encodeURIComponent('Cat Litter Boxes & 
 function splitBrand(name: string): [string, string] {
     const trimmed = (name || '').trim();
     const idx = trimmed.lastIndexOf(' ');
-    if (idx <= 0) return [trimmed, ''];
-    return [trimmed.slice(0, idx), trimmed.slice(idx)];
+    if (idx > 0) return [trimmed.slice(0, idx), trimmed.slice(idx)];
+    const camel = trimmed.match(/^(.+?[a-z])([A-Z][a-z]+)$/);
+    if (camel) return [camel[1], camel[2]];
+    return [trimmed, ''];
 }
 
 const Footer = ({ settings = DEFAULT_SETTINGS }: FooterProps) => {

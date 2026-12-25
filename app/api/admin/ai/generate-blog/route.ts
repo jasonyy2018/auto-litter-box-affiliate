@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
                     description: blogData.excerpt,
                     content: blogData.content,
                     faqs: blogData.faqs as any,
-                    author: 'AutoLitter Pro Team',
+                    author: 'BrightCycle Team',
                     readTime: '6 min read',
                     published: true,
                 },

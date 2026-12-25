@@ -47,7 +47,7 @@ export default function SafeImage({
             <Image
                 {...props}
                 src={imgSrc || fallbackSrc}
-                alt={alt || 'AutoLitter Smart Pet Product'}
+                alt={alt || 'BrightCycle product'}
                 fill={fill}
                 width={!fill ? (width || 400) : undefined}
                 height={!fill ? (height || 400) : undefined}

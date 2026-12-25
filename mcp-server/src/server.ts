@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * AutoLitterBox Pro — OpenClaw MCP Server
+ * BrightCycle — OpenClaw MCP Server
  * Standard Model Context Protocol (JSON-RPC over stdio)
  * Enables AI Agents to manage orders, source dropshipping, maintain catalog, and publish SEO content.
  */
@@ -293,7 +293,7 @@ rl.on('line', async (line) => {
                 protocolVersion: '2024-11-05',
                 capabilities: { tools: {} },
                 serverInfo: {
-                    name: 'autolitterbox-mcp-server',
+                    name: 'brightcycle-mcp-server',
                     version: '1.0.0',
                 },
             });

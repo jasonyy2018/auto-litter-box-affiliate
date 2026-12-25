@@ -23,7 +23,7 @@ export async function GET() {
       <guid>${baseUrl}/blog/${post.slug}</guid>
       <description><![CDATA[${post.description || post.title}]]></description>
       <pubDate>${new Date(post.publishedAt || Date.now()).toUTCString()}</pubDate>
-      <author>${post.author || 'AutoLitterBox Pro Team'}</author>
+      <author>${post.author || 'BrightCycle Team'}</author>
     </item>`),
         ...reviewProducts.map((prod) => `
     <item>
@@ -32,7 +32,7 @@ export async function GET() {
       <guid>${baseUrl}/reviews/${prod.slug}</guid>
       <description><![CDATA[${prod.tagline || prod.description || prod.name}]]></description>
       <pubDate>${new Date(prod.lastUpdated || Date.now()).toUTCString()}</pubDate>
-      <author>AutoLitterBox Pro</author>
+      <author>BrightCycle</author>
     </item>`)
     ].join('\n');
 

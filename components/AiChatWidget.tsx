@@ -61,7 +61,7 @@ export default function AiChatWidget() {
                     {
                         id: 'welcome',
                         role: 'assistant',
-                        content: data.data.welcomeGreeting || "Hi — I'm Luna, the AutoLitterBox Pro assistant. Ask me about our litter boxes, shipping, or returns.",
+                        content: data.data.welcomeGreeting || "Hi — I'm Luna, the BrightCycle assistant. Ask me about our products, shipping, or returns.",
                         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                     },
                 ]);

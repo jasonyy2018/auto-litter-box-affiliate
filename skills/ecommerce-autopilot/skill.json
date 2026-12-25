@@ -2,11 +2,11 @@
   "$schema": "https://openclaw.org/schemas/skill.json",
   "id": "ecommerce-autopilot",
   "name": "ecommerce-autopilot",
-  "displayName": "AutoLitterBox Pro — E-Commerce Autopilot",
+  "displayName": "BrightCycle — E-Commerce Autopilot",
   "version": "1.0.0",
   "entry": "SKILL.md",
-  "description": "Autonomous E-Commerce Director for AutoLitterBox Pro. Automates 24/7 order sourcing with CJ Dropshipping, 300-product inventory maintenance, SEO blog publishing, and IndexNow search engine push.",
-  "author": "AutoLitterBox Pro Team",
+  "description": "Autonomous E-Commerce Director for BrightCycle. Automates 24/7 order sourcing with CJ Dropshipping, 300-product inventory maintenance, SEO blog publishing, and IndexNow search engine push.",
+  "author": "BrightCycle Team",
   "mcp": {
     "url": "https://alit.togomol.com/api/mcp",
     "headers": {

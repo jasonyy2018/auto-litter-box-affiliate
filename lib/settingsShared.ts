@@ -65,7 +65,7 @@ export interface SiteSettings {
 
 export const DEFAULT_SETTINGS: SiteSettings = {
   store: {
-    name: 'AutoLitterBox Pro',
+    name: 'BrightCycle',
     tagline: 'Home & Appliance Care Essentials',
     supportEmail: 'support@alit.togomol.com',
     currency: 'USD',
@@ -89,7 +89,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     buttonLabel: 'Subscribe',
     successMessage: 'Thanks — you are on the list.',
     placeholder: 'Enter your email address',
-    privacyNote: 'We only use your email for updates from AutoLitterBox Pro. Unsubscribe at any time.',
+    privacyNote: 'We only use your email for updates from BrightCycle. Unsubscribe at any time.',
   },
   marketing: {
     coupons: [
@@ -122,7 +122,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
       },
     ],
     affiliateDisclosure:
-      'Disclosure: AutoLitterBox Pro sells these products directly and may earn a commission from links on this site.',
+      'Disclosure: BrightCycle sells these products directly and may earn a commission from links on this site.',
   },
   analytics: {
     ga4MeasurementId: '',

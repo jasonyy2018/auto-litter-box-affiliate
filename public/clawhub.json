@@ -1,9 +1,9 @@
 {
   "name": "autolitterbox-autopilot",
-  "displayName": "AutoLitterBox Pro — E-Commerce Autopilot",
+  "displayName": "BrightCycle — E-Commerce Autopilot",
   "version": "1.0.0",
-  "description": "Operations assistant for AutoLitterBox Pro (https://alit.togomol.com). Automates scheduled CJ Dropshipping order sourcing, syncs active US products, publishes SEO articles with FAQ schema, and triggers IndexNow search engine push.",
-  "author": "AutoLitterBox Pro Team",
+  "description": "Operations assistant for BrightCycle (https://alit.togomol.com). Automates scheduled CJ Dropshipping order sourcing, syncs active US products, publishes SEO articles with FAQ schema, and triggers IndexNow search engine push.",
+  "author": "BrightCycle Team",
   "license": "MIT",
   "homepage": "https://alit.togomol.com",
   "mcpServers": {

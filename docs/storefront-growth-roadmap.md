@@ -14,7 +14,7 @@
 | 物流 | CJ 运费实时报价（US 仓优先，其次 CN 仓）+ 满 $50 免邮 + 兜底 flat rate |
 | 优惠 | SAVE10（10% off $29+）、SAVE15（15% off $44+）、SMARTCAT15（$15 off $150+），后台可配 |
 | 分析 | Matomo 已接；GA4 / Meta / TikTok / Pinterest 为空 |
-| 品牌 | 店名 `AutoLitterBox Pro`，Logo 写死「AutoLitter / Smart Cat Essentials」，与家电养护主线冲突 |
+| 品牌 | 原店名 `AutoLitterBox Pro` 偏宠物、与家电养护主线冲突 → 2026-12-25 已更名为 **BrightCycle**（Home & Appliance Care Essentials） |
 
 ## 1. 诊断：信任与转化缺口
 
@@ -49,7 +49,7 @@
 
 ### P2 — 规模化之后再考虑
 
-- 品牌重命名与新域名（`AutoLitterBox Pro` 仍然偏宠物，见第 4 节待决策项）。
+- 新品牌域名（品牌已更名为 BrightCycle；当前仍使用 `alit.togomol.com`，拿到新域名后切换 `NEXT_PUBLIC_SITE_URL` 与 Cloudflare 路由）。
 - 多语言 / 多币种（先聚焦美国单市场）。
 - 批发/团购、礼品卡、积分。
 - A/B 测试与 CRO 实验（等有真实流量后）。
@@ -80,9 +80,10 @@
 - Dashboard 改为经营看板：营收/订单/AOV/订阅 + 商品/库存监控 + 最近订单 + 最近商品 + 快捷入口。
 - 下线 `/api/cron/sync-products`（自动补足 300 款）并移除后台按钮。
 - Site Settings → Store 新增 Tagline 字段。
+- 品牌更名：`AutoLitterBox Pro` → **BrightCycle**（后台 `store.name`、默认设置、页眉/页脚（Bright/Cycle 双色高亮）、metadata、PayPal `brand_name`、条款/隐私、评测披露、AI 客服与内容生成提示词、RSS、llms.txt / llms-full.txt、OpenClaw 清单、OG 分享图）。
 
 ## 4. 待决策
 
-- **品牌名**：`AutoLitterBox Pro` 仍偏宠物，而主线是家电养护耗材 + 少量猫用品。建议尽快定一个新店名/域名（后台改 `store.name`、`store.tagline` 即可生效），再统一 OG 图与社交账号。
+- **品牌名**：✅ 已决策并实施（2026-12-25 更名为 **BrightCycle**，副标题 Home & Appliance Care Essentials；全站品牌、PayPal 显示名、政策页、AI 助手、feed、llms.txt、OG 图已统一）。待办：新域名与社交账号。
 - **交易邮件服务商**：Resend / Postmark / 自建 SMTP，需要账号与 API Key。
 - **订阅支付**：PayPal 订阅（需商家资质）还是先用提醒式复购（到期邮件提醒 + 优惠码）。

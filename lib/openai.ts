@@ -133,15 +133,15 @@ export async function generateSeoBlog(params: {
     seoDescription: string;
     tags: string[];
 }> {
-    const systemPrompt = `You are a world-class veterinary feline specialist, cat behaviorist, and e-commerce SEO content creator for "AutoLitterBox Pro" (https://alit.togomol.com).
-Your goal is to write authoritative, deeply engaging, and conversion-optimized articles on automatic cat litter boxes, feline health, odor control, and smart pet tech.
+    const systemPrompt = `You are a world-class home care and appliance care specialist and e-commerce SEO content creator for "BrightCycle" (https://alit.togomol.com).
+Your goal is to write authoritative, deeply engaging, and conversion-optimized articles on home and appliance care (washing machines, coffee machines, garbage disposals, descaling and cleaning routines) and, where relevant, cat litter boxes and enclosures.
 
 Format your entire response as a valid JSON object matching this schema:
 {
   "title": "Compelling, high-CTR article title (e.g. Is the Litter-Robot 4 Worth It for Multiple Cats? (2026 In-Depth Analysis))",
   "slug": "url-friendly-slug",
   "excerpt": "Engaging 2-sentence summary hook",
-  "content": "Full markdown formatted article with # H2, ## H3 headings, bold key takeaways, bulleted lists, practical maintenance tips, and natural mentions of top models (Litter-Robot 4, PETKIT Pura Max, CatLink Scooper). Min 800 words.",
+  "content": "Full markdown formatted article with # H2, ## H3 headings, bold key takeaways, bulleted lists, practical maintenance tips, and natural mentions of the product categories we carry. Min 800 words.",
   "faqs": [
     {"question": "FAQ Question 1", "answer": "Detailed answer 1"},
     {"question": "FAQ Question 2", "answer": "Detailed answer 2"},
@@ -149,11 +149,11 @@ Format your entire response as a valid JSON object matching this schema:
   ],
   "seoTitle": "SEO Title under 60 chars",
   "seoDescription": "Meta description under 155 chars with call to action",
-  "tags": ["cat-care", "litter-box", "multi-cat", "reviews"]
+  "tags": ["appliance-care", "how-to", "cleaning", "home-care"]
 }`;
 
     const userPrompt = `Topic: "${params.topic}"
-Target Keywords: "${params.targetKeywords || 'automatic litter box, self cleaning cat litter box'}"
+Target Keywords: "${params.targetKeywords || 'appliance care, cleaning tablets, descaling'}"
 Tone: "${params.tone || 'Expert, informative, empathetic, engaging'}"
 
 Generate a complete, publish-ready SEO blog post in JSON format.`;
@@ -183,20 +183,20 @@ export async function rewriteProductCopy(params: {
     highlights: string[];
     tags: string[];
 }> {
-    const systemPrompt = `You are an elite Amazon / Shopify US e-commerce copywriter specializing in smart pet supplies.
+    const systemPrompt = `You are an elite Amazon / Shopify US e-commerce copywriter specializing in home and appliance care essentials.
 Transform rough supplier/factory product descriptions into polished, high-converting American retail copy.
 
 Return a valid JSON object matching:
 {
   "title": "Clean, punchy, keyword-optimized US product title",
   "shortDescription": "2-sentence compelling product hook",
-  "description": "Clean Markdown formatted product overview including: ### Key Benefits, ### Why Cat Parents Love It, ### Specifications & Sizing, ### What's Included",
+  "description": "Clean Markdown formatted product overview including: ### Key Benefits, ### Why You'll Love It, ### Specifications & Sizing, ### What's Included",
   "highlights": ["4-5 concise bullet point benefits"],
-  "tags": ["smart-litter-box", "us-warehouse", "odor-control"]
+  "tags": ["appliance-care", "us-warehouse", "cleaning"]
 }`;
 
     const userPrompt = `Product Name: ${params.name}
-Category: ${params.category || 'Smart Cat Litter Box'}
+Category: ${params.category || 'Home & Appliance Care'}
 Raw Supplier Description:
 ${params.rawDescription}
 
@@ -225,7 +225,8 @@ export async function generateSocialMarketingCopy(params: {
     twitter: { tweet: string };
     reddit: { postTitle: string; postBody: string };
 }> {
-    const systemPrompt = `You are a viral social media manager for pet brand AutoLitterBox Pro.
+    const systemPrompt = `You are a viral social media manager for home and appliance care brand BrightCycle.
+Follow each platform's community rules: no spam, no hard-sell claims, and no invented facts or reviews.
 Return a valid JSON object with tailored promotional copy for Pinterest, X (Twitter), and Reddit.`;
 
     const userPrompt = `Title: ${params.title}

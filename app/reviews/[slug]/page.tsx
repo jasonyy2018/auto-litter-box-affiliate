@@ -241,7 +241,7 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
         <div className="max-w-4xl mx-auto space-y-12">
           <SocialShareBar url={`https://alit.togomol.com/reviews/${product.slug}`} title={`${product.name} Review 2026`} />
           <p className="text-xs text-[#9C9B99] leading-relaxed">
-            Disclosure: AutoLitterBox Pro sells this product directly and may earn a commission from links on this site. Specifications and prices are those listed at the time of writing and may change.
+            Disclosure: BrightCycle sells this product directly and may earn a commission from links on this site. Specifications and prices are those listed at the time of writing and may change.
           </p>
           <FAQ items={faqs} title={`${product.name} - Frequently Asked Questions`} />
         </div>

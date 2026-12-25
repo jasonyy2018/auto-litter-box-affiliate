@@ -4,7 +4,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 
 export const metadata: Metadata = generateSeoMetadata({
    title: 'Privacy Policy',
-   description: 'How AutoLitterBox Pro collects, uses, and protects your personal information.',
+   description: 'How BrightCycle collects, uses, and protects your personal information.',
    path: '/privacy',
 });
 
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
 
             <div className="prose prose-sm sm:prose-base max-w-none text-[#6D6C6A]">
                <p>
-                  AutoLitterBox Pro respects your privacy. This policy explains what information we collect when you visit
+                  BrightCycle respects your privacy. This policy explains what information we collect when you visit
                   alit.togomol.com or place an order, and how we use it.
                </p>
 

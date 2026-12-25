@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "autolitterbox-pro",
   "version": "1.0.0",
-  "description": "AutoLitterBox Pro Autonomous E-Commerce Operations",
+  "description": "BrightCycle Autonomous E-Commerce Operations",
   "mcpServers": {
     "autolitterbox": {
       "url": "https://alit.togomol.com/api/mcp",

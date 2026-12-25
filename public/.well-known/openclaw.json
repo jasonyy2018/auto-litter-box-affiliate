@@ -1,9 +1,9 @@
 {
   "schema_version": "v1",
   "name_for_model": "autolitterbox_autopilot",
-  "name_for_human": "AutoLitterBox Pro Autopilot",
-  "description_for_model": "Autonomous E-commerce Operations plugin for AutoLitterBox Pro. Manage orders, 1-click dropshipping sourcing via CJ, maintain 300 active US products, publish SEO blogs, and trigger IndexNow.",
-  "description_for_human": "Automated e-commerce management and SEO growth suite for AutoLitterBox Pro.",
+  "name_for_human": "BrightCycle Autopilot",
+  "description_for_model": "Autonomous E-commerce Operations plugin for BrightCycle. Manage orders, 1-click dropshipping sourcing via CJ, maintain 300 active US products, publish SEO blogs, and trigger IndexNow.",
+  "description_for_human": "Automated e-commerce management and SEO growth suite for BrightCycle.",
   "auth": {
     "type": "bearer",
     "instructions": "Enter your ADMIN_PASSWORD"

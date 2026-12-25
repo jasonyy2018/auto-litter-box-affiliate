@@ -4,7 +4,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 
 export const metadata: Metadata = generateSeoMetadata({
    title: 'Terms of Service',
-   description: 'Terms of service, shipping terms, and 30-day return policy for AutoLitterBox Pro.',
+   description: 'Terms of service, shipping terms, and 30-day return policy for BrightCycle.',
    path: '/terms',
 });
 
@@ -21,7 +21,7 @@ export default function TermsPage() {
 
             <div className="prose prose-sm sm:prose-base max-w-none text-[#6D6C6A]">
                <p>
-                  Welcome to AutoLitterBox Pro (alit.togomol.com). By accessing this website or placing an order, you agree
+                  Welcome to BrightCycle (alit.togomol.com). By accessing this website or placing an order, you agree
                   to the terms below. If you do not agree, please do not use the site.
                </p>
 
@@ -37,7 +37,8 @@ export default function TermsPage() {
                <p>
                   In-stock orders are fulfilled from US domestic warehouses, and delivery times depend on the carrier and
                   your location. Orders over $50 qualify for free standard shipping; orders under $50 are subject to carrier
-                  rates shown at checkout. Once your order ships, tracking information is emailed to you.
+                  rates shown at checkout. Once your order ships, email support with your order number and we will
+                  send you the tracking details.
                </p>
 
                <h2 id="returns" className="text-[#1A1918] scroll-mt-28">3. 30-Day Return Policy</h2>
@@ -57,13 +58,13 @@ export default function TermsPage() {
 
                <h2 className="text-[#1A1918]">5. Affiliate &amp; Editorial Disclosure</h2>
                <p>
-                  AutoLitterBox Pro is an independent store and review platform. We may earn a commission when you purchase
+                  BrightCycle is an independent US-warehouse store. We may earn a commission when you purchase
                   through certain partner links. This does not affect our editorial assessments.
                </p>
 
                <h2 className="text-[#1A1918]">6. Limitation of Liability</h2>
                <p>
-                  To the maximum extent permitted by law, AutoLitterBox Pro is not liable for indirect or consequential
+                  To the maximum extent permitted by law, BrightCycle is not liable for indirect or consequential
                   damages arising from use of this website or our products. Product warranties are provided by the
                   manufacturer as stated on each product page.
                </p>

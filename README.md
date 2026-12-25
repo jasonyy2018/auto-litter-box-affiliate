@@ -1,4 +1,4 @@
-# AutoLitterBox Pro - Affiliate Website
+# BrightCycle - Home & Appliance Care Essentials
 
 A modern, SEO-optimized affiliate website for automatic litter box reviews and comparisons built with Next.js 16.
 
@@ -72,7 +72,7 @@ Create a `.env.local` file:
 
 ```env
 # Site URL (for sitemap and canonical URLs)
-NEXT_PUBLIC_SITE_URL=https://autolitterboxpro.com
+NEXT_PUBLIC_SITE_URL=https://alit.togomol.com
 
 # Analytics (optional)
 NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX

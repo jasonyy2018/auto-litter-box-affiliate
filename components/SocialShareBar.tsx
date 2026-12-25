@@ -45,7 +45,7 @@ export default function SocialShareBar({ title, url, image, description }: Socia
 
             {/* X / Twitter */}
             <a
-                href={`https://twitter.com/intent/tweet?text=${shareText}&url=${encodedUrl}&via=autolitterbox`}
+                href={`https://twitter.com/intent/tweet?text=${shareText}&url=${encodedUrl}&via=brightcycle`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-1.5 bg-slate-900/10 hover:bg-slate-900/20 text-slate-900 rounded-lg text-xs font-bold transition-colors flex items-center gap-1.5"

@@ -1,12 +1,12 @@
 import { Metadata } from 'next';
 
 export const siteConfig = {
-  name: 'AutoLitterBox Pro',
+  name: 'BrightCycle',
   description: 'Shop home and appliance care essentials — cleaning and descaling tablets for garbage disposals, washing machines and coffee machines — plus independent reviews and hand-picked US-warehouse cat litter boxes. Free US shipping over $50.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://alit.togomol.com',
   ogImage: '/images/og-image.jpg',
-  author: 'AutoLitterBox Pro Team',
-  twitterHandle: '@autolitterbox',
+  author: 'BrightCycle Team',
+  twitterHandle: '@brightcycle',
   keywords: [
     'garbage disposal cleaner tablets',
     'washing machine cleaning tablets',

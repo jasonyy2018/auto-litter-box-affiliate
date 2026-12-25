@@ -82,7 +82,7 @@ export default function ShopProductDetailPage() {
     const [coupons, setCoupons] = useState<CouponSetting[]>([]);
     const [freeThreshold, setFreeThreshold] = useState(50);
     const [returnDays, setReturnDays] = useState(30);
-    const [storeName, setStoreName] = useState('AutoLitterBox Pro');
+    const [storeName, setStoreName] = useState('BrightCycle');
     const [supportEmail, setSupportEmail] = useState('support@alit.togomol.com');
 
     useEffect(() => {

@@ -47,7 +47,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                      </div>
                      <div className="text-left">
                         <div className="text-[15px] font-bold text-text-primary">{post.author}</div>
-                        <div className="text-[13px] text-text-muted font-medium leading-tight">AutoLitterBox Pro</div>
+                        <div className="text-[13px] text-text-muted font-medium leading-tight">BrightCycle</div>
                      </div>
                   </div>
                   <div className="flex items-center gap-2">

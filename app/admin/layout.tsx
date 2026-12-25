@@ -106,7 +106,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                         </div>
                         <div>
                             <span className="font-bold text-text-primary text-lg">Admin</span>
-                            <p className="text-[11px] text-text-muted font-medium">AutoLitter Shop</p>
+                            <p className="text-[11px] text-text-muted font-medium">BrightCycle Admin</p>
                         </div>
                     </Link>
                 </div>

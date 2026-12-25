@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "AutoLitterBox Admin API",
-    "description": "API for managing products and payment settings of the AutoLitterBox Affiliate E-commerce platform.",
+    "title": "BrightCycle Admin API",
+    "description": "API for managing products and payment settings of the BrightCycle E-commerce platform.",
     "version": "1.0.0"
   },
   "servers": [
@@ -11,7 +11,7 @@
       "description": "Local development server"
     },
     {
-      "url": "https://www.autolitterbox.com",
+      "url": "https://alit.togomol.com",
       "description": "Production server"
     }
   ],

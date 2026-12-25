@@ -77,7 +77,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   announcement: {
     enabled: true,
     shippingText: 'US warehouse: free shipping on orders over $50',
-    promoText: 'Use code SMARTCAT15 for $15 off orders over $150',
+    promoText: 'Buy 2 packs: 10% off $29+ with SAVE10 · Buy 3: 15% off $44+ with SAVE15',
     returnsText: '30-day returns',
   },
   newsletter: {
@@ -104,10 +104,19 @@ export const DEFAULT_SETTINGS: SiteSettings = {
         code: 'SAVE10',
         type: 'percentage',
         value: 0.1,
-        minSubtotal: 0,
+        minSubtotal: 29,
         expiryDate: '2027-12-31T23:59:59.000Z',
         isActive: true,
-        description: '10% off your order',
+        description: '10% off orders of $29 or more (2+ packs)',
+      },
+      {
+        code: 'SAVE15',
+        type: 'percentage',
+        value: 0.15,
+        minSubtotal: 44,
+        expiryDate: '2027-12-31T23:59:59.000Z',
+        isActive: true,
+        description: '15% off orders of $44 or more (3+ packs)',
       },
     ],
     affiliateDisclosure:

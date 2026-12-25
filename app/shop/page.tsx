@@ -86,11 +86,11 @@ export default function ShopPage() {
                     </div>
 
                     <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-text-primary tracking-tight">
-                        Smart Cat Tech &amp; Accessories Shop
+                        Home &amp; Appliance Care Shop
                     </h1>
 
                     <p className="text-xs sm:text-base text-text-secondary max-w-2xl mx-auto font-medium">
-                        Curated automatic self-cleaning litter boxes, carbon deodorizers, extra-thick liners, and smart pet feeders. Free US shipping on orders over $50.
+                        Curated appliance-care consumables — cleaning tablets for garbage disposals, washing machines, and coffee machines — plus automatic self-cleaning litter boxes, carbon deodorizers, extra-thick liners, and smart pet feeders. Free US shipping on orders over $50.
                     </p>
                 </div>
             </section>
@@ -134,7 +134,7 @@ export default function ShopPage() {
                             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                             <input
                                 type="text"
-                                placeholder="Search across 300+ smart pet products..."
+                                placeholder="Search across 300+ home & pet products..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 className="w-full pl-10 pr-3 py-2.5 bg-surface-bg rounded-xl text-xs font-medium text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-600/30 transition-all"

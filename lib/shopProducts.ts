@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { prisma } from './prisma';
 import fallbackProductsJson from '@/data/shop-products.json';
 
@@ -98,6 +100,52 @@ function mapProduct(p: any): ShopProduct {
     };
 }
 
+// ====================== US-stock runtime overrides ======================
+// Written daily by scripts/cj-stock-monitor.mjs (host cron) to public/stock-status.json,
+// which is bind-mounted into the container. Keyed by product id. When a product's US
+// warehouse stock drops below the threshold it is flagged out of stock (same UI state as
+// a discontinued CJ item); once stock is back the override flips it to in stock again.
+
+interface StockOverride {
+    inStock: boolean;
+    usStock: number;
+    checkedAt?: string;
+    note?: string;
+}
+
+let stockOverrideCache: { mtimeMs: number; data: Record<string, StockOverride> } | null = null;
+
+function loadStockOverrides(): Record<string, StockOverride> {
+    try {
+        const file = path.join(process.cwd(), 'public', 'stock-status.json');
+        const stat = fs.statSync(file);
+        if (!stockOverrideCache || stockOverrideCache.mtimeMs !== stat.mtimeMs) {
+            const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const products = parsed && typeof parsed.products === 'object' && parsed.products ? parsed.products : {};
+            stockOverrideCache = { mtimeMs: stat.mtimeMs, data: products };
+        }
+        return stockOverrideCache.data;
+    } catch {
+        return {};
+    }
+}
+
+function withStockOverride(p: ShopProduct): ShopProduct {
+    const ov = loadStockOverrides()[p.id];
+    if (!ov) return p;
+    if (ov.inStock === false) {
+        return {
+            ...p,
+            inStock: false,
+            cjStatus: 'discontinued',
+            discontinuedAt: ov.checkedAt || new Date().toISOString(),
+            discontinuedReason: ov.note || 'Out of stock at the US warehouse',
+            lastSyncedAt: ov.checkedAt || p.lastSyncedAt,
+        };
+    }
+    return { ...p, inStock: true, lastSyncedAt: ov.checkedAt || p.lastSyncedAt };
+}
+
 // ====================== Public API ======================
 
 export async function getAllShopProducts(): Promise<ShopProduct[]> {
@@ -110,7 +158,7 @@ export async function getAllShopProducts(): Promise<ShopProduct[]> {
     } catch (e) {
         console.warn('Prisma getAllShopProducts error, falling back to JSON data:', e);
     }
-    return fallbackProducts;
+    return fallbackProducts.map(withStockOverride);
 }
 
 export async function getVisibleProducts(): Promise<ShopProduct[]> {
@@ -124,7 +172,7 @@ export async function getVisibleProducts(): Promise<ShopProduct[]> {
     } catch (e) {
         console.warn('Prisma getVisibleProducts error, falling back to JSON data:', e);
     }
-    return fallbackProducts.filter(p => p.visible !== false && p.cjStatus !== 'discontinued');
+    return fallbackProducts.map(withStockOverride).filter(p => p.visible !== false && p.cjStatus !== 'discontinued');
 }
 
 export async function getFeaturedProducts(): Promise<ShopProduct[]> {
@@ -137,7 +185,7 @@ export async function getFeaturedProducts(): Promise<ShopProduct[]> {
     } catch (e) {
         console.warn('Prisma getFeaturedProducts error, falling back to JSON data:', e);
     }
-    return fallbackProducts.filter(p => p.featured && p.visible !== false);
+    return fallbackProducts.map(withStockOverride).filter(p => p.featured && p.visible !== false);
 }
 
 export async function getShopProductBySlug(slug: string): Promise<ShopProduct | undefined> {
@@ -150,7 +198,8 @@ export async function getShopProductBySlug(slug: string): Promise<ShopProduct | 
     } catch (e) {
         console.warn(`Prisma getShopProductBySlug(${slug}) error, checking JSON fallback:`, e);
     }
-    return fallbackProducts.find(p => p.slug === slug);
+    const found = fallbackProducts.find(p => p.slug === slug);
+    return found ? withStockOverride(found) : undefined;
 }
 
 export async function getShopProductById(id: string): Promise<ShopProduct | undefined> {
@@ -163,7 +212,8 @@ export async function getShopProductById(id: string): Promise<ShopProduct | unde
     } catch (e) {
         console.warn(`Prisma getShopProductById(${id}) error, checking JSON fallback:`, e);
     }
-    return fallbackProducts.find(p => p.id === id);
+    const found = fallbackProducts.find(p => p.id === id);
+    return found ? withStockOverride(found) : undefined;
 }
 
 export async function addShopProduct(product: Omit<ShopProduct, 'id' | 'slug' | 'createdAt' | 'updatedAt'>): Promise<ShopProduct> {
@@ -272,7 +322,7 @@ export async function getProductsByCategory(category: string): Promise<ShopProdu
     } catch (e) {
         console.warn('Prisma getProductsByCategory error, fallback:', e);
     }
-    return fallbackProducts.filter(p => p.category === category && p.visible !== false);
+    return fallbackProducts.map(withStockOverride).filter(p => p.category === category && p.visible !== false);
 }
 
 export async function getProductCategories(): Promise<string[]> {

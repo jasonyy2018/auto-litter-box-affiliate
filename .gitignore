@@ -39,3 +39,8 @@ next-env.d.ts
 # Misc
 *.pem
 .vercel
+
+# Stock monitor runtime output (generated on the server by scripts/cj-stock-monitor.mjs)
+public/stock-status.json
+public/stock-status.json.tmp
+stock-monitor.log

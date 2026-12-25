@@ -1,5 +1,154 @@
 [
   {
+    "currency": "USD",
+    "inStock": true,
+    "visible": true,
+    "featured": false,
+    "warehouse": "US",
+    "shippingOrigin": "US Domestic Warehouse",
+    "cjStatus": "active",
+    "lastSyncedAt": "2026-12-25T06:28:04.944Z",
+    "createdAt": "2026-12-25T06:28:04.944Z",
+    "updatedAt": "2026-12-25T06:28:04.944Z",
+    "id": "cj-2135668947522326529",
+    "cjPid": "2135668947522326529",
+    "slug": "garbage-disposal-cleaner-tablets-24-pack",
+    "name": "Garbage Disposal Cleaner Tablets, 24-Pack",
+    "shortDescription": "Individually wrapped tablets for cleaning kitchen sink disposals — 24 per carton, made with sodium bicarbonate and citric acid.",
+    "category": "Appliance Care",
+    "images": [
+      "https://cf.cjdropshipping.com/17979840/c2c3cc56-8dda-49da-8385-3474609d2b56.jpg",
+      "https://cf.cjdropshipping.com/17979840/0876a02d-a522-4a4c-a27b-1182b05c2b31.jpg"
+    ],
+    "price": 16.99,
+    "costPrice": 3.61,
+    "originalPrice": 19.99,
+    "weight": 72,
+    "sku": "CJQX3861527",
+    "shippingTime": "3-7 Business Days",
+    "tags": [
+      "appliance-care",
+      "garbage-disposal",
+      "cleaning-tablets",
+      "us-warehouse",
+      "cj-import"
+    ],
+    "variants": [
+      {
+        "id": "2135668947618795522",
+        "name": "24 Tablets",
+        "sku": "CJQX38615270001",
+        "price": 16.99,
+        "costPrice": 3.61,
+        "originalPrice": 19.99,
+        "image": "https://cf.cjdropshipping.com/17979840/c2c3cc56-8dda-49da-8385-3474609d2b56.jpg",
+        "properties": "24 tablets per carton",
+        "inStock": true
+      }
+    ],
+    "description": "<p><b>What it is</b><br/>Individually wrapped cleaning tablets for kitchen sink disposals. Each carton contains 24 tablets made with sodium bicarbonate and citric acid.</p><p><b>How to use</b><br/>Use as directed on the carton, then rinse with running water. Keep away from children.</p><p><b>Multi-pack savings</b><br/>Buy 2 packs and use code <b>SAVE10</b> at checkout for 10% off orders of $29 or more. Buy 3 and use <b>SAVE15</b> for 15% off orders of $44 or more.</p><p><b>Shipping</b><br/>Ships from our US warehouse — free shipping on orders over $50.</p><p><img src=\"https://cf.cjdropshipping.com/17979840/0876a02d-a522-4a4c-a27b-1182b05c2b31.jpg\" alt=\"Garbage Disposal Cleaner Tablets, 24-Pack — label and how-to-use card\" loading=\"lazy\"/></p>"
+  },
+  {
+    "currency": "USD",
+    "inStock": true,
+    "visible": true,
+    "featured": false,
+    "warehouse": "US",
+    "shippingOrigin": "US Domestic Warehouse",
+    "cjStatus": "active",
+    "lastSyncedAt": "2026-12-25T06:28:04.944Z",
+    "createdAt": "2026-12-25T06:28:04.944Z",
+    "updatedAt": "2026-12-25T06:28:04.944Z",
+    "id": "cj-2136303565572599809",
+    "cjPid": "2136303565572599809",
+    "slug": "washing-machine-drum-cleaning-tablets-12-pack",
+    "name": "Washing Machine Drum Cleaning Tablets, 12-Pack",
+    "shortDescription": "A retail box of 12 tablets for cleaning the drum of a compatible washing machine.",
+    "category": "Appliance Care",
+    "images": [
+      "https://cf.cjdropshipping.com/17981568/e7c9b2ce-4816-4a73-8c0a-a9b1e85f0fb7.jpg",
+      "https://cf.cjdropshipping.com/17981568/5cc36054-3e74-440c-ba0e-64d4fb035fb2.jpg"
+    ],
+    "price": 14.99,
+    "costPrice": 3.61,
+    "originalPrice": 17.99,
+    "weight": 181,
+    "sku": "CJQX3869055",
+    "shippingTime": "3-7 Business Days",
+    "tags": [
+      "appliance-care",
+      "washing-machine",
+      "cleaning-tablets",
+      "us-warehouse",
+      "cj-import"
+    ],
+    "variants": [
+      {
+        "id": "2136303565828452354",
+        "name": "12 Tablets",
+        "sku": "CJQX38690550001",
+        "price": 14.99,
+        "costPrice": 3.61,
+        "originalPrice": 17.99,
+        "image": "https://cf.cjdropshipping.com/17981568/e7c9b2ce-4816-4a73-8c0a-a9b1e85f0fb7.jpg",
+        "properties": "1 box of 12 cleaning tablets",
+        "inStock": true
+      }
+    ],
+    "description": "<p><b>What it is</b><br/>A retail box of 12 cleaning tablets for the drum of a compatible washing machine.</p><p><b>How to use</b><br/>Use only in an empty compatible washing machine, as directed. Do not mix with other cleaners.</p><p><b>Multi-pack savings</b><br/>Buy 2 packs and use code <b>SAVE10</b> at checkout for 10% off orders of $29 or more. Buy 3 and use <b>SAVE15</b> for 15% off orders of $44 or more.</p><p><b>Shipping</b><br/>Ships from our US warehouse — free shipping on orders over $50.</p><p><img src=\"https://cf.cjdropshipping.com/17981568/5cc36054-3e74-440c-ba0e-64d4fb035fb2.jpg\" alt=\"Washing Machine Drum Cleaning Tablets, 12-Pack — label and how-to-use card\" loading=\"lazy\"/></p>"
+  },
+  {
+    "currency": "USD",
+    "inStock": true,
+    "visible": true,
+    "featured": false,
+    "warehouse": "US",
+    "shippingOrigin": "US Domestic Warehouse",
+    "cjStatus": "active",
+    "lastSyncedAt": "2026-12-25T06:28:04.944Z",
+    "createdAt": "2026-12-25T06:28:04.944Z",
+    "updatedAt": "2026-12-25T06:28:04.944Z",
+    "id": "cj-2118460334976778242",
+    "cjPid": "2118460334976778242",
+    "slug": "coffee-machine-cleaning-tablets-74g",
+    "name": "Coffee Machine Cleaning Tablets, 74 g",
+    "shortDescription": "Effervescent tablets for compatible coffee machines — help lift scale and coffee residue from the brew path.",
+    "category": "Appliance Care",
+    "images": [
+      "https://cf.cjdropshipping.com/17938368/e27c5107-bcd1-4e1e-a7d9-46fb4959e789.jpg",
+      "https://cf.cjdropshipping.com/17938368/c9b5fc59-c10a-4a89-992c-3b671deb5ceb.jpg",
+      "https://cf.cjdropshipping.com/17938368/e4bda231-3e8b-46ac-b3e8-4289a5049da4.jpg",
+      "https://cf.cjdropshipping.com/17938368/d80f4d1f-767e-4055-b61e-6248fb14da37.jpg"
+    ],
+    "price": 21.99,
+    "costPrice": 6.09,
+    "originalPrice": 25.99,
+    "weight": 74,
+    "sku": "CJQX3578983",
+    "shippingTime": "2-8 Business Days",
+    "tags": [
+      "appliance-care",
+      "coffee-machine",
+      "cleaning-tablets",
+      "us-warehouse",
+      "cj-import"
+    ],
+    "variants": [
+      {
+        "id": "2118460335110995970",
+        "name": "74 g Pack",
+        "sku": "CJQX35789830001",
+        "price": 21.99,
+        "costPrice": 6.09,
+        "originalPrice": 25.99,
+        "image": "https://cf.cjdropshipping.com/17938368/e27c5107-bcd1-4e1e-a7d9-46fb4959e789.jpg",
+        "properties": "74 g pack of effervescent tablets",
+        "inStock": true
+      }
+    ],
+    "description": "<p><b>What it is</b><br/>Effervescent cleaning tablets for compatible coffee machines, made with sodium bicarbonate and sodium dodecylbenzene sulfonate. 74 g pack.</p><p><b>How to use</b><br/>Clean the filter basket and filter first, place a tablet in the basket, add water and run a cleaning cycle. Follow your machine manual for compatible use.</p><p><b>Multi-pack savings</b><br/>Buy 2 packs and use code <b>SAVE10</b> at checkout for 10% off orders of $29 or more. Buy 3 and use <b>SAVE15</b> for 15% off orders of $44 or more.</p><p><b>Shipping</b><br/>Ships from our US warehouse — free shipping on orders over $50.</p><p><img src=\"https://cf.cjdropshipping.com/17938368/e4bda231-3e8b-46ac-b3e8-4289a5049da4.jpg\" alt=\"Coffee Machine Cleaning Tablets, 74 g\" loading=\"lazy\"/></p>"
+  },
+  {
     "id": "cj-2601160527381620500",
     "cjPid": "2601160527381620500",
     "slug": "smart-fully-enclosed-cat-litter-box",

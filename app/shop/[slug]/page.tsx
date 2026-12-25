@@ -12,6 +12,17 @@ import ShopProductCard from '@/components/ShopProductCard';
 import FrequentlyBoughtTogether from '@/components/FrequentlyBoughtTogether';
 import ProductHighlightsGrid from '@/components/ProductHighlightsGrid';
 
+// Pet categories that use the litter-box bundle builder and "What to Look For" grid.
+// Newer non-pet categories (e.g. Appliance Care) skip those pet-specific blocks.
+const PET_CATEGORIES = new Set([
+    'Smart Cat Litter Box',
+    'Mats & Accessories',
+    'Smart Feeders & Waterers',
+    'Liners & Waste Bags',
+    'Grooming & Wellness',
+    'Deodorizers & Filters',
+]);
+
 export default function ShopProductDetailPage() {
     const params = useParams();
     const slug = params.slug as string;
@@ -339,11 +350,16 @@ export default function ShopProductDetailPage() {
                     </div>
                 </div>
 
-                {/* ALitter Smart Bundle Builder: Frequently Bought Together */}
-                <FrequentlyBoughtTogether mainProduct={product} />
+                {/* Litter-box bundle & feature blocks only apply to pet / litter products */}
+                {PET_CATEGORIES.has(product.category) && (
+                    <>
+                        {/* ALitter Smart Bundle Builder: Frequently Bought Together */}
+                        <FrequentlyBoughtTogether mainProduct={product} />
 
-                {/* ALitter Feature Standards Grid */}
-                <ProductHighlightsGrid />
+                        {/* ALitter Feature Standards Grid */}
+                        <ProductHighlightsGrid />
+                    </>
+                )}
 
                 {/* Product Description Section (With Strict Mobile Responsive Reset) */}
                 {product.description && (

@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createMDX from '@next/mdx';
+import { RETIRED_BLOG_SLUGS } from './lib/retiredRoutes';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
@@ -12,33 +13,22 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: '/reviews/litter-robot-4', destination: '/reviews/nebula-pro-self-cleaning-litter-box', permanent: true },
-      { source: '/reviews/petkit-pura-max', destination: '/reviews/aura-max-odor-control-litter-box', permanent: true },
-      { source: '/reviews/catlink-scooper', destination: '/reviews/orbit-smart-litter-box', permanent: true },
-      { source: '/compare/litter-robot-vs-petkit', destination: '/compare/nebula-vs-aura', permanent: true },
-      { source: '/compare/petkit-vs-catlink', destination: '/compare/aura-vs-orbit', permanent: true },
-      // Retired legacy demo blog posts -> buying guides
-      { source: '/blog/is-automatic-litter-box-worth-it', destination: '/guides', permanent: true },
-      { source: '/blog/benefits-of-automatic-litter-boxes', destination: '/guides', permanent: true },
-      { source: '/blog/litter-robot-4-review-2026', destination: '/reviews/nebula-pro-self-cleaning-litter-box', permanent: true },
-      { source: '/blog/petsafe-scoopfree-review', destination: '/guides', permanent: true },
-      { source: '/blog/how-to-choose-automatic-litter-box', destination: '/guides', permanent: true },
-      { source: '/blog/best-litter-box-multiple-cats', destination: '/best/for-multiple-cats', permanent: true },
-      { source: '/blog/best-litter-box-large-cats', destination: '/best/for-large-cats', permanent: true },
-      { source: '/blog/are-automatic-litter-boxes-safe', destination: '/guides', permanent: true },
-      { source: '/blog/common-automatic-litter-box-problems', destination: '/guides', permanent: true },
-      { source: '/blog/litter-robot-3-vs-4-comparison', destination: '/compare', permanent: true },
-      { source: '/blog/litter-robot-vs-petsafe', destination: '/compare', permanent: true },
-      { source: '/blog/automatic-litter-box-cleaning-guide', destination: '/guides', permanent: true },
-      { source: '/blog/litter-robot-4-accessories', destination: '/shop', permanent: true },
-      { source: '/blog/petkit-pura-x-review', destination: '/reviews/aura-max-odor-control-litter-box', permanent: true },
-      { source: '/blog/popur-x5-review', destination: '/best', permanent: true },
-      { source: '/blog/automatic-litter-box-electricity-cost', destination: '/guides', permanent: true },
-      { source: '/blog/cat-refuses-to-use-litter-robot', destination: '/guides', permanent: true },
-      { source: '/blog/best-litter-for-automatic-litter-box', destination: '/guides', permanent: true },
-      { source: '/blog/automatic-litter-boxes-and-pregnancy', destination: '/guides', permanent: true },
-      { source: '/blog/history-of-automatic-litter-boxes', destination: '/guides', permanent: true },
-      { source: '/blog/future-of-pet-tech', destination: '/guides', permanent: true },
+      // The review-era sections (retired products, quiz, compare, guides) now point at the shop.
+      { source: '/best', destination: '/shop', permanent: true },
+      { source: '/best/:path*', destination: '/shop', permanent: true },
+      { source: '/compare', destination: '/shop', permanent: true },
+      { source: '/compare/:path*', destination: '/shop', permanent: true },
+      { source: '/quiz', destination: '/shop', permanent: true },
+      { source: '/reviews', destination: '/shop', permanent: true },
+      { source: '/reviews/:path*', destination: '/shop', permanent: true },
+      { source: '/guides', destination: '/blog', permanent: true },
+      { source: '/guides/:path*', destination: '/blog', permanent: true },
+      // Retired legacy demo blog posts → storefront
+      ...RETIRED_BLOG_SLUGS.map((slug) => ({
+        source: `/blog/${slug}`,
+        destination: '/shop',
+        permanent: true,
+      })),
     ];
   },
 };

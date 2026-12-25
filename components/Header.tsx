@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Sparkles, Menu, X, ShoppingBag, User, ChevronDown, ShieldCheck, Truck, Percent } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Sparkles, Menu, X, ShoppingBag, User, ShieldCheck, Truck, Percent, ArrowRight } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
 import { useSession, signOut } from 'next-auth/react';
 import type { SiteSettings } from '@/lib/settingsShared';
@@ -12,8 +13,11 @@ interface HeaderProps {
     settings?: SiteSettings;
 }
 
-const APPLIANCE_CARE_HREF = `/shop?category=${encodeURIComponent('Appliance Care')}`;
-const CAT_BOXES_HREF = `/shop?category=${encodeURIComponent('Cat Litter Boxes & Enclosures')}`;
+const CATEGORY_LINKS = [
+    { label: 'Appliance Care', href: `/shop?category=${encodeURIComponent('Appliance Care')}`, desc: 'Tablets & descalers for kitchen and laundry appliances' },
+    { label: 'Home Cleaning', href: `/shop?category=${encodeURIComponent('Home Cleaning')}`, desc: 'Mop refills and tile & grout care' },
+    { label: 'Cat Litter Boxes', href: `/shop?category=${encodeURIComponent('Cat Litter Boxes & Enclosures')}`, desc: 'Hooded boxes and wooden enclosures' },
+];
 
 /** Split a store name so the tail can be highlighted (e.g. "BrightCycle" → "Bright" / "Cycle", "Acme Home" → "Acme" / " Home"). */
 function splitBrand(name: string): [string, string] {
@@ -28,49 +32,42 @@ function splitBrand(name: string): [string, string] {
 const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-    const [isReviewsOpen, setIsReviewsOpen] = useState(false);
     const { itemCount, toggleCart } = useCart();
     const { data: session } = useSession();
+    const pathname = usePathname();
     const { announcement } = settings;
     const [brandLead, brandTail] = splitBrand(settings.store.name || DEFAULT_SETTINGS.store.name);
     const tagline = settings.store.tagline || DEFAULT_SETTINGS.store.tagline;
 
-    const scenarios = [
-        { label: 'Multi-Cat Homes', href: '/best/for-multiple-cats', desc: 'Listed for 2+ cat households' },
-        { label: 'Large Cats (Maine Coons)', href: '/best/for-large-cats', desc: 'Wide entry, up to 25 lbs per cat' },
-        { label: 'Small Apartments & Studios', href: '/best/for-small-apartments', desc: 'Compact footprint, sealed waste drawer' },
-        { label: 'Budget-Friendly Under $200', href: '/best/budget-friendly', desc: 'Lowest-priced self-cleaning pick' },
-        { label: 'Smart App Tracking', href: '/best/self-cleaning', desc: 'Weight trends and visit logs' },
-    ];
+    const navLinkClass = (active: boolean) =>
+        `relative py-2 text-[14px] transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-primary-600 after:origin-left after:transition-transform after:duration-200 ${
+            active
+                ? 'text-primary-700 font-bold after:scale-x-100'
+                : 'text-text-secondary font-semibold hover:text-primary-700 after:scale-x-0 hover:after:scale-x-100'
+        }`;
 
-    const reviewsLinks = [
-        { label: 'Best Automatic Litter Boxes', href: '/best', desc: 'Top picks and full reviews' },
-        { label: 'Compare Top Models', href: '/compare', desc: 'Side-by-side specs and prices' },
-        { label: 'Litter Box Quiz', href: '/quiz', desc: '30-second match for your cat' },
-    ];
-
-    const navLinkClass = 'text-text-secondary hover:text-primary-600 font-bold text-[14px] transition-colors';
+    const closeMenu = () => setIsMenuOpen(false);
 
     return (
-        <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E5E4E1] shadow-xs font-sans">
+        <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-black/[0.06] font-sans">
             {/* Top Announcement Bar (managed in Admin → Site Settings) */}
             {announcement.enabled && (announcement.shippingText || announcement.promoText || announcement.returnsText) && (
-                <div className="bg-slate-950 text-white text-[12px] py-2 px-4 border-b border-slate-800">
+                <div className="bg-[#0E1B14] text-white text-[12px] py-2 px-4">
                     <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
                         {announcement.shippingText && (
-                            <div className="hidden sm:flex items-center gap-2 text-slate-300 font-medium">
+                            <div className="hidden sm:flex items-center gap-2 text-emerald-100/80 font-medium">
                                 <Truck className="w-3.5 h-3.5 text-emerald-400" />
                                 <span>{announcement.shippingText}</span>
                             </div>
                         )}
                         {announcement.promoText && (
-                            <div className="mx-auto sm:mx-0 flex items-center gap-2 font-semibold text-amber-300">
+                            <div className="mx-auto sm:mx-0 flex items-center gap-2 font-semibold text-amber-200">
                                 <Percent className="w-3.5 h-3.5" />
                                 <span>{announcement.promoText}</span>
                             </div>
                         )}
                         {announcement.returnsText && (
-                            <div className="hidden lg:flex items-center gap-2 text-slate-400 text-[11px]">
+                            <div className="hidden lg:flex items-center gap-2 text-emerald-100/70 text-[11px]">
                                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                                 <span>{announcement.returnsText}</span>
                             </div>
@@ -79,100 +76,65 @@ const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
                 </div>
             )}
 
-            <nav className="max-w-7xl mx-auto px-6 lg:px-12">
-                <div className="flex justify-between items-center h-[76px]">
+            <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex justify-between items-center h-[72px]">
                     {/* Logo (store name + tagline come from Admin → Site Settings) */}
                     <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-                        <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm">
+                        <div className="w-10 h-10 bg-primary-600 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:-rotate-6 shadow-sm shadow-primary-900/20">
                             <Sparkles className="w-5 h-5 text-white" />
                         </div>
                         <div className="flex flex-col">
                             <span className="font-extrabold text-[21px] text-text-primary tracking-tight leading-none whitespace-nowrap">
                                 {brandLead}<span className="text-primary-600">{brandTail}</span>
                             </span>
-                            <span className="text-[9px] font-bold tracking-[0.12em] text-text-muted uppercase mt-0.5 whitespace-nowrap">
+                            <span className="text-[9px] font-bold tracking-[0.14em] text-text-muted uppercase mt-1 whitespace-nowrap">
                                 {tagline}
                             </span>
                         </div>
                     </Link>
 
                     {/* Desktop Navigation */}
-                    <div className="hidden lg:flex items-center gap-6">
-                        <Link href="/shop" className={navLinkClass}>
-                            Shop
+                    <div className="hidden lg:flex items-center gap-8">
+                        <Link href="/shop" className={navLinkClass(pathname === '/shop')}>
+                            Shop All
                         </Link>
-                        <Link href={APPLIANCE_CARE_HREF} className={navLinkClass}>
+                        <Link
+                            href={CATEGORY_LINKS[0].href}
+                            className={navLinkClass(false)}
+                        >
                             Appliance Care
                         </Link>
-                        <Link href={CAT_BOXES_HREF} className={navLinkClass}>
-                            Cat Litter Boxes
-                        </Link>
-
-                        {/* Reviews dropdown (reviews, comparison, quiz + scenario guides) */}
-                        <div
-                            className="relative"
-                            onMouseEnter={() => setIsReviewsOpen(true)}
-                            onMouseLeave={() => setIsReviewsOpen(false)}
+                        <Link
+                            href={CATEGORY_LINKS[1].href}
+                            className={navLinkClass(false)}
                         >
-                            <button
-                                type="button"
-                                className={`${navLinkClass} flex items-center gap-1 py-2`}
-                            >
-                                Reviews
-                                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isReviewsOpen ? 'rotate-180 text-primary-600' : ''}`} />
-                            </button>
-
-                            {isReviewsOpen && (
-                                <div className="absolute top-full left-0 w-72 bg-white rounded-2xl border border-[#E5E4E1] shadow-xl p-2.5 space-y-1 animate-fade-in z-50">
-                                    {reviewsLinks.map((sc) => (
-                                        <Link
-                                            key={sc.label}
-                                            href={sc.href}
-                                            className="block p-2.5 rounded-xl hover:bg-surface-bg transition-colors"
-                                            onClick={() => setIsReviewsOpen(false)}
-                                        >
-                                            <p className="text-xs font-bold text-text-primary">{sc.label}</p>
-                                            <p className="text-[11px] text-text-muted mt-0.5">{sc.desc}</p>
-                                        </Link>
-                                    ))}
-                                    <div className="border-t border-gray-100 pt-2 mt-1 px-2.5 pb-1">
-                                        <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Best by Scenario</span>
-                                    </div>
-                                    <div className="space-y-0.5">
-                                        {scenarios.map((sc) => (
-                                            <Link
-                                                key={sc.label}
-                                                href={sc.href}
-                                                className="block px-2.5 py-1.5 rounded-lg text-xs font-semibold text-text-secondary hover:bg-surface-bg hover:text-primary-600 transition-colors"
-                                                onClick={() => setIsReviewsOpen(false)}
-                                            >
-                                                {sc.label}
-                                            </Link>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-
-                        <Link href="/blog" className={navLinkClass}>
-                            Guides
+                            Home Cleaning
                         </Link>
-                        <Link href="/about" className={navLinkClass}>
+                        <Link
+                            href={CATEGORY_LINKS[2].href}
+                            className={navLinkClass(false)}
+                        >
+                            Cat Litter
+                        </Link>
+                        <Link href="/deals" className={navLinkClass(pathname === '/deals')}>
+                            Deals
+                        </Link>
+                        <Link href="/about" className={navLinkClass(pathname === '/about')}>
                             About
                         </Link>
                     </div>
 
                     {/* Cart & Actions */}
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 sm:gap-3">
                         <button
                             onClick={toggleCart}
-                            className="relative p-2.5 bg-surface-bg hover:bg-gray-200 text-text-primary rounded-xl transition-all flex items-center gap-2 border border-[#E5E4E1]/80 shadow-xs"
+                            className="relative h-10 px-3 sm:px-4 bg-surface-bg hover:bg-[#ECEAE5] text-text-primary rounded-full transition-all flex items-center gap-2 border border-black/[0.06]"
                             aria-label="Shopping cart"
                         >
-                            <ShoppingBag className="w-5 h-5 text-primary-700" />
-                            <span className="hidden sm:inline text-xs font-extrabold">Cart</span>
+                            <ShoppingBag className="w-[18px] h-[18px] text-primary-700" />
+                            <span className="hidden sm:inline text-xs font-bold">Cart</span>
                             {itemCount > 0 && (
-                                <span className="w-5 h-5 bg-[#E60023] text-white text-[10px] font-bold rounded-full flex items-center justify-center animate-bounce-in">
+                                <span className="min-w-5 h-5 px-1 bg-primary-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
                                     {itemCount > 99 ? '99+' : itemCount}
                                 </span>
                             )}
@@ -182,14 +144,14 @@ const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
                             <div className="relative">
                                 <button
                                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                                    className="p-2 text-text-secondary hover:text-primary-600 transition-colors flex items-center gap-1.5"
+                                    className="h-10 p-2.5 text-text-secondary hover:text-primary-700 transition-colors flex items-center gap-1.5 rounded-full hover:bg-surface-bg"
                                     aria-label="User menu"
                                 >
-                                    <User className="w-5 h-5" />
+                                    <User className="w-[18px] h-[18px]" />
                                     <span className="hidden sm:inline text-xs font-bold max-w-[80px] truncate">{session.user?.name || 'Account'}</span>
                                 </button>
                                 {isUserMenuOpen && (
-                                    <div className="absolute right-0 mt-2 w-48 bg-white border border-[#E5E4E1] rounded-2xl shadow-xl py-2 z-50">
+                                    <div className="absolute right-0 mt-2 w-48 bg-white border border-black/[0.06] rounded-2xl shadow-xl py-2 z-50">
                                         <Link href="/dashboard" className="block px-4 py-2 text-xs font-semibold text-text-secondary hover:bg-surface-bg hover:text-primary-600" onClick={() => setIsUserMenuOpen(false)}>
                                             My Orders
                                         </Link>
@@ -213,7 +175,7 @@ const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
                         ) : (
                             <Link
                                 href="/login"
-                                className="hidden sm:inline-flex text-xs font-bold text-text-secondary hover:text-primary-600 px-3 py-2 rounded-xl"
+                                className="hidden sm:inline-flex h-10 items-center text-xs font-bold text-text-secondary hover:text-primary-700 px-3 rounded-full hover:bg-surface-bg transition-colors"
                             >
                                 Sign In
                             </Link>
@@ -222,58 +184,48 @@ const Header = ({ settings = DEFAULT_SETTINGS }: HeaderProps) => {
                         {/* Mobile Menu Button */}
                         <button
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            className="lg:hidden p-2 text-text-primary hover:bg-surface-bg rounded-xl"
+                            className="lg:hidden w-10 h-10 flex items-center justify-center text-text-primary hover:bg-surface-bg rounded-full transition-colors"
                             aria-label="Toggle menu"
+                            aria-expanded={isMenuOpen}
                         >
-                            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                            {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                         </button>
                     </div>
                 </div>
 
                 {/* Mobile Dropdown Menu */}
                 {isMenuOpen && (
-                    <div className="lg:hidden py-4 border-t border-[#E5E4E1] space-y-2 animate-fade-in">
-                        <Link href="/shop" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            Shop All Products
-                        </Link>
-                        <Link href={APPLIANCE_CARE_HREF} className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            Appliance Care Tablets
-                        </Link>
-                        <Link href={CAT_BOXES_HREF} className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            Cat Litter Boxes &amp; Enclosures
-                        </Link>
-                        <Link href="/quiz" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-primary-800 bg-primary-50" onClick={() => setIsMenuOpen(false)}>
-                            Litter Box Quiz
-                        </Link>
-                        <Link href="/best" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            Reviews &amp; Top Picks
-                        </Link>
-                        <Link href="/compare" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            Side-by-Side Comparison
-                        </Link>
-                        <div className="pl-4 py-1 space-y-1 border-l-2 border-primary-200 my-2">
-                            <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider">Best by Scenario</span>
-                            {scenarios.map(s => (
-                                <Link key={s.label} href={s.href} className="block py-1 text-xs text-text-secondary hover:text-primary-600" onClick={() => setIsMenuOpen(false)}>
-                                    {s.label}
+                    <div className="lg:hidden pb-6 pt-2 border-t border-black/[0.06] animate-fade-in">
+                        <div className="space-y-1 pt-2">
+                            <Link href="/shop" className="flex items-center justify-between px-4 py-3 rounded-2xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={closeMenu}>
+                                Shop All Products
+                                <ArrowRight className="w-4 h-4 text-text-muted" />
+                            </Link>
+                            <p className="px-4 pt-3 pb-1 text-[10px] font-bold text-text-muted uppercase tracking-[0.14em]">Categories</p>
+                            {CATEGORY_LINKS.map((c) => (
+                                <Link key={c.label} href={c.href} className="block px-4 py-3 rounded-2xl hover:bg-surface-bg" onClick={closeMenu}>
+                                    <span className="block font-bold text-sm text-text-primary">{c.label}</span>
+                                    <span className="block text-[11px] text-text-muted mt-0.5">{c.desc}</span>
                                 </Link>
                             ))}
                         </div>
-                        <Link href="/blog" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            Guides &amp; Blog
-                        </Link>
-                        <Link href="/about" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            About Us
-                        </Link>
-                        <Link href="/contact" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            Contact &amp; Support
-                        </Link>
-                        <Link href="/dashboard" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-text-primary hover:bg-surface-bg" onClick={() => setIsMenuOpen(false)}>
-                            Track My Order
-                        </Link>
-                        <Link href="/shop/affiliate/dashboard" className="block px-4 py-2.5 rounded-xl font-bold text-sm text-emerald-700 bg-emerald-50" onClick={() => setIsMenuOpen(false)}>
-                            Affiliate Partner Program
-                        </Link>
+                        <div className="mt-3 pt-3 border-t border-black/[0.06] grid grid-cols-2 gap-1">
+                            <Link href="/deals" className="px-4 py-2.5 rounded-xl font-semibold text-sm text-text-secondary hover:bg-surface-bg hover:text-primary-700" onClick={closeMenu}>
+                                Deals &amp; Coupons
+                            </Link>
+                            <Link href="/about" className="px-4 py-2.5 rounded-xl font-semibold text-sm text-text-secondary hover:bg-surface-bg hover:text-primary-700" onClick={closeMenu}>
+                                About Us
+                            </Link>
+                            <Link href="/contact" className="px-4 py-2.5 rounded-xl font-semibold text-sm text-text-secondary hover:bg-surface-bg hover:text-primary-700" onClick={closeMenu}>
+                                Contact &amp; Support
+                            </Link>
+                            <Link href="/dashboard" className="px-4 py-2.5 rounded-xl font-semibold text-sm text-text-secondary hover:bg-surface-bg hover:text-primary-700" onClick={closeMenu}>
+                                Track My Order
+                            </Link>
+                            <Link href="/shop/affiliate/dashboard" className="col-span-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-emerald-700 bg-emerald-50" onClick={closeMenu}>
+                                Affiliate Partner Program
+                            </Link>
+                        </div>
                     </div>
                 )}
             </nav>

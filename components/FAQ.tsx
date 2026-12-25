@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 interface FAQItem {
   question: string;
@@ -35,37 +35,45 @@ export default function FAQ({ items, title }: FAQProps) {
   };
 
   return (
-    <div className="my-8">
+    <div className="my-6">
       {/* Schema Script */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {title && <h2 className="text-3xl font-bold text-[#1A1918] mb-8 text-center">{title}</h2>}
+      {title && <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1918] mb-8 text-center tracking-tight">{title}</h2>}
 
-      <div className="space-y-4">
-        {items.map((item, index) => (
-          <div key={index} className="bg-white border border-[#E5E4E1] rounded-[24px] overflow-hidden group transition-all hover:border-[#3D8A5A]">
-            <button
-              onClick={() => toggleItem(index)}
-              className="w-full px-10 py-8 text-left flex justify-between items-center group/btn"
-              aria-expanded={openIndex === index}
+      <div className="space-y-3">
+        {items.map((item, index) => {
+          const open = openIndex === index;
+          return (
+            <div
+              key={index}
+              className={`bg-white border rounded-[20px] overflow-hidden transition-all ${
+                open ? 'border-primary-600/40 shadow-[0_12px_30px_-20px_rgba(22,101,52,0.4)]' : 'border-black/[0.07] hover:border-primary-500/40'
+              }`}
             >
-              <span className="text-lg font-bold text-[#1A1918] group-hover/btn:text-[#3D8A5A] transition-colors pr-4">{item.question}</span>
-              <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${openIndex === index ? 'bg-[#3D8A5A] text-white rotate-45' : 'bg-[#F5F4F1] text-[#3D8A5A]'}`}>
-                <Plus className="w-6 h-6" />
-              </div>
-            </button>
-            {openIndex === index && (
-              <div className="px-10 pb-8 animate-fade-in">
-                <div className="pt-2 border-t border-[#F5F4F1]">
-                   <p className="text-[#6D6C6A] leading-relaxed font-medium mt-6">{item.answer}</p>
+              <button
+                onClick={() => toggleItem(index)}
+                className="w-full px-5 sm:px-7 py-5 text-left flex justify-between items-center gap-4 group/btn cursor-pointer"
+                aria-expanded={open}
+              >
+                <span className={`text-[15px] sm:text-base font-bold transition-colors ${open ? 'text-primary-700' : 'text-[#1A1918] group-hover/btn:text-primary-700'}`}>
+                  {item.question}
+                </span>
+                <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all ${open ? 'bg-primary-600 text-white rotate-45' : 'bg-[#F5F4F1] text-primary-700'}`}>
+                  <Plus className="w-4 h-4" />
+                </span>
+              </button>
+              {open && (
+                <div className="px-5 sm:px-7 pb-6 animate-fade-in">
+                  <p className="text-sm text-text-secondary leading-relaxed border-t border-black/[0.05] pt-4 pr-8">{item.answer}</p>
                 </div>
-              </div>
-            )}
-          </div>
-        ))}
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

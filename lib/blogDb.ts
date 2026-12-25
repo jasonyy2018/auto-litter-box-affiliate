@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { RETIRED_BLOG_SLUGS } from '@/lib/retiredRoutes';
 
 export interface UnifiedBlogPost {
     id: string;
@@ -19,7 +20,7 @@ export interface UnifiedBlogPost {
 export async function getAllUnifiedBlogs(): Promise<UnifiedBlogPost[]> {
     try {
         const dbBlogs = await prisma.blogPost.findMany({
-            where: { published: true },
+            where: { published: true, slug: { notIn: [...RETIRED_BLOG_SLUGS] } },
             orderBy: { publishedAt: 'desc' }
         });
 

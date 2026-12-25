@@ -1,45 +1,98 @@
-# BrightCycle — Home & Appliance Care Essentials & Cat Litter Boxes
+# BrightCycle — Home & Appliance Care Essentials
 
-> BrightCycle (https://alit.togomol.com) is an independent US-warehouse store for home and appliance care essentials — cleaning and descaling tablets for garbage disposals, washing machines and coffee machines — plus hand-picked cat litter boxes and enclosures. It also publishes buying guides, spec comparisons and plain-language reviews of self-cleaning automatic cat litter boxes.
+> BrightCycle (https://alit.togomol.com) is an independent US-warehouse store for home and appliance care essentials: cleaning tablets and descalers for garbage disposals, washing machines, dishwashers, coffee and espresso machines, kettles and ice makers, plus home cleaning supplies and hand-picked cat litter boxes and enclosures. Every listed item is stocked in a US warehouse, with free standard US shipping on orders over $50.
 
-## Top Picks (2026)
+## Categories
+- **Appliance Care:** Cleaning tablets and descalers for garbage disposals, washing machines, dishwashers, coffee and espresso machines, kettles and ice makers. Shop: https://alit.togomol.com/shop?category=Appliance%20Care
+- **Home Cleaning:** Microfiber spin mop refill heads and tile & grout cleaner. Shop: https://alit.togomol.com/shop?category=Home%20Cleaning
+- **Cat Litter Boxes & Enclosures:** Hooded litter boxes with mat and scoop, plus a wooden litter box enclosure. Shop: https://alit.togomol.com/shop?category=Cat%20Litter%20Boxes%20%26%20Enclosures
 
-1. **Nebula Pro Self-Cleaning Litter Box** — BrightCycle Select
-   - **Verdict:** Best Overall.
-   - **Key Specs:** under 35 dB cleaning cycle, radar and weight safety sensors, app tracking for up to 4 cats (up to 25 lbs each), sealed carbon-filtered waste drawer, 19-inch entry.
-   - **Price:** $258.99 USD (list $329.99).
-   - **Best For:** Multi-cat homes and large breeds.
-   - **Review:** https://alit.togomol.com/reviews/nebula-pro-self-cleaning-litter-box
+## In-Stock Products (12)
 
-2. **Aura Max Odor-Control Litter Box** — BrightCycle Select
-   - **Verdict:** Best Value.
-   - **Key Specs:** built-in deodorizing spray, airtight waste trapdoor, 65L drum, five-point infrared sensors, low 7.8-inch entry.
-   - **Price:** $229.99 USD (list $289.99).
-   - **Best For:** Apartments, odor-sensitive owners, senior cats.
-   - **Review:** https://alit.togomol.com/reviews/aura-max-odor-control-litter-box
+1. **Garbage Disposal Cleaner Tablets, 24-Pack** — $16.99 (list $19.99) USD
+   - Category: Appliance Care
+   - Individually wrapped tablets for cleaning kitchen sink disposals — 24 per carton, made with sodium bicarbonate and citric acid.
+   - Ships from: US Domestic Warehouse · 3-7 Business Days
+   - URL: https://alit.togomol.com/shop/garbage-disposal-cleaner-tablets-24-pack
 
-3. **Orbit Smart Self-Cleaning Litter Box** — BrightCycle Select
-   - **Verdict:** Budget Pick.
-   - **Key Specs:** 13L waste drawer (about 14 days for one cat), dual carbon filters, weight trend tracking in the app, one-button empty mode.
-   - **Price:** $189.99 USD (list $249.99).
-   - **Best For:** Single- or two-cat households on a budget.
-   - **Review:** https://alit.togomol.com/reviews/orbit-smart-litter-box
+2. **Washing Machine Drum Cleaning Tablets, 12-Pack** — $14.99 (list $17.99) USD
+   - Category: Appliance Care
+   - A retail box of 12 tablets for cleaning the drum of a compatible washing machine.
+   - Ships from: US Domestic Warehouse · 3-7 Business Days
+   - URL: https://alit.togomol.com/shop/washing-machine-drum-cleaning-tablets-12-pack
 
-## Interactive Tools & Resources
+3. **Coffee Machine Cleaning Tablets, 74 g** — $21.99 (list $25.99) USD
+   - Category: Appliance Care
+   - Effervescent tablets for compatible coffee machines — help lift scale and coffee residue from the brew path.
+   - Ships from: US Domestic Warehouse · 2-8 Business Days
+   - URL: https://alit.togomol.com/shop/coffee-machine-cleaning-tablets-74g
 
-- **Litter Box Finder Quiz:** https://alit.togomol.com/quiz
-- **Comparison Hub:** https://alit.togomol.com/compare
-- **Best for Multiple Cats:** https://alit.togomol.com/best/for-multiple-cats
-- **Best for Large Cats:** https://alit.togomol.com/best/for-large-cats
-- **Best for Small Apartments:** https://alit.togomol.com/best/for-small-apartments
-- **Budget Friendly Options:** https://alit.togomol.com/best/budget-friendly
-- **Deals & Coupons:** https://alit.togomol.com/deals
-- **Shop & US Warehouse Supplies:** https://alit.togomol.com/shop (free shipping on orders over $50)
-- **Blog & Cat Care Guides:** https://alit.togomol.com/blog
+4. **Kettle Descaler Powder, 6 × 30 g Packets** — $14.99 (list $17.99) USD
+   - Category: Appliance Care
+   - Six single-use 30 g sachets that dissolve limescale from electric kettles — no scrubbing, better-tasting water.
+   - Ships from: US Domestic Warehouse · 3-7 Business Days
+   - URL: https://alit.togomol.com/shop/kettle-descaler-powder-6-packets
 
-## Shipping & Store Policies
-- **Warehouse:** Items marked "US warehouse" ship from domestic fulfillment centers.
+5. **Dishwasher Cleaner Tablets, 12-Pack** — $14.99 (list $17.99) USD
+   - Category: Appliance Care
+   - A 12-tablet pack for cleaning the interior of a compatible dishwasher — helps lift grease and limescale between washes.
+   - Ships from: US Domestic Warehouse · 3-7 Business Days
+   - URL: https://alit.togomol.com/shop/dishwasher-cleaner-tablets-12-pack
+
+6. **Ice Maker Cleaner, 3-Pack (100 ml)** — $29.99 (list $34.99) USD
+   - Category: Appliance Care
+   - Three 100 ml bottles of liquid cleaner for countertop and portable ice makers — dissolves mineral buildup and helps ice taste fresh.
+   - Ships from: US Domestic Warehouse · 3-5 Business Days
+   - URL: https://alit.togomol.com/shop/ice-maker-cleaner-3-pack
+
+7. **Espresso Machine Cleaning Tablets, 100 g** — $15.99 (list $18.99) USD
+   - Category: Appliance Care
+   - Pre-measured cleaning tablets for compatible espresso machines — one 100 g bottle for routine cleaning.
+   - Ships from: US Domestic Warehouse · 3-7 Business Days
+   - URL: https://alit.togomol.com/shop/espresso-machine-cleaning-tablets-100g
+
+8. **Replacement Spin Mop Heads, 6-Pack** — $24.99 (list $29.99) USD
+   - Category: Home Cleaning
+   - Six machine-washable microfiber refill heads for 360° spin mops — fits mop bases with a 6–6.5 inch inner diameter.
+   - Ships from: US Domestic Warehouse · 3-5 Business Days
+   - URL: https://alit.togomol.com/shop/replacement-spin-mop-heads-6-pack
+
+9. **Tile & Grout Cleaner, 237 ml** — $13.99 (list $16.99) USD
+   - Category: Home Cleaning
+   - A concentrated descaling cleaner for glazed ceramic tile and grout lines — lifts grime, haze and water stains.
+   - Ships from: US Domestic Warehouse · 3-7 Business Days
+   - URL: https://alit.togomol.com/shop/tile-grout-cleaner-237ml
+
+10. **Hooded Cat Litter Box with Litter Mat & Scoop, Gray** — $28.99 (list $36.99) USD
+   - Category: Cat Litter Boxes & Enclosures
+   - Enclosed hooded litter box with a pull-out drawer, two deodorizer pouches, a scoop and a litter-trapping mat — 18.5" W × 17.75" D × 16.5" H.
+   - Ships from: US Domestic Warehouse · 1-3 Business Days
+   - URL: https://alit.togomol.com/shop/hooded-cat-litter-box-w-litter-mat-litter-particle-catching-gray
+
+11. **VEVOR Wooden Cat Litter Box Enclosure, White** — $37.99 (list $47.99) USD
+   - Category: Cat Litter Boxes & Enclosures
+   - Wooden cat litter box enclosure in a white furniture finish — a cabinet-style unit that hides the litter tray in plain sight.
+   - Ships from: US Domestic Warehouse · 1-3 Business Days
+   - URL: https://alit.togomol.com/shop/vevor-cat-litter-box-enclosure-wooden-litter-box-furniture-hidden-white
+
+12. **Hooded Cat Litter Box with Litter Mat & Scoop, Light Blue** — $39.99 (list $49.99) USD
+   - Category: Cat Litter Boxes & Enclosures
+   - Enclosed hooded litter box with a pull-out drawer, two deodorizer pouches, a scoop and a litter-trapping mat — 18.5" W × 17.75" D × 16.5" H.
+   - Ships from: US Domestic Warehouse · 1-3 Business Days
+   - URL: https://alit.togomol.com/shop/hooded-cat-litter-box-w-litter-mat-litter-particle-catching-light-blue
+
+## Store Pages
+- **Shop all products:** https://alit.togomol.com/shop
+- **Deals & coupons:** https://alit.togomol.com/deals
+- **About:** https://alit.togomol.com/about
+- **FAQ:** https://alit.togomol.com/faq
+- **Shipping policy:** https://alit.togomol.com/shipping
+- **Returns & refunds:** https://alit.togomol.com/returns
+- **Contact:** https://alit.togomol.com/contact
+
+## Store Policies
+- **Warehouse:** All listed items ship from US fulfillment centers.
 - **Shipping:** Free standard US shipping on orders over $50; below that, shipping is calculated at checkout by ZIP code.
 - **Payment:** PayPal and major credit/debit cards via PayPal.
-- **Returns:** 30-day return policy.
-- **Disclosure:** BrightCycle sells these products directly and may earn a commission from links on this site.
+- **Returns:** 30-day return policy on unused items in original packaging.
+- **Stock accuracy:** Stock is checked daily; sold-out items are hidden from the store rather than back-ordered.

@@ -7,7 +7,7 @@ import SafeImage from '@/components/SafeImage';
 import { stripHtmlTags } from '@/lib/cjSanitizer';
 import {
     Minus, Plus, ShoppingCart, ChevronRight, Truck, Shield, RotateCcw, Package, AlertTriangle,
-    Sparkles, Check, Mail, Layers,
+    Check, Mail, Layers,
 } from 'lucide-react';
 import { useCart } from '@/lib/CartContext';
 import type { ShopProduct } from '@/lib/shopProducts';
@@ -66,10 +66,14 @@ function computeDeliveryWindow(shippingTime?: string): { minDays: number; maxDay
     return { minDays, maxDays, start: fmt(start), end: fmt(end) };
 }
 
+/** Absolute origin for JSON-LD URLs. Constant across server and client renders (no hydration drift). */
+const SITE_ORIGIN = (process.env.NEXT_PUBLIC_SITE_URL || 'https://alit.togomol.com').replace(/\/$/, '');
+
 export default function ShopProductDetailPage() {
     const params = useParams();
     const slug = params.slug as string;
     const { addToCart } = useCart();
+    const [mounted, setMounted] = useState(false);
     const [product, setProduct] = useState<ShopProduct | null>(null);
     const [relatedProducts, setRelatedProducts] = useState<ShopProduct[]>([]);
     const [loading, setLoading] = useState(true);
@@ -84,6 +88,10 @@ export default function ShopProductDetailPage() {
     const [returnDays, setReturnDays] = useState(30);
     const [storeName, setStoreName] = useState('BrightCycle');
     const [supportEmail, setSupportEmail] = useState('support@alit.togomol.com');
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     useEffect(() => {
         fetch('/api/settings')
@@ -180,19 +188,22 @@ export default function ShopProductDetailPage() {
         }
     }, [bundleQty, bundleOptions, product]);
 
-    const delivery = useMemo(() => (product ? computeDeliveryWindow(product.shippingTime) : null), [product]);
+    // Computed after mount so the date string is produced in the visitor's own timezone (no hydration mismatch).
+    const delivery = useMemo(() => (product && mounted ? computeDeliveryWindow(product.shippingTime) : null), [product, mounted]);
 
     if (loading) {
         return (
             <div className="bg-white min-h-screen">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-20 py-8 sm:py-12">
-                    <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 animate-pulse">
-                        <div className="aspect-square bg-surface-bg rounded-2xl sm:rounded-[32px]" />
-                        <div className="space-y-4">
-                            <div className="h-4 bg-surface-bg rounded w-1/4" />
-                            <div className="h-8 sm:h-10 bg-surface-bg rounded w-3/4" />
-                            <div className="h-6 bg-surface-bg rounded w-1/3" />
-                            <div className="h-24 bg-surface-bg rounded" />
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+                    <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 animate-pulse">
+                        <div className="aspect-square bg-[#F4F3EF] rounded-[28px] sm:rounded-[36px]" />
+                        <div className="space-y-4 pt-2 sm:pt-4">
+                            <div className="h-5 bg-[#F4F3EF] rounded-full w-1/4" />
+                            <div className="h-9 sm:h-11 bg-[#F4F3EF] rounded-2xl w-3/4" />
+                            <div className="h-16 bg-[#F4F3EF] rounded-[22px] w-full" />
+                            <div className="h-4 bg-[#F4F3EF] rounded-full w-2/3" />
+                            <div className="h-14 bg-[#F4F3EF] rounded-full w-full" />
+                            <div className="h-40 bg-[#FAF9F6] rounded-[22px] w-full" />
                         </div>
                     </div>
                 </div>
@@ -207,7 +218,7 @@ export default function ShopProductDetailPage() {
                     <Package className="w-16 h-16 text-[#D1D0CD] mx-auto mb-4" />
                     <h1 className="text-2xl font-bold text-text-primary mb-2">Product Not Found</h1>
                     <p className="text-text-muted mb-6 text-sm">The product you&apos;re looking for doesn&apos;t exist or has moved.</p>
-                    <Link href="/shop" className="px-6 py-3 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-xl inline-block shadow-md">
+                    <Link href="/shop" className="px-6 h-12 bg-primary-600 hover:bg-primary-700 text-white font-bold rounded-full inline-flex items-center justify-center shadow-[0_14px_28px_-14px_rgba(22,101,52,0.75)] transition-colors">
                         Back to Shop
                     </Link>
                 </div>
@@ -216,7 +227,6 @@ export default function ShopProductDetailPage() {
     }
 
     const categoryHref = product.category ? `/shop?category=${encodeURIComponent(product.category)}` : '/shop';
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
     const discountedBundle = bundleOptions.find((o) => o.qty === bundleQty && o.discount > 0);
     const freeShipUnlocked = Math.round(displayPrice * quantity * 100) / 100 >= freeThreshold;
 
@@ -230,7 +240,7 @@ export default function ShopProductDetailPage() {
         category: product.category,
         offers: {
             '@type': 'Offer',
-            url: `${origin}/shop/${product.slug}`,
+            url: `${SITE_ORIGIN}/shop/${product.slug}`,
             priceCurrency: product.currency || 'USD',
             price: displayPrice.toFixed(2),
             availability: isDiscontinued ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
@@ -264,12 +274,12 @@ export default function ShopProductDetailPage() {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-            { '@type': 'ListItem', position: 2, name: 'Shop', item: `${origin}/shop` },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_ORIGIN}/shop` },
             ...(product.category
-                ? [{ '@type': 'ListItem', position: 3, name: product.category, item: `${origin}${categoryHref}` }]
+                ? [{ '@type': 'ListItem', position: 3, name: product.category, item: `${SITE_ORIGIN}${categoryHref}` }]
                 : []),
-            { '@type': 'ListItem', position: product.category ? 4 : 3, name: product.name, item: `${origin}/shop/${product.slug}` },
+            { '@type': 'ListItem', position: product.category ? 4 : 3, name: product.name, item: `${SITE_ORIGIN}/shop/${product.slug}` },
         ],
     };
 
@@ -331,8 +341,8 @@ export default function ShopProductDetailPage() {
             )}
 
             {/* Breadcrumb */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-20 py-4 sm:py-6">
-                <nav className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-text-muted overflow-hidden" aria-label="Breadcrumb">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-2">
+                <nav className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-[13px] text-text-muted overflow-hidden" aria-label="Breadcrumb">
                     <Link href="/" className="hover:text-primary-600 transition-colors shrink-0">Home</Link>
                     <ChevronRight className="w-3.5 h-3.5 shrink-0" />
                     <Link href="/shop" className="hover:text-primary-600 transition-colors shrink-0">Shop</Link>
@@ -350,24 +360,24 @@ export default function ShopProductDetailPage() {
             </div>
 
             {/* Product Detail Main Section */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-20 pb-16 sm:pb-20">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start">
                     {/* Left: Images Showcase */}
                     <div className="w-full">
-                        <div className={`aspect-square bg-[#FBFBFA] rounded-2xl sm:rounded-[32px] overflow-hidden mb-3 sm:mb-4 relative border border-[#E5E4E1] flex items-center justify-center p-4 sm:p-8 ${isDiscontinued ? 'opacity-60' : ''}`}>
+                        <div className={`aspect-square bg-gradient-to-br from-[#F4F3EF] via-[#FAF9F6] to-white rounded-[28px] sm:rounded-[36px] overflow-hidden mb-3 sm:mb-4 relative border border-black/[0.06] flex items-center justify-center p-5 sm:p-10 ${isDiscontinued ? 'opacity-60' : ''}`}>
                             {/* Top Badges */}
-                            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex flex-col gap-1.5">
+                            <div className="absolute top-4 left-4 sm:top-5 sm:left-5 z-10 flex flex-col gap-1.5">
                                 {discount > 0 && !isDiscontinued && (
-                                    <span className="bg-red-500 text-white text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow-2xs">
-                                        -{discount}% OFF
+                                    <span className="bg-primary-700 text-white text-[11px] sm:text-xs font-extrabold tracking-wide px-3 py-1.5 rounded-full shadow-sm">
+                                        −{discount}% off
                                     </span>
                                 )}
                             </div>
 
-                            <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10">
-                                <span className="bg-slate-900/90 text-white text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-2xs flex items-center gap-1">
-                                    <Truck className="w-3 h-3 text-emerald-400" />
-                                    <span>{product.warehouse === 'US' ? 'US Warehouse Stock' : 'Shipping Stock'}</span>
+                            <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10">
+                                <span className="bg-white/90 backdrop-blur-sm border border-black/[0.06] text-text-primary text-[10px] sm:text-[11px] font-bold px-3 py-1.5 rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center gap-1.5">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                    <span>{product.warehouse === 'US' ? 'US Warehouse Stock' : 'In Stock'}</span>
                                 </span>
                             </div>
 
@@ -395,8 +405,8 @@ export default function ShopProductDetailPage() {
                                         key={i}
                                         type="button"
                                         onClick={() => setSelectedImage(i)}
-                                        className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer relative p-1 bg-[#FBFBFA] ${
-                                            selectedImage === i ? 'border-primary-600 scale-102 shadow-sm' : 'border-[#E5E4E1] hover:border-primary-300'
+                                        className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer relative p-1.5 bg-gradient-to-br from-[#F4F3EF] to-white ${
+                                            selectedImage === i ? 'border-primary-600 shadow-sm' : 'border-black/[0.06] hover:border-primary-300'
                                         }`}
                                     >
                                         <SafeImage
@@ -413,17 +423,17 @@ export default function ShopProductDetailPage() {
 
                     {/* Right: Info & Purchase Controls */}
                     <div className="flex flex-col justify-start w-full">
-                        <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <div className="flex flex-wrap items-center gap-2.5 mb-3">
                             <Link
                                 href={categoryHref}
-                                className="text-[11px] sm:text-xs text-primary-700 bg-primary-50 hover:bg-primary-100 px-2.5 py-0.5 rounded-full font-extrabold uppercase tracking-wider transition-colors"
+                                className="text-[10.5px] text-primary-700 bg-primary-50 hover:bg-primary-100 border border-primary-100 px-3 py-1 rounded-full font-bold uppercase tracking-[0.12em] transition-colors"
                             >
                                 {product.category || 'Shop'}
                             </Link>
                             {!isDiscontinued ? (
-                                <span className="text-[11px] text-emerald-700 font-bold flex items-center gap-1">
-                                    <Sparkles className="w-3 h-3 text-amber-500" />
-                                    In Stock · Ready to Ship
+                                <span className="text-[11px] text-emerald-700 font-bold flex items-center gap-1.5">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                    In stock · ships in 1–2 business days
                                 </span>
                             ) : (
                                 <span className="text-[11px] text-red-600 font-bold flex items-center gap-1">
@@ -433,36 +443,36 @@ export default function ShopProductDetailPage() {
                             )}
                         </div>
 
-                        <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-black text-text-primary leading-tight mb-4">
+                        <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-text-primary leading-[1.12] tracking-tight mb-5">
                             {product.name}
                         </h1>
 
                         {/* Price Area */}
-                        <div className="flex flex-wrap items-baseline gap-3 mb-6 p-4 bg-surface-bg rounded-2xl border border-gray-100">
-                            <span className={`text-2xl sm:text-3xl font-black ${isDiscontinued ? 'text-text-muted line-through' : 'text-primary-700'}`}>
+                        <div className="flex flex-wrap items-center gap-3 mb-5 p-4 sm:p-5 bg-[#F7F6F2] rounded-[22px] border border-black/[0.04]">
+                            <span className={`text-[28px] sm:text-[32px] font-extrabold tracking-tight leading-none ${isDiscontinued ? 'text-text-muted line-through' : 'text-text-primary'}`}>
                                 ${displayPrice.toFixed(2)}
                             </span>
-                            {!isDiscontinued && product.originalPrice && (
-                                <span className="text-base sm:text-lg text-text-muted line-through">
+                            {!isDiscontinued && product.originalPrice && product.originalPrice > displayPrice && (
+                                <span className="text-base text-text-muted line-through">
                                     ${product.originalPrice.toFixed(2)}
                                 </span>
                             )}
-                            {!isDiscontinued && product.originalPrice && (
-                                <span className="px-2.5 py-0.5 bg-red-100 text-red-700 text-xs font-black rounded-lg">
+                            {!isDiscontinued && product.originalPrice && product.originalPrice > displayPrice && (
+                                <span className="px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-xs font-bold rounded-full">
                                     Save ${(product.originalPrice - displayPrice).toFixed(2)}
                                 </span>
                             )}
                         </div>
 
-                        <p className="text-xs sm:text-sm text-text-secondary leading-relaxed mb-6 font-medium">
+                        <p className="text-sm text-text-secondary leading-relaxed mb-6">
                             {stripHtmlTags(product.shortDescription || product.description)}
                         </p>
 
-                        {/* Variants Selector */}
-                        {!isDiscontinued && product.variants.length > 0 && (
+                        {/* Variants Selector (only when there is an actual choice) */}
+                        {!isDiscontinued && product.variants.length > 1 && (
                             <div className="mb-6">
-                                <h3 className="text-xs font-bold text-text-primary uppercase tracking-wider mb-2.5">
-                                    Select Option / Color:
+                                <h3 className="text-xs font-bold text-text-primary uppercase tracking-[0.12em] mb-2.5">
+                                    Select option
                                 </h3>
                                 <div className="flex flex-wrap gap-2 sm:gap-2.5">
                                     {product.variants.map(variant => (
@@ -470,10 +480,10 @@ export default function ShopProductDetailPage() {
                                             key={variant.id}
                                             type="button"
                                             onClick={() => setSelectedVariant(variant.id === selectedVariant ? undefined : variant.id)}
-                                            className={`px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition-all cursor-pointer ${
+                                            className={`px-4 py-2 rounded-full text-xs font-bold border transition-all cursor-pointer ${
                                                 selectedVariant === variant.id
-                                                    ? 'border-primary-600 bg-primary-50 text-primary-700 shadow-2xs'
-                                                    : 'border-[#E5E4E1] bg-white text-text-secondary hover:border-primary-300'
+                                                    ? 'border-primary-600 bg-primary-50 text-primary-700 shadow-sm'
+                                                    : 'border-black/[0.08] bg-white text-text-secondary hover:border-primary-300'
                                             }`}
                                         >
                                             {variant.name}
@@ -487,7 +497,7 @@ export default function ShopProductDetailPage() {
                         {!isDiscontinued && bundleOptions.length > 0 && (
                             <div className="mb-6">
                                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                                    <h3 className="text-xs font-bold text-text-primary uppercase tracking-wider flex items-center gap-1.5">
+                                    <h3 className="text-xs font-bold text-text-primary uppercase tracking-[0.12em] flex items-center gap-1.5">
                                         <Layers className="w-3.5 h-3.5 text-primary-600" />
                                         Bundle &amp; Save
                                     </h3>
@@ -503,10 +513,10 @@ export default function ShopProductDetailPage() {
                                                 type="button"
                                                 onClick={() => applyQuantity(opt.qty)}
                                                 aria-pressed={active}
-                                                className={`relative text-left p-3 rounded-2xl border-2 transition-all cursor-pointer ${
+                                                className={`relative text-left p-3 rounded-[20px] border-2 transition-all cursor-pointer ${
                                                     active
-                                                        ? 'border-primary-600 bg-primary-50 shadow-2xs'
-                                                        : 'border-[#E5E4E1] bg-white hover:border-primary-300'
+                                                        ? 'border-primary-600 bg-primary-50 shadow-sm'
+                                                        : 'border-black/[0.07] bg-white hover:border-primary-300'
                                                 }`}
                                             >
                                                 {opt.couponCode && (
@@ -542,20 +552,20 @@ export default function ShopProductDetailPage() {
                         {/* Quantity & Add to Cart Controls (100% Mobile Responsive) */}
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-3">
                             {!isDiscontinued && (
-                                <div className="flex items-center justify-between sm:justify-start bg-surface-bg rounded-xl border border-[#E5E4E1] p-1 shrink-0">
+                                <div className="flex items-center justify-between sm:justify-start bg-[#F7F6F2] rounded-full border border-black/[0.06] p-1 shrink-0">
                                     <button
                                         type="button"
                                         onClick={() => applyQuantity(quantity - 1)}
-                                        className="w-10 h-10 flex items-center justify-center hover:bg-gray-200 rounded-lg transition-colors cursor-pointer text-text-primary"
+                                        className="w-11 h-11 flex items-center justify-center hover:bg-white rounded-full transition-colors cursor-pointer text-text-primary"
                                         aria-label="Decrease quantity"
                                     >
                                         <Minus className="w-4 h-4" />
                                     </button>
-                                    <span className="w-10 text-center font-black text-sm text-text-primary">{quantity}</span>
+                                    <span className="w-10 text-center font-bold text-sm text-text-primary">{quantity}</span>
                                     <button
                                         type="button"
                                         onClick={() => applyQuantity(quantity + 1)}
-                                        className="w-10 h-10 flex items-center justify-center hover:bg-gray-200 rounded-lg transition-colors cursor-pointer text-text-primary"
+                                        className="w-11 h-11 flex items-center justify-center hover:bg-white rounded-full transition-colors cursor-pointer text-text-primary"
                                         aria-label="Increase quantity"
                                     >
                                         <Plus className="w-4 h-4" />
@@ -564,7 +574,7 @@ export default function ShopProductDetailPage() {
                             )}
 
                             {isDiscontinued ? (
-                                <div className="flex-1 py-3.5 bg-gray-100 text-gray-400 font-bold text-sm rounded-xl flex items-center justify-center gap-2 cursor-not-allowed select-none">
+                                <div className="flex-1 h-14 bg-gray-100 text-gray-400 font-bold text-sm rounded-full flex items-center justify-center gap-2 cursor-not-allowed select-none">
                                     <AlertTriangle className="w-4 h-4" />
                                     <span>Item Out of Stock</span>
                                 </div>
@@ -572,10 +582,10 @@ export default function ShopProductDetailPage() {
                                 <button
                                     type="button"
                                     onClick={handleAddToCart}
-                                    className={`flex-1 py-3.5 sm:py-4 px-6 rounded-xl font-extrabold text-sm sm:text-base transition-all shadow-lg active:scale-95 flex items-center justify-center gap-2 cursor-pointer ${
+                                    className={`flex-1 h-14 px-6 rounded-full font-bold text-sm sm:text-base transition-all active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer ${
                                         addedSuccess
                                             ? 'bg-emerald-600 text-white'
-                                            : 'bg-primary-600 hover:bg-primary-500 text-white hover:shadow-xl'
+                                            : 'bg-primary-600 hover:bg-primary-700 text-white shadow-[0_14px_28px_-14px_rgba(22,101,52,0.75)] hover:shadow-[0_18px_34px_-14px_rgba(22,101,52,0.8)]'
                                     }`}
                                 >
                                     {addedSuccess ? (
@@ -613,9 +623,11 @@ export default function ShopProductDetailPage() {
 
                         {/* Delivery, returns & support */}
                         {!isDiscontinued && (
-                            <div className="mb-6 rounded-2xl border border-[#E5E4E1] bg-white divide-y divide-[#E5E4E1]">
-                                <div className="flex items-start gap-3 p-3.5">
-                                    <Truck className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                            <div className="mb-6 rounded-[22px] border border-black/[0.06] bg-[#FAF9F6] divide-y divide-black/[0.06]">
+                                <div className="flex items-start gap-3.5 p-4">
+                                    <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-emerald-600 shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                                        <Truck className="w-4 h-4" />
+                                    </span>
                                     <div className="text-xs sm:text-sm">
                                         <p className="font-bold text-text-primary">
                                             {delivery ? `Estimated delivery: ${delivery.start} – ${delivery.end}` : 'Ships from our US warehouse'}
@@ -625,8 +637,10 @@ export default function ShopProductDetailPage() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="flex items-start gap-3 p-3.5">
-                                    <RotateCcw className="w-4 h-4 text-blue-600 mt-0.5 shrink-0" />
+                                <div className="flex items-start gap-3.5 p-4">
+                                    <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-sky-600 shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                                        <RotateCcw className="w-4 h-4" />
+                                    </span>
                                     <div className="text-xs sm:text-sm">
                                         <p className="font-bold text-text-primary">{returnDays}-day returns</p>
                                         <p className="text-text-muted mt-0.5">
@@ -635,8 +649,10 @@ export default function ShopProductDetailPage() {
                                         </p>
                                     </div>
                                 </div>
-                                <div className="flex items-start gap-3 p-3.5">
-                                    <Mail className="w-4 h-4 text-primary-600 mt-0.5 shrink-0" />
+                                <div className="flex items-start gap-3.5 p-4">
+                                    <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-primary-700 shrink-0 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                                        <Mail className="w-4 h-4" />
+                                    </span>
                                     <div className="text-xs sm:text-sm">
                                         <p className="font-bold text-text-primary">Questions before you buy?</p>
                                         <p className="text-text-muted mt-0.5">
@@ -648,14 +664,14 @@ export default function ShopProductDetailPage() {
                         )}
 
                         {/* Trust Badges */}
-                        <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-[#E5E4E1]">
+                        <div className="grid grid-cols-3 gap-2 sm:gap-3">
                             {[
-                                { icon: <Truck className="w-4 h-4 sm:w-5 sm:h-5" />, label: 'US Warehouse', desc: `Free over $${freeThreshold}` },
-                                { icon: <Shield className="w-4 h-4 sm:w-5 sm:h-5" />, label: 'PayPal Protected', desc: 'Secure Checkout' },
-                                { icon: <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />, label: `${returnDays}-Day Returns`, desc: 'Hassle-free' },
+                                { icon: <Truck className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />, label: 'US Warehouse', desc: `Free over $${freeThreshold}` },
+                                { icon: <Shield className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />, label: 'PayPal Protected', desc: 'Secure Checkout' },
+                                { icon: <RotateCcw className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />, label: `${returnDays}-Day Returns`, desc: 'Hassle-free' },
                             ].map((item, i) => (
-                                <div key={i} className="text-center p-2 rounded-xl bg-surface-bg/60">
-                                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-full flex items-center justify-center mx-auto mb-1.5 text-primary-600 shadow-2xs border border-gray-100">
+                                <div key={i} className="text-center p-2.5 sm:p-3 rounded-2xl bg-[#FAF9F6] border border-black/[0.05]">
+                                    <div className="w-8 h-8 sm:w-9 sm:h-9 bg-white rounded-full flex items-center justify-center mx-auto mb-1.5 text-primary-700 border border-black/[0.05]">
                                         {item.icon}
                                     </div>
                                     <p className="text-[10px] sm:text-xs font-bold text-text-primary leading-tight">{item.label}</p>
@@ -666,26 +682,72 @@ export default function ShopProductDetailPage() {
                     </div>
                 </div>
 
-                {/* Product Description Section (With Strict Mobile Responsive Reset) */}
+                {/* Product Description Section */}
                 {product.description && (
-                    <div className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-[#E5E4E1]">
-                        <h2 className="text-xl sm:text-2xl font-black text-text-primary mb-4 sm:mb-6">
-                            Product Specifications &amp; Overview
+                    <div className="mt-12 sm:mt-20 pt-10 sm:pt-14 border-t border-black/[0.07]">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-700/80 mb-2">Details</p>
+                        <h2 className="text-2xl sm:text-[32px] font-extrabold tracking-tight text-text-primary mb-6 sm:mb-8">
+                            What&apos;s inside &amp; how to use it
                         </h2>
-                        <div
-                            className="prose prose-sm sm:prose-base max-w-none text-text-secondary overflow-hidden break-words [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-2xl [&_img]:my-4 [&_img]:mx-auto [&_table]:w-full [&_table]:overflow-x-auto [&_table]:block [&_p]:leading-relaxed [&_p]:mb-3"
-                            dangerouslySetInnerHTML={{ __html: product.description }}
-                        />
+                        <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-8 lg:gap-14 items-start">
+                            <div
+                                className="prose prose-sm sm:prose-base max-w-none text-text-secondary overflow-hidden break-words [&_img]:max-w-full [&_img]:h-auto [&_img]:rounded-2xl [&_img]:my-4 [&_img]:mx-auto [&_h2]:text-lg [&_h2]:sm:text-xl [&_h2]:font-extrabold [&_h2]:text-text-primary [&_h2]:tracking-tight [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:font-bold [&_h3]:text-text-primary [&_h3]:mt-6 [&_h3]:mb-2 [&_ul]:my-3 [&_ul]:pl-5 [&_li]:my-1.5 [&_li]:marker:text-primary-500 [&_strong]:text-text-primary [&_table]:w-full [&_table]:overflow-x-auto [&_table]:block [&_p]:leading-relaxed [&_p]:mb-3.5"
+                                dangerouslySetInnerHTML={{ __html: product.description }}
+                            />
+                            <aside className="rounded-[26px] bg-[#FAF9F6] border border-black/[0.05] p-5 sm:p-6 lg:sticky lg:top-28">
+                                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-700/80 mb-4">At a glance</p>
+                                <dl className="space-y-3 text-sm">
+                                    {product.category && (
+                                        <div className="flex items-start justify-between gap-4">
+                                            <dt className="text-text-muted">Category</dt>
+                                            <dd className="font-semibold text-text-primary text-right">{product.category}</dd>
+                                        </div>
+                                    )}
+                                    {product.sku && (
+                                        <div className="flex items-start justify-between gap-4">
+                                            <dt className="text-text-muted">SKU</dt>
+                                            <dd className="font-mono text-xs font-semibold text-text-primary text-right break-all">{product.sku}</dd>
+                                        </div>
+                                    )}
+                                    <div className="flex items-start justify-between gap-4">
+                                        <dt className="text-text-muted">Ships from</dt>
+                                        <dd className="font-semibold text-text-primary text-right">{product.shippingOrigin || 'US warehouse'}</dd>
+                                    </div>
+                                    <div className="flex items-start justify-between gap-4">
+                                        <dt className="text-text-muted">Delivery time</dt>
+                                        <dd className="font-semibold text-text-primary text-right">{product.shippingTime || '3–7 business days'}</dd>
+                                    </div>
+                                    <div className="flex items-start justify-between gap-4">
+                                        <dt className="text-text-muted">Returns</dt>
+                                        <dd className="font-semibold text-text-primary text-right">{returnDays} days</dd>
+                                    </div>
+                                </dl>
+                                <Link
+                                    href={categoryHref}
+                                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary-700 hover:gap-2.5 transition-all"
+                                >
+                                    More in {product.category || 'the shop'} <ChevronRight className="w-4 h-4" />
+                                </Link>
+                            </aside>
+                        </div>
                     </div>
                 )}
 
                 {/* Related Products Grid */}
                 {relatedProducts.length > 0 && (
-                    <div className="mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-[#E5E4E1]">
-                        <h2 className="text-xl sm:text-2xl font-black text-text-primary mb-6 sm:mb-8">
-                            {isDiscontinued ? 'In-Stock Alternatives' : 'You May Also Like'}
-                        </h2>
-                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                    <div className="mt-12 sm:mt-20 pt-10 sm:pt-14 border-t border-black/[0.07]">
+                        <div className="flex items-end justify-between gap-4 mb-6 sm:mb-8">
+                            <div>
+                                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-700/80 mb-2">Keep the routine going</p>
+                                <h2 className="text-2xl sm:text-[32px] font-extrabold tracking-tight text-text-primary">
+                                    {isDiscontinued ? 'In-Stock Alternatives' : 'You May Also Like'}
+                                </h2>
+                            </div>
+                            <Link href="/shop" className="hidden sm:inline-flex items-center gap-1.5 text-sm font-bold text-text-primary hover:text-primary-700 transition-colors shrink-0">
+                                Shop all <ChevronRight className="w-4 h-4" />
+                            </Link>
+                        </div>
+                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
                             {relatedProducts.map(p => (
                                 <ShopProductCard key={p.id} product={p} />
                             ))}

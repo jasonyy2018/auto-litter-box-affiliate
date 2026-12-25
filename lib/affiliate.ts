@@ -51,26 +51,17 @@ export function trackAffiliateClick(link: AffiliateLink): void {
  */
 export const affiliateDisclosure = {
   short: 'Disclosure: BrightCycle sells these products directly and may earn a commission from links on this page. Prices and availability may change.',
-  full: `BrightCycle is an independent US-warehouse store for home and appliance care essentials — cleaning and descaling tablets for garbage disposals, washing machines and coffee machines — plus hand-picked cat litter boxes and enclosures. Products are shipped from US warehouses, with free standard shipping on qualifying orders.`,
+  full: `BrightCycle is an independent US-warehouse store for home and appliance care essentials — cleaning tablets and descalers for garbage disposals, washing machines, dishwashers, coffee and espresso machines, kettles and ice makers, plus home cleaning supplies and hand-picked cat litter boxes and enclosures. Products are shipped from US warehouses, with free standard shipping on qualifying orders.`,
   ftc: `BrightCycle provides curated home and appliance care essentials. Orders are processed securely through PayPal, and returns are covered by our 30-day return policy.`,
 };
 
 /**
- * Product Direct Store links mapping
+ * Legacy product-slug → store links. Review-era products are retired; all
+ * unknown or retired slugs resolve to the shop index.
  */
 export const productAffiliateLinks: Record<string, {
   direct?: string;
-}> = {
-  'nebula-pro-self-cleaning-litter-box': {
-    direct: '/shop',
-  },
-  'aura-max-odor-control-litter-box': {
-    direct: '/shop',
-  },
-  'orbit-smart-litter-box': {
-    direct: '/shop',
-  },
-};
+}> = {};
 
 /**
  * Get direct store link for a product

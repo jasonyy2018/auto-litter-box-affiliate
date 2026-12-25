@@ -33,7 +33,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
          <section className="bg-white py-20 px-6 lg:px-[200px] border-b border-[#E5E4E1] animate-fade-in relative z-10">
             <div className="max-w-[1040px] mx-auto text-center flex flex-col items-center gap-8">
                <div className="inline-flex items-center px-4 py-2 bg-surface-bg rounded-full text-text-muted">
-                  <span className="text-[14px] font-bold uppercase tracking-wider">Guides &amp; Notes</span>
+                  <span className="text-[14px] font-bold uppercase tracking-wider">Notes</span>
                </div>
 
                <h1 className="text-[52px] font-bold text-text-primary leading-[1.1] tracking-tight">
@@ -59,14 +59,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                      <span className="text-text-primary">{post.date}</span>
                   </div>
                </div>
-
-               <div className="w-full relative aspect-21/9 rounded-[48px] overflow-hidden shadow-2xl border-x-12 border-t-12 border-b-24 border-surface-bg mt-4">
-                  <img
-                     src="https://images.unsplash.com/photo-1762500824773-c171c77c29c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3Njk5MzE5MTZ8&ixlib=rb-4.1.0&q=80&w=1200"
-                     className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-1000"
-                     alt="Automatic litter box value analysis"
-                  />
-               </div>
             </div>
          </section>
 
@@ -79,16 +71,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                )}
             </div>
 
-            <section className="mt-32 py-20 bg-primary-600 rounded-[64px] text-center text-white px-8 shadow-2xl relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none" />
-               <h2 className="text-3xl md:text-[44px] font-bold mb-8 relative z-10">Ready to Make the Switch?</h2>
-               <p className="text-[#C8F0D8] text-xl mb-12 font-medium max-w-xl mx-auto leading-relaxed relative z-10">Compare our current lineup, specs and prices side by side.</p>
-               <div className="flex flex-wrap justify-center gap-6 relative z-10">
-                  <Link href="/best" className="px-12 py-5 bg-white text-primary-600 font-bold rounded-2xl shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
-                     See 2026 Top Picks
+            <section className="mt-32 py-20 bg-[#0E1B14] rounded-[48px] text-center text-white px-8 relative overflow-hidden">
+               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-300 mb-4 relative z-10">US-warehouse stock</p>
+               <h2 className="text-3xl md:text-[44px] font-extrabold tracking-tight mb-6 relative z-10">Shop the essentials</h2>
+               <p className="text-white/70 text-lg mb-10 font-medium max-w-xl mx-auto leading-relaxed relative z-10">Cleaning tablets, descalers and home care supplies — in stock in the US, shipped fast.</p>
+               <div className="flex flex-wrap justify-center gap-4 relative z-10">
+                  <Link href="/shop" className="px-10 py-4 bg-primary-500 hover:bg-primary-400 text-white font-bold rounded-full shadow-xl transition-all hover:-translate-y-0.5">
+                     Browse the Shop
                   </Link>
-                  <Link href="/guides" className="px-12 py-5 bg-[#2D6A44] text-white font-bold rounded-2xl transition-all border border-[#C8F0D8] hover:bg-[#255a3a]">
-                     Read Buying Guide
+                  <Link href="/deals" className="px-10 py-4 bg-white/10 hover:bg-white/15 text-white font-bold rounded-full transition-all border border-white/20">
+                     See Deals &amp; Coupons
                   </Link>
                </div>
             </section>

@@ -116,7 +116,7 @@ export default function AffiliateDashboard() {
     };
 
     const handlePinIt = (link: any) => {
-        const caption = `${link.name} ($${link.price.toFixed(2)}) — automatic self-cleaning cat litter box with odor control. US warehouse shipping, free on orders over $50. #cats #catlitterbox #petcare #catmom #catlovers`;
+        const caption = `${link.name} ($${link.price.toFixed(2)}) — practical home & appliance care. US warehouse shipping, free on orders over $50. #homecare #appliancecare #cleaningtips #cleaningroutine`;
         const pinUrl = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(link.referralUrl)}&media=${encodeURIComponent(link.image)}&description=${encodeURIComponent(caption)}`;
         window.open(
             pinUrl,

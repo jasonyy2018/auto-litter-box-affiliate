@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 
 export const siteConfig = {
   name: 'BrightCycle',
-  description: 'Shop home and appliance care essentials — cleaning and descaling tablets for garbage disposals, washing machines and coffee machines — plus independent reviews and hand-picked US-warehouse cat litter boxes. Free US shipping over $50.',
+  description: 'Shop home and appliance care essentials — cleaning tablets and descalers for garbage disposals, washing machines, dishwashers, coffee machines, kettles and ice makers — plus home cleaning supplies and US-warehouse cat litter boxes. Free US shipping over $50.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://alit.togomol.com',
   ogImage: '/images/og-image.jpg',
   author: 'BrightCycle Team',
@@ -10,11 +10,15 @@ export const siteConfig = {
   keywords: [
     'garbage disposal cleaner tablets',
     'washing machine cleaning tablets',
+    'dishwasher cleaner tablets',
     'coffee machine cleaning tablets',
+    'espresso machine cleaning tablets',
+    'kettle descaler',
+    'ice maker cleaner',
     'appliance care',
     'descaling tablets',
-    'automatic litter box',
-    'self-cleaning litter box',
+    'spin mop replacement heads',
+    'tile and grout cleaner',
     'cat litter box enclosure',
   ],
 };
@@ -120,7 +124,7 @@ export function generateProductSchema(product: {
       price: product.price,
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
-      url: product.url || `${siteConfig.url}/reviews/${product.sku}`,
+      url: product.url || `${siteConfig.url}/shop`,
       seller: {
         '@type': 'Organization',
         name: siteConfig.name,

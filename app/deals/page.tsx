@@ -1,206 +1,162 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Percent, Tag, ArrowRight, Clock } from 'lucide-react';
-import { getAllProducts, Product } from '@/lib/products';
+import { Percent, Tag, ArrowRight, Clock, Truck, ShieldCheck, Layers } from 'lucide-react';
+import { getVisibleProducts } from '@/lib/shopProducts';
 import { generateMetadata as generateSeoMetadata } from '@/lib/seo';
-import { affiliateDisclosure } from '@/lib/affiliate';
 import { getPublicSettings } from '@/lib/settings';
-import BuyButton from '@/components/BuyButton';
+import ShopProductCard from '@/components/ShopProductCard';
 import NewsletterForm from '@/components/NewsletterForm';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = generateSeoMetadata({
   title: 'Current Deals & Coupon Codes',
-  description: 'Active coupon codes, multi-pack savings and free US shipping offers at BrightCycle — plus current prices on our US-warehouse store and top picks.',
+  description: 'Active coupon codes, multi-pack savings and free US shipping offers at BrightCycle — plus current prices on every in-stock US-warehouse product.',
   path: '/deals',
 });
 
-function ProductDealCard({ product }: { product: Product }) {
-  const hasDiscount = !!product.originalPrice && product.originalPrice > product.price;
-  const save = hasDiscount ? product.originalPrice! - product.price : 0;
-  const pct = hasDiscount ? Math.round((save / product.originalPrice!) * 100) : 0;
-
-  return (
-    <div className="bg-white p-6 rounded-3xl border border-[#E5E4E1] shadow-sm">
-      <div className="md:flex gap-6">
-        <div className="md:w-1/4 flex-shrink-0">
-          <Link href={`/reviews/${product.slug}`}>
-            <Image
-              src={product.image}
-              alt={product.name}
-              width={160}
-              height={160}
-              className="w-full h-40 object-contain bg-white rounded-lg"
-            />
-          </Link>
-        </div>
-
-        <div className="md:w-3/4 mt-4 md:mt-0">
-          <div className="flex flex-wrap items-center gap-3 mb-2">
-            {hasDiscount ? (
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-green-600 text-white">
-                Save ${save.toFixed(2)} ({pct}%)
-              </span>
-            ) : (
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-slate-100 text-slate-700">
-                Standard price
-              </span>
-            )}
-            {product.badge && (
-              <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-700">
-                {product.badge}
-              </span>
-            )}
-          </div>
-
-          <Link href={`/reviews/${product.slug}`}>
-            <h3 className="text-xl font-bold text-gray-900 hover:text-primary-600 transition-colors">
-              {product.name}
-            </h3>
-          </Link>
-
-          <p className="text-gray-600 mt-2 text-sm">{product.tagline}</p>
-
-          <div className="flex items-baseline gap-3 mt-3">
-            <span className="text-2xl font-extrabold text-primary-600">${product.price.toFixed(2)}</span>
-            {hasDiscount && (
-              <span className="text-base text-gray-400 line-through">${product.originalPrice!.toFixed(2)}</span>
-            )}
-          </div>
-
-          <div className="mt-4 flex flex-col sm:flex-row gap-3">
-            <BuyButton
-              productSlug={product.slug}
-              productName={product.name}
-              price={product.price}
-              image={product.image}
-              label={`Add to Cart — $${product.price.toFixed(2)}`}
-              size="md"
-            />
-            <Link
-              href={`/reviews/${product.slug}`}
-              className="inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-base font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors"
-            >
-              Read Review
-            </Link>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default async function DealsPage() {
-  const products = getAllProducts();
-  const settings = await getPublicSettings();
+  const [products, settings] = await Promise.all([getVisibleProducts(), getPublicSettings()]);
   const freeShipping = settings.shipping.freeShippingThreshold;
   const coupons = settings.marketing.coupons.filter((c) => c.isActive);
 
   return (
-    <div className="bg-[#F5F4F1] min-h-screen">
+    <div className="bg-[#FAF9F6] min-h-screen font-sans">
       {/* Hero */}
-      <section className="bg-white py-12 md:py-16 border-b border-[#E5E4E1]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-green-100 text-green-700 font-medium mb-4">
-            <Percent className="w-5 h-5 mr-2" />
-            Current Prices
+      <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#F4F3EE] border-b border-black/[0.05] py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div aria-hidden className="pointer-events-none absolute -top-24 right-0 w-[420px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(61,138,90,0.14),transparent)]" />
+        <div className="relative max-w-3xl mx-auto text-center">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-50 text-primary-800 border border-primary-100 text-[11px] font-bold uppercase tracking-[0.14em] mb-4">
+            <Percent className="w-3.5 h-3.5" />
+            Current offers
           </div>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
-            Current Deals &amp; Coupon Codes
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-text-primary tracking-tight mb-4">
+            Deals &amp; coupon codes
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Active coupon codes, multi-pack savings and free US shipping over ${freeShipping} — plus current pricing on our top picks. Enter one code at checkout; the best code for your cart is suggested automatically.
+          <p className="text-sm sm:text-base text-text-secondary leading-relaxed max-w-xl mx-auto">
+            Active coupon codes, multi-pack savings and free US shipping over ${freeShipping} — plus current pricing on
+            every in-stock product. Enter one code at checkout; the best code for your cart is suggested automatically.
           </p>
-        </div>
-      </section>
-
-      {/* Affiliate Disclosure */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="affiliate-disclosure text-sm text-gray-600 bg-white border border-[#E5E4E1] rounded-xl p-4">
-          {affiliateDisclosure.short}
-        </div>
-      </div>
-
-      {/* Current Deals */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-extrabold text-gray-900 mb-6">Current Prices</h2>
-          <div className="space-y-6">
-            {products.map((product) => (
-              <ProductDealCard key={product.id} product={product} />
-            ))}
-          </div>
         </div>
       </section>
 
       {/* Active coupons from admin settings */}
       {coupons.length > 0 && (
-        <section className="pb-12">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-extrabold text-gray-900 mb-6">Active Coupon Codes</h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <section className="py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex items-end justify-between gap-4 mb-6">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-2">Coupon codes</p>
+                <h2 className="text-xl sm:text-3xl font-extrabold text-text-primary tracking-tight">Active codes</h2>
+              </div>
+              <p className="hidden sm:block text-xs text-text-muted font-medium">One code per order · entered at checkout</p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {coupons.map((coupon) => (
-                <div key={coupon.code} className="bg-white rounded-2xl border border-[#E5E4E1] p-5 flex items-start gap-3">
-                  <Tag className="w-5 h-5 text-primary-600 mt-0.5 shrink-0" />
-                  <div>
-                    <p className="font-mono font-extrabold text-lg text-primary-700">{coupon.code}</p>
-                    <p className="text-sm text-gray-600 mt-0.5">
+                <div key={coupon.code} className="bg-white rounded-[24px] border border-dashed border-primary-300/80 p-5 sm:p-6 flex items-start gap-4 shadow-[0_1px_2px_rgba(16,24,20,0.03)]">
+                  <div className="w-11 h-11 rounded-2xl bg-primary-50 text-primary-700 border border-primary-100 flex items-center justify-center shrink-0">
+                    <Tag className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-mono font-extrabold text-lg text-primary-700 tracking-wide">{coupon.code}</p>
+                    <p className="text-sm font-semibold text-text-primary mt-0.5">
                       {coupon.type === 'percentage'
                         ? `${Math.round(coupon.value * 100)}% off`
                         : `$${coupon.value.toFixed(2)} off`}
                       {coupon.minSubtotal ? ` orders of $${coupon.minSubtotal}+` : ''}
                     </p>
-                    {coupon.description && <p className="text-xs text-gray-500 mt-1">{coupon.description}</p>}
+                    {coupon.description && <p className="text-xs text-text-secondary mt-1 leading-relaxed">{coupon.description}</p>}
                     {coupon.expiryDate && (
-                      <p className="text-xs text-gray-500 mt-1 flex items-center gap-1">
-                        <Clock className="w-3 h-3" /> Expires {new Date(coupon.expiryDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                      <p className="text-[11px] text-text-muted mt-2 flex items-center gap-1">
+                        <Clock className="w-3 h-3" /> Expires {new Date(coupon.expiryDate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}
                       </p>
                     )}
                   </div>
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-500 mt-3">Enter a code in the coupon field at checkout. One code per order.</p>
           </div>
         </section>
       )}
 
+      {/* Current prices — live shop catalog */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-white border-y border-black/[0.05]">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-2">Current prices</p>
+              <h2 className="text-xl sm:text-3xl font-extrabold text-text-primary tracking-tight">Every in-stock product</h2>
+            </div>
+            <Link href="/shop" className="inline-flex items-center gap-1.5 text-sm font-bold text-primary-700 hover:text-primary-800">
+              Browse the shop
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          {products.length > 0 ? (
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
+              {products.map((product) => (
+                <ShopProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-text-secondary">No products are listed right now — check back soon.</p>
+          )}
+        </div>
+      </section>
+
       {/* Ways to save */}
-      <section className="py-12 bg-white border-y border-[#E5E4E1]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-extrabold text-gray-900 mb-8 text-center">Ways to Save</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="card p-6 bg-[#F5F4F1] rounded-2xl">
-              <h3 className="font-bold text-gray-900 mb-2">Free shipping over ${freeShipping}</h3>
-              <p className="text-gray-600 text-sm">
-                Orders of ${freeShipping} or more ship free within the contiguous US. Pairs of waste bags, liners, or filters are an easy way to reach the threshold.
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-8">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-2">Ways to save</p>
+            <h2 className="text-xl sm:text-3xl font-extrabold text-text-primary tracking-tight">Three simple ways to pay less</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="p-6 bg-white rounded-[24px] border border-black/[0.06]">
+              <div className="w-10 h-10 rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center mb-4">
+                <Truck className="w-5 h-5" />
+              </div>
+              <h3 className="font-extrabold text-text-primary mb-1.5">Free shipping over ${freeShipping}</h3>
+              <p className="text-text-secondary text-[13px] leading-relaxed">
+                Orders of ${freeShipping} or more ship free within the contiguous US. A two- or three-pack is an easy way to reach the threshold.
               </p>
-              <Link href="/shop" className="inline-flex items-center gap-1 text-sm font-bold text-primary-600 mt-3">
-                Browse supplies <ArrowRight className="w-4 h-4" />
+              <Link href="/shop" className="inline-flex items-center gap-1 text-sm font-bold text-primary-700 mt-4">
+                Browse the shop <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <div className="card p-6 bg-[#F5F4F1] rounded-2xl">
-              <h3 className="font-bold text-gray-900 mb-2">Consumables cost less in multipacks</h3>
-              <p className="text-gray-600 text-sm">
-                Liners, carbon filters, and deodorizer refills are cheaper per unit in larger packs, and they are the items you will reorder most often.
+            <div className="p-6 bg-white rounded-[24px] border border-black/[0.06]">
+              <div className="w-10 h-10 rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center mb-4">
+                <Layers className="w-5 h-5" />
+              </div>
+              <h3 className="font-extrabold text-text-primary mb-1.5">Consumables cost less in multipacks</h3>
+              <p className="text-text-secondary text-[13px] leading-relaxed">
+                Cleaning tablets and descalers are the things you reorder most often. Pick 2 or 3 packs on the product page and the matching code is applied automatically at checkout.
               </p>
-              <Link href="/shop" className="inline-flex items-center gap-1 text-sm font-bold text-primary-600 mt-3">
-                Shop consumables <ArrowRight className="w-4 h-4" />
+              <Link href={`/shop?category=${encodeURIComponent('Appliance Care')}`} className="inline-flex items-center gap-1 text-sm font-bold text-primary-700 mt-4">
+                Shop appliance care <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <div className="card p-6 bg-[#F5F4F1] rounded-2xl">
-              <h3 className="font-bold text-gray-900 mb-2">Check the coupon field at checkout</h3>
-              <p className="text-gray-600 text-sm">
-                When we run a promotion, the code is listed on this page and in the site announcement bar. No code is ever required for free shipping.
+            <div className="p-6 bg-white rounded-[24px] border border-black/[0.06]">
+              <div className="w-10 h-10 rounded-2xl bg-primary-50 text-primary-700 flex items-center justify-center mb-4">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <h3 className="font-extrabold text-text-primary mb-1.5">Check the coupon field at checkout</h3>
+              <p className="text-text-secondary text-[13px] leading-relaxed">
+                When we run a promotion, the code is listed on this page and in the announcement bar. Free shipping is never gated behind a code.
               </p>
+              <Link href="/faq" className="inline-flex items-center gap-1 text-sm font-bold text-primary-700 mt-4">
+                Read the FAQ <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* Newsletter */}
-      <section className="py-12">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto">
           <NewsletterForm
             variant="inline"
             source="deals"

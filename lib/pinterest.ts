@@ -138,7 +138,17 @@ export class PinterestClient {
 
 // ─── Helper Functions ────────────────────────────────────────────────────
 
-import { Product } from './products';
+/** Minimal product shape needed to build a pin (works with shop catalog items). */
+export interface PinProduct {
+    slug: string;
+    name: string;
+    description: string;
+    price: number;
+    originalPrice?: number;
+    image: string;
+    badge?: string;
+    tagline?: string;
+}
 
 interface BlogPostMeta {
     slug: string;
@@ -150,12 +160,13 @@ interface BlogPostMeta {
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://alit.togomol.com';
 
 /**
- * Generate pin data from a product
+ * Generate pin data from a shop product
  */
-export function productToPin(product: Product, boardId: string): CreatePinParams {
-    const hashtags = '#AutomaticLitterBox #CatCare #SmartHome #CatLovers #PetTech';
+export function productToPin(product: PinProduct, boardId: string): CreatePinParams {
+    const hashtags = '#HomeCare #ApplianceCare #CleaningTips #CleaningRoutine #HomeHacks';
+    const tagline = product.tagline || product.badge || 'Home & appliance care';
     const description = [
-        `${product.badge ? `${product.badge} | ` : ''}${product.tagline}`,
+        `${product.badge ? `${product.badge} | ` : ''}${tagline}`,
         '',
         product.description.slice(0, 300),
         '',
@@ -165,12 +176,12 @@ export function productToPin(product: Product, boardId: string): CreatePinParams
     ].join('\n');
 
     return {
-        title: `${product.name} - ${product.tagline}`,
+        title: `${product.name} - ${tagline}`,
         description,
-        link: `${SITE_URL}/reviews/${product.slug}`,
+        link: `${SITE_URL}/shop/${product.slug}`,
         imageUrl: product.image,
         boardId,
-        altText: `${product.name} automatic litter box`,
+        altText: `${product.name} — ${tagline}`,
     };
 }
 
@@ -178,7 +189,7 @@ export function productToPin(product: Product, boardId: string): CreatePinParams
  * Generate pin data from a blog post
  */
 export function blogPostToPin(post: BlogPostMeta, boardId: string): CreatePinParams {
-    const hashtags = '#CatCare #AutomaticLitterBox #PetOwner #CatTips';
+    const hashtags = '#HomeCare #ApplianceCare #CleaningTips #HomeMaintenance';
     const description = [
         post.description,
         '',

@@ -87,14 +87,12 @@ export default async function ReviewPage({ params }: { params: Promise<{ slug: s
       <section className="bg-white py-10 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-20 border-b border-[#E5E4E1] animate-fade-in relative z-10">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
           <div className="flex-1 w-full">
-            <Link href="/best" className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#9C9B99] hover:text-[#3D8A5A] transition-colors mb-4 sm:mb-6">
+            <div className="mb-4 sm:mb-6">
               <Breadcrumb items={[
                 { label: 'Home', href: '/' },
                 { label: 'Top Picks', href: '/best' },
               ]} />
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              back to top picks
-            </Link>
+            </div>
 
             <div className="inline-flex items-center px-3 py-1 bg-[#C8F0D8] rounded-full mb-4 sm:mb-6">
               <span className="text-[11px] sm:text-xs font-bold text-[#3D8A5A] uppercase tracking-widest">{product.badge || 'Review'}</span>

@@ -4,7 +4,7 @@ import { searchProducts } from '@/lib/cjApi';
 export async function GET(request: NextRequest) {
     try {
         const { searchParams } = new URL(request.url);
-        const keyword = searchParams.get('keyword') || 'cat litter box';
+        const keyword = searchParams.get('keyword') || 'cleaning tablets';
         const page = parseInt(searchParams.get('page') || '1');
         const size = parseInt(searchParams.get('size') || '20');
         const categoryId = searchParams.get('categoryId') || undefined;

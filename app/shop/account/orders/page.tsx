@@ -67,7 +67,7 @@ export default function CustomerOrdersPage() {
                             <ShoppingBag className="w-8 h-8 text-primary-600" />
                             My Order History
                         </h1>
-                        <p className="text-text-secondary text-sm mt-1">Track your smart litter box purchases and real-time shipping progress.</p>
+                        <p className="text-text-secondary text-sm mt-1">Track your orders and shipping progress in one place.</p>
                     </div>
                     <Link href="/shop" className="px-6 py-3 bg-white hover:bg-surface-bg border border-[#E5E4E1] text-text-secondary font-bold text-sm rounded-xl transition-all shadow-sm">
                         Continue Shopping
@@ -81,7 +81,7 @@ export default function CustomerOrdersPage() {
                         </div>
                         <div className="space-y-2">
                             <h3 className="text-xl font-bold text-text-primary">No orders placed yet</h3>
-                            <p className="text-text-secondary text-sm max-w-sm mx-auto">When you purchase self-cleaning litter boxes or filters, they will appear here with live tracking maps.</p>
+                            <p className="text-text-secondary text-sm max-w-sm mx-auto">When you place an order, it will appear here with its status and tracking details.</p>
                         </div>
                         <Link href="/shop" className="inline-block px-8 py-3.5 bg-primary-600 hover:bg-[#2D6A44] text-white font-bold rounded-xl transition-all shadow-lg">
                             Go to Shop

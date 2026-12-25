@@ -1,22 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PinterestClient, productToPin, blogPostToPin, getDefaultBoardId } from '@/lib/pinterest';
-import { getProductBySlug } from '@/lib/products';
-
-// Blog post metadata (simplified - no React content needed for pin generation)
-const blogPostsMeta: Record<string, { slug: string; title: string; description: string; image?: string }> = {
-    'is-automatic-litter-box-worth-it': {
-        slug: 'is-automatic-litter-box-worth-it',
-        title: 'Is an Automatic Litter Box Worth It? Honest Review',
-        description: 'We break down the real costs, convenience gains, and potential drawbacks of automatic litter boxes.',
-        image: 'https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=800',
-    },
-    'how-to-transition-cat': {
-        slug: 'how-to-transition-cat',
-        title: 'How to Transition Your Cat to an Automatic Litter Box',
-        description: 'Step-by-step guide to help your cat transition smoothly to an automatic litter box. Tips from cat behaviorists and real cat owners.',
-        image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=800',
-    },
-};
+import { PinterestClient, productToPin, blogPostToPin, getDefaultBoardId, type PinProduct } from '@/lib/pinterest';
+import { getShopProductBySlug } from '@/lib/shopProducts';
+import { getUnifiedBlogBySlug } from '@/lib/blogDb';
+import { stripHtmlTags } from '@/lib/cjSanitizer';
+import { isRetiredBlogSlug } from '@/lib/retiredRoutes';
 
 export async function POST(request: NextRequest) {
     try {
@@ -50,17 +37,35 @@ export async function POST(request: NextRequest) {
         let pinParams;
 
         if (type === 'product') {
-            const product = getProductBySlug(id);
-            if (!product) {
+            const product = await getShopProductBySlug(id);
+            if (!product || product.cjStatus === 'discontinued') {
                 return NextResponse.json({ error: `Product not found: ${id}` }, { status: 404 });
             }
-            pinParams = productToPin(product, targetBoardId);
+            const pinProduct: PinProduct = {
+                slug: product.slug,
+                name: product.name,
+                description: stripHtmlTags(product.shortDescription || product.description || ''),
+                price: product.price,
+                originalPrice: product.originalPrice,
+                image: product.images[0] || '',
+                badge: product.featured ? 'Staff pick' : undefined,
+            };
+            pinParams = productToPin(pinProduct, targetBoardId);
         } else if (type === 'blog') {
-            const post = blogPostsMeta[id];
+            if (isRetiredBlogSlug(id)) {
+                return NextResponse.json({ error: `Blog post not found: ${id}` }, { status: 404 });
+            }
+            let post: Awaited<ReturnType<typeof getUnifiedBlogBySlug>> = null;
+            try {
+                post = await getUnifiedBlogBySlug(id);
+            } catch { /* ignore */ }
             if (!post) {
                 return NextResponse.json({ error: `Blog post not found: ${id}` }, { status: 404 });
             }
-            pinParams = blogPostToPin(post, targetBoardId);
+            pinParams = blogPostToPin(
+                { slug: post.slug, title: post.title, description: post.description },
+                targetBoardId
+            );
         } else {
             return NextResponse.json({ error: 'Invalid type. Use "product" or "blog".' }, { status: 400 });
         }

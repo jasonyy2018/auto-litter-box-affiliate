@@ -55,15 +55,16 @@ export default async function AboutPage() {
             <section>
                 <h2>What we do</h2>
                 <p>
-                    {storeName} is an independent online store. Our core line today is cleaning and descaling tablets for
-                    garbage disposals, washing machines and coffee machines — practical consumables that help the machines
-                    you already own run cleaner and last longer. Alongside that we carry a small selection of US-stocked
-                    cat litter boxes and enclosures.
+                    {storeName} is an independent online store. Our core line is appliance care: cleaning tablets and
+                    descalers for garbage disposals, washing machines, dishwashers, coffee and espresso machines, kettles
+                    and ice makers — practical consumables that help the machines you already own run cleaner and last
+                    longer. We also carry a focused Home Cleaning range (spin mop refills and tile &amp; grout cleaner)
+                    and a small, hand-picked selection of US-stocked cat litter boxes and enclosures.
                 </p>
                 <p>
-                    We also publish independent reviews and buying guides for self-cleaning litter boxes. Reviews are
-                    separate from the shop: products are included in a guide because of their specs and features, never
-                    because of how much they cost.
+                    We keep the catalog deliberately small. Every item is something we can stock in a US warehouse, ship
+                    quickly, and restock reliably — rather than a long list of listings that are out of stock when you
+                    click through.
                 </p>
             </section>
 
@@ -88,9 +89,9 @@ export default async function AboutPage() {
             <section>
                 <h2>What we don&apos;t do</h2>
                 <ul>
-                    <li>We don&apos;t publish invented star ratings or review counts. Until real customers leave reviews, our pages show specs, facts and our own notes only.</li>
+                    <li>We don&apos;t publish invented star ratings, review counts or third-party review scores. Until real customers leave reviews, our pages show specs, facts and our own notes only.</li>
                     <li>We don&apos;t add surprise fees. Shipping is calculated by your ZIP code at checkout, and orders over ${settings.shipping.freeShippingThreshold} ship free.</li>
-                    <li>We don&apos;t hide our affiliate relationships. Where a page contains partner links, that is disclosed on the page and in the footer.</li>
+                    <li>We don&apos;t list products we can&apos;t ship. If an item sells out at the warehouse, it comes off the store until it is back.</li>
                 </ul>
             </section>
 

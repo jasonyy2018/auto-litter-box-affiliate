@@ -138,7 +138,7 @@ Your goal is to write authoritative, deeply engaging, and conversion-optimized a
 
 Format your entire response as a valid JSON object matching this schema:
 {
-  "title": "Compelling, high-CTR article title (e.g. Is the Litter-Robot 4 Worth It for Multiple Cats? (2026 In-Depth Analysis))",
+  "title": "Compelling, high-CTR article title (e.g. How Often Should You Descale Your Kettle and Coffee Machine?)",
   "slug": "url-friendly-slug",
   "excerpt": "Engaging 2-sentence summary hook",
   "content": "Full markdown formatted article with # H2, ## H3 headings, bold key takeaways, bulleted lists, practical maintenance tips, and natural mentions of the product categories we carry. Min 800 words.",

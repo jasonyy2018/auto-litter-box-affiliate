@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { submitToIndexNow, INDEXNOW_KEY, INDEXNOW_KEY_LOCATION } from '@/lib/indexnow';
 import { siteConfig } from '@/lib/seo';
-import { getAllProducts } from '@/lib/products';
 import { getAllUnifiedBlogs } from '@/lib/blogDb';
 import { getVisibleProducts } from '@/lib/shopProducts';
 
@@ -40,25 +39,24 @@ export async function POST(request: NextRequest) {
         let targetUrls: string[] = [];
 
         if (body.all) {
-            // Collect all main pages, review pages, shop products, and blog posts
+            // Collect all main pages, visible shop products, and published blog posts
             const baseUrl = siteConfig.url;
             const staticUrls = [
                 baseUrl,
-                `${baseUrl}/best`,
-                `${baseUrl}/compare`,
-                `${baseUrl}/deals`,
                 `${baseUrl}/shop`,
-                `${baseUrl}/blog`,
-                `${baseUrl}/guides/how-to-choose`,
-                `${baseUrl}/guides/automatic-vs-traditional`,
+                `${baseUrl}/deals`,
+                `${baseUrl}/about`,
+                `${baseUrl}/faq`,
+                `${baseUrl}/contact`,
+                `${baseUrl}/shipping`,
+                `${baseUrl}/returns`,
             ];
-
-            const reviewUrls = getAllProducts().map(p => `${baseUrl}/reviews/${p.slug}`);
 
             let blogUrls: string[] = [];
             try {
                 const blogs = await getAllUnifiedBlogs();
                 blogUrls = blogs.map(b => `${baseUrl}/blog/${b.slug}`);
+                if (blogUrls.length > 0) blogUrls.unshift(`${baseUrl}/blog`);
             } catch { /* ignore */ }
 
             let shopUrls: string[] = [];
@@ -67,7 +65,7 @@ export async function POST(request: NextRequest) {
                 shopUrls = shopProds.map(p => `${baseUrl}/shop/${p.slug}`);
             } catch { /* ignore */ }
 
-            targetUrls = [...staticUrls, ...reviewUrls, ...blogUrls, ...shopUrls];
+            targetUrls = [...staticUrls, ...blogUrls, ...shopUrls];
         } else if (body.urls && Array.isArray(body.urls) && body.urls.length > 0) {
             targetUrls = body.urls;
         } else if (body.url && typeof body.url === 'string') {

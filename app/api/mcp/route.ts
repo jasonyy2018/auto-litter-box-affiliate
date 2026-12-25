@@ -85,7 +85,7 @@ const TOOLS = [
             properties: {
                 topic: {
                     type: 'string',
-                    description: 'The topic or question for the article (e.g. How to stop cat litter tracking in small apartments)',
+                    description: 'The topic or question for the article (e.g. How often to descale a kettle or coffee machine)',
                 },
                 keywords: {
                     type: 'string',
@@ -108,7 +108,7 @@ const TOOLS = [
             properties: {
                 url: {
                     type: 'string',
-                    description: 'Path or full URL to submit (e.g. /blog/my-new-post or /reviews/nebula-pro-self-cleaning-litter-box)',
+                    description: 'Path or full URL to submit (e.g. /blog/my-new-post or /shop/kettle-descaler-powder-6-packets)',
                 },
             },
             required: ['url'],

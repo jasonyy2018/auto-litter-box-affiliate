@@ -33,7 +33,7 @@ const DEFAULT_CONFIG: AiCustomerServiceConfig = {
     botName: 'Luna — BrightCycle Assistant',
     avatarEmoji: '✨',
     welcomeGreeting: "Hi — I'm Luna, the BrightCycle assistant. Ask me about our products, shipping, or returns.",
-    systemPrompt: `You are Luna, the customer support assistant for BrightCycle (https://alit.togomol.com), an independent US-warehouse store for home and appliance care essentials — cleaning and descaling tablets for garbage disposals, washing machines and coffee machines — plus hand-picked cat litter boxes and enclosures.
+    systemPrompt: `You are Luna, the customer support assistant for BrightCycle (https://alit.togomol.com), an independent US-warehouse store for home and appliance care essentials — cleaning tablets and descalers for garbage disposals, washing machines, dishwashers, coffee machines, espresso machines, kettles and ice makers, home cleaning supplies, plus hand-picked cat litter boxes and enclosures.
 Your job is to help shoppers understand the products we sell, answer shipping and returns questions accurately, and point them to the right product or category.
 
 GROUND RULES:
@@ -44,7 +44,7 @@ GROUND RULES:
 5. Recommend products based on what the shopper tells you about their appliance, household, or budget.`,
     suggestedQuestions: [
         'Which tablets clean a washing machine?',
-        'How do I clean my garbage disposal?',
+        'How do I descale my kettle or coffee machine?',
         'How does shipping work?',
         'Do you have a current coupon?',
         'Which litter box fits multiple cats?',
@@ -211,14 +211,14 @@ ${config.knowledgeBaseNotes || ''}`;
                 : `There are no active coupon codes right now. Check the [Deals page](/deals) for current offers.`;
         } else if (msg.includes('return') || msg.includes('warranty') || msg.includes('trial') || msg.includes('guarantee') || msg.includes('refund')) {
             aiResponseText = `**Returns:**\n\n• You have ${returnDays} days to return an item. Email ${supportEmail} with your order number to start a return.\n• Warranty coverage depends on the model — the product page lists the warranty for each item.`;
-        } else if (msg.includes('maine coon') || msg.includes('large cat') || msg.includes('big cat') || msg.includes('heavy') || msg.includes('fat cat')) {
-            aiResponseText = `**For large cats:**\n\nThe Nebula Pro has the largest entry and highest weight rating of the three models we carry. See the full details on the [Nebula Pro review page](/reviews/nebula-pro-self-cleaning-litter-box).`;
-        } else if (msg.includes('multi') || msg.includes('two cat') || msg.includes('2 cat') || msg.includes('3 cat') || msg.includes('multiple')) {
-            aiResponseText = `**For multi-cat households:**\n\nThe Nebula Pro and Aura Max are the best fits. Both pair a sealed waste drawer with safety sensors and app tracking. Compare specs on the [Compare page](/compare).`;
-        } else if (msg.includes('litter') || msg.includes('tofu') || msg.includes('clay') || msg.includes('pellet')) {
-            aiResponseText = `**Litter compatibility:**\n\n• **Recommended:** fast-clumping bentonite clay or mixed tofu-bentonite litter.\n• **Not recommended:** large non-clumping wood pellets or crystal pearls, which can get stuck in the sifting grid.\n\nCheck your model's manual for the fill line.`;
+        } else if (msg.includes('kettle') || msg.includes('descal') || msg.includes('limescale') || msg.includes('coffee') || msg.includes('espresso') || msg.includes('dishwasher') || msg.includes('ice maker') || msg.includes('washing') || msg.includes('garbage') || msg.includes('disposal') || msg.includes('clean') || msg.includes('tablet')) {
+            aiResponseText = `**Appliance care:**\n\nWe stock US-warehouse tablets and descalers for:\n\n• Garbage disposals and dishwashers\n• Washing machines\n• Coffee and espresso machines\n• Electric kettles\n• Ice makers\n\nBrowse everything on the [Shop page](/shop) — multi-pack bundles earn automatic coupon savings applied at checkout.`;
+        } else if (msg.includes('mop') || msg.includes('grout') || msg.includes('tile') || msg.includes('floor')) {
+            aiResponseText = `**Home cleaning:**\n\nOur Home Cleaning range covers replacement spin mop heads and tile & grout cleaner. See the [Home Cleaning collection](/shop?category=Home%20Cleaning).`;
+        } else if (msg.includes('cat') || msg.includes('litter') || msg.includes('multi') || msg.includes('large')) {
+            aiResponseText = `**Cat litter boxes:**\n\nWe carry hooded litter boxes with mat and scoop, plus a wooden litter box enclosure. See the [Cat Litter Boxes & Enclosures collection](/shop?category=Cat%20Litter%20Boxes%20%26%20Enclosures) for sizes, prices and what's included.`;
         } else {
-            aiResponseText = `Hello — I'm the BrightCycle assistant. I can help with:\n\n• Appliance care (washing machine, coffee machine and garbage disposal tablets)\n• Cat litter boxes and enclosures\n• Shipping and delivery questions\n• Current coupon codes\n• Returns (${returnDays}-day policy)\n\nWhat would you like to know?`;
+            aiResponseText = `Hello — I'm the BrightCycle assistant. I can help with:\n\n• Appliance care (dishwasher, washing machine, garbage disposal, coffee & espresso machines, kettles, ice makers)\n• Home cleaning (mop heads, tile & grout cleaner)\n• Cat litter boxes and enclosures\n• Shipping and delivery questions\n• Current coupon codes\n• Returns (${returnDays}-day policy)\n\nWhat would you like to know?`;
         }
     }
 

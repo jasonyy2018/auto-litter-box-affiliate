@@ -99,7 +99,7 @@ function convertCJProduct(cj: CJProduct, baseMarkup: number, index: number): Sho
 export async function POST(request: NextRequest) {
     try {
         const body = await request.json().catch(() => ({}));
-        const keyword = body.keyword || 'automatic cat litter box';
+        const keyword = body.keyword || 'cleaning tablets';
         const size = Math.min(body.size || 20, 50);
         const markup = body.markup || 2.5;
         const clearExisting = body.clearExisting !== false; // Default: clear existing

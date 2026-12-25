@@ -16,8 +16,8 @@ interface NewsletterFormProps {
 }
 
 const DEFAULTS = {
-    title: 'Cat care tips, straight to your inbox',
-    description: 'Occasional emails with practical litter box tips, new product updates, and active coupon codes. No spam.',
+    title: 'Cleaning shortcuts, straight to your inbox',
+    description: 'Occasional emails with practical appliance-care tips, restock reminders for consumables, and subscriber-only coupon codes. No spam.',
     buttonLabel: 'Subscribe',
     successMessage: 'Thanks — you are on the list.',
     placeholder: 'Enter your email address',

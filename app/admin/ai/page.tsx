@@ -25,7 +25,7 @@ export default function AdminAiStudioPage() {
 
     // Blog Gen State
     const [blogTopic, setBlogTopic] = useState('');
-    const [blogKeywords, setBlogKeywords] = useState('automatic litter box, self cleaning cat litter box');
+    const [blogKeywords, setBlogKeywords] = useState('appliance care, cleaning tablets, descaling, home cleaning');
     const [blogTone, setBlogTone] = useState('Expert, informative, engaging');
     const [blogAutoPublish, setBlogAutoPublish] = useState(true);
     const [blogGenerating, setBlogGenerating] = useState(false);
@@ -424,15 +424,15 @@ export default function AdminAiStudioPage() {
                                     type="text"
                                     value={blogTopic}
                                     onChange={(e) => setBlogTopic(e.target.value)}
-                                    placeholder="e.g. How to stop cat litter tracking in small apartments"
+                                    placeholder="e.g. How often should you descale a kettle or coffee machine?"
                                     className="w-full px-4 py-3.5 bg-surface-bg rounded-xl text-text-primary text-sm focus:outline-none focus:ring-2 focus:ring-primary-600/30 font-medium"
                                 />
                                 <div className="flex flex-wrap items-center gap-2 mt-2">
                                     <span className="text-xs text-text-muted">Prompt Ideas:</span>
                                     {[
-                                        'How to stop cat litter tracking in small apartments',
-                                        'Top 5 automatic litter boxes for Maine Coon large cats',
-                                        'Nebula Pro vs Aura Max head to head comparison',
+                                        'How often should you descale a kettle or coffee machine?',
+                                        'Dishwasher cleaning tablets: how to use them and how often',
+                                        'Garbage disposal cleaner tablets: a simple monthly routine',
                                     ].map(idea => (
                                         <button
                                             key={idea}

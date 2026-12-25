@@ -1,14 +1,24 @@
 'use client';
 
 import React, { Suspense, useState, useEffect } from 'react';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
     Search, LayoutGrid, List, ChevronDown, Package,
-    ChevronLeft, ChevronRight, Truck, Sparkles, SlidersHorizontal
+    ChevronLeft, ChevronRight, Truck, SlidersHorizontal
 } from 'lucide-react';
 import ShopProductCard from '@/components/ShopProductCard';
 import ShopProductListItem from '@/components/ShopProductListItem';
 import type { ShopProduct } from '@/lib/shopProducts';
+
+const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+    'Appliance Care':
+        'Cleaning tablets and descalers for the appliances you use every day — garbage disposals, washing machines, coffee machines, dishwashers, kettles, ice makers and espresso machines.',
+    'Home Cleaning':
+        'Refills and cleaners for floors and surfaces: machine-washable microfiber spin mop heads and a concentrated tile & grout cleaner.',
+    'Cat Litter Boxes & Enclosures':
+        'A small, practical range for cat households — hooded litter boxes with mats and scoops, plus a wooden enclosure that doubles as furniture.',
+};
 
 function ShopPageInner() {
     const router = useRouter();
@@ -26,6 +36,7 @@ function ShopPageInner() {
     const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
     const [totalPages, setTotalPages] = useState(1);
     const [total, setTotal] = useState(0);
+    const [allTotal, setAllTotal] = useState(0);
     const [freeThreshold, setFreeThreshold] = useState(50);
 
     // Keep the selected category in sync with the URL (?category=...) so nav links
@@ -66,6 +77,7 @@ function ShopPageInner() {
                 setCategories(data.data.categories);
                 setTotalPages(data.data.totalPages);
                 setTotal(data.data.total);
+                if (!selectedCategory) setAllTotal(data.data.total);
             }
         } catch (error) {
             console.error('Failed to fetch products:', error);
@@ -97,58 +109,78 @@ function ShopPageInner() {
     const filteredProducts = searchQuery
         ? products.filter(p =>
             p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            p.shortDescription.toLowerCase().includes(searchQuery.toLowerCase())
+            (p.shortDescription || '').toLowerCase().includes(searchQuery.toLowerCase())
         )
         : products;
 
+    const chipClass = (active: boolean) =>
+        `h-10 px-4 sm:px-5 rounded-full text-xs font-bold transition-all shrink-0 cursor-pointer border ${
+            active
+                ? 'bg-[#0E1B14] text-white border-[#0E1B14] shadow-sm'
+                : 'bg-white text-text-secondary border-black/[0.08] hover:border-primary-500/50 hover:text-primary-700'
+        }`;
+
+    const selectClass =
+        'appearance-none h-10 pl-3.5 pr-8 bg-[#F7F6F2] rounded-full text-xs font-bold text-text-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-600/25 border border-transparent hover:border-black/[0.08]';
+
     return (
-        <div className="bg-surface-bg min-h-screen font-sans">
-            {/* Header Hero Banner */}
-            <section className="bg-gradient-to-b from-white to-surface-bg py-10 sm:py-16 px-4 sm:px-6 lg:px-20 border-b border-[#E5E4E1]">
-                <div className="max-w-7xl mx-auto text-center space-y-3 sm:space-y-4">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200/80 rounded-full shadow-2xs">
-                        <Truck className="w-3.5 h-3.5 text-emerald-600" />
-                        <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider">
-                            US Warehouse Stock &amp; Free Shipping Over ${freeThreshold}
-                        </span>
+        <div className="bg-[#FAF9F6] min-h-screen font-sans">
+            {/* Header Banner */}
+            <section className="relative overflow-hidden bg-gradient-to-b from-white to-[#F4F3EE] pt-6 pb-9 sm:pt-8 sm:pb-12 px-4 sm:px-6 lg:px-8 border-b border-black/[0.05]">
+                <div aria-hidden className="pointer-events-none absolute -top-28 right-0 w-[420px] h-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(61,138,90,0.13),transparent)]" />
+                <div className="relative max-w-7xl mx-auto">
+                    <nav className="flex items-center gap-1.5 text-xs text-text-muted mb-6" aria-label="Breadcrumb">
+                        <Link href="/" className="hover:text-primary-700 transition-colors">Home</Link>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                        <span className="text-text-primary font-semibold">Shop</span>
+                    </nav>
+
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                        <div className="max-w-2xl">
+                            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700 mb-2.5">
+                                US warehouse stock
+                            </p>
+                            <h1 className="text-3xl sm:text-5xl font-extrabold text-text-primary tracking-tight leading-[1.05]">
+                                {selectedCategory && CATEGORY_DESCRIPTIONS[selectedCategory] ? selectedCategory : 'Shop all products'}
+                            </h1>
+                            <p className="mt-3.5 text-sm sm:text-base text-text-secondary leading-relaxed">
+                                {CATEGORY_DESCRIPTIONS[selectedCategory] ||
+                                    'Cleaning tablets and descalers for kitchen and laundry appliances, mop refills and surface care, plus a small range of cat litter boxes and enclosures. Every item is in stock in a US warehouse and ready to ship.'}
+                            </p>
+                        </div>
+
+                        <div className="hidden md:flex items-center gap-2 shrink-0">
+                            <span className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-white border border-black/[0.07] text-[11px] font-bold text-text-primary">
+                                <Truck className="w-3.5 h-3.5 text-primary-600" />
+                                Free shipping over ${freeThreshold}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-bold text-emerald-800">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                                {total || allTotal} in stock
+                            </span>
+                        </div>
                     </div>
-
-                    <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-text-primary tracking-tight">
-                        Home &amp; Appliance Care Shop
-                    </h1>
-
-                    <p className="text-xs sm:text-base text-text-secondary max-w-2xl mx-auto font-medium">
-                        Curated appliance-care consumables — cleaning tablets for garbage disposals, washing machines, and coffee machines — plus a small, hand-picked selection of US-warehouse cat litter boxes and enclosures. Free US shipping on orders over ${freeThreshold}.
-                    </p>
                 </div>
             </section>
 
             {/* Catalog Grid & Control Bar Section */}
-            <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-20">
-                <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
+            <section className="py-7 sm:py-10 px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto space-y-5 sm:space-y-6">
                     {/* Category Tabs Pill Bar */}
-                    <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+                    <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
                         <button
                             type="button"
                             onClick={() => handleCategoryChange('')}
-                            className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-extrabold transition-all shrink-0 cursor-pointer ${
-                                selectedCategory === ''
-                                    ? 'bg-primary-600 text-white shadow-sm'
-                                    : 'bg-white text-text-secondary hover:bg-gray-100 border border-[#E5E4E1]'
-                            }`}
+                            className={chipClass(selectedCategory === '')}
                         >
-                            {total ? `All Products (${total})` : 'All Products'}
+                            {allTotal ? `All Products (${allTotal})` : 'All Products'}
                         </button>
                         {categories.map((cat) => (
                             <button
                                 key={cat}
                                 type="button"
                                 onClick={() => handleCategoryChange(cat)}
-                                className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-extrabold transition-all shrink-0 cursor-pointer ${
-                                    selectedCategory === cat
-                                        ? 'bg-primary-600 text-white shadow-sm'
-                                        : 'bg-white text-text-secondary hover:bg-gray-100 border border-[#E5E4E1]'
-                                }`}
+                                className={chipClass(selectedCategory === cat)}
                             >
                                 {cat}
                             </button>
@@ -156,66 +188,65 @@ function ShopPageInner() {
                     </div>
 
                     {/* Filter, Search, View Mode & Per-Page Bar */}
-                    <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-white rounded-2xl p-3 sm:p-4 border border-[#E5E4E1] shadow-2xs">
+                    <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2.5 bg-white rounded-[22px] p-2.5 sm:p-3 border border-black/[0.06] shadow-[0_1px_2px_rgba(16,24,20,0.03)]">
                         {/* Search Input */}
                         <div className="flex-1 min-w-[220px] relative">
-                            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
+                            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                             <input
                                 type="text"
-                                placeholder="Search home & pet products..."
+                                placeholder="Search appliance care, cleaning, litter boxes…"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full pl-10 pr-3 py-2.5 bg-surface-bg rounded-xl text-xs font-medium text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-600/30 transition-all"
+                                className="w-full h-10 pl-11 pr-4 bg-[#F7F6F2] rounded-full text-xs font-medium text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-600/25 transition-all"
                             />
                         </div>
 
                         {/* Controls Toolbar: Sort, Per Page, Grid/List Toggle */}
-                        <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2.5 sm:gap-3">
+                        <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2">
                             {/* Sort Dropdown */}
                             <div className="flex items-center gap-1.5">
-                                <span className="text-xs text-text-muted font-bold hidden sm:inline">Sort:</span>
+                                <SlidersHorizontal className="w-3.5 h-3.5 text-text-muted hidden sm:block" />
                                 <div className="relative">
                                     <select
                                         value={sortBy}
                                         onChange={(e) => handleSortChange(e.target.value)}
-                                        className="appearance-none pl-3 pr-7 py-2 bg-surface-bg rounded-xl text-xs font-bold text-text-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-600/30"
+                                        className={selectClass}
+                                        aria-label="Sort products"
                                     >
-                                        <option value="newest">🔥 Newest</option>
-                                        <option value="price-asc">💰 Price: Low to High</option>
-                                        <option value="price-desc">💎 Price: High to Low</option>
-                                        <option value="name">🔤 Name A-Z</option>
+                                        <option value="newest">Newest</option>
+                                        <option value="price-asc">Price: Low to High</option>
+                                        <option value="price-desc">Price: High to Low</option>
+                                        <option value="name">Name A–Z</option>
                                     </select>
-                                    <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
+                                    <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
                                 </div>
                             </div>
 
                             {/* Page Size Selector (12 / 24 / 48 / 96 / All) */}
-                            <div className="flex items-center gap-1.5">
-                                <span className="text-xs text-text-muted font-bold hidden sm:inline">Show:</span>
-                                <div className="relative">
-                                    <select
-                                        value={pageSize}
-                                        onChange={(e) => handlePageSizeChange(parseInt(e.target.value))}
-                                        className="appearance-none pl-3 pr-7 py-2 bg-surface-bg rounded-xl text-xs font-bold text-text-primary cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-600/30"
-                                    >
-                                        <option value={12}>12 / page</option>
-                                        <option value={24}>24 / page</option>
-                                        <option value={48}>48 / page</option>
-                                        <option value={96}>96 / page</option>
-                                        <option value={300}>All</option>
-                                    </select>
-                                    <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
-                                </div>
+                            <div className="relative hidden sm:block">
+                                <select
+                                    value={pageSize}
+                                    onChange={(e) => handlePageSizeChange(parseInt(e.target.value))}
+                                    className={selectClass}
+                                    aria-label="Products per page"
+                                >
+                                    <option value={12}>12 / page</option>
+                                    <option value={24}>24 / page</option>
+                                    <option value={48}>48 / page</option>
+                                    <option value={96}>96 / page</option>
+                                    <option value={300}>Show all</option>
+                                </select>
+                                <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
                             </div>
 
                             {/* Grid / List View Mode Toggle */}
-                            <div className="flex items-center bg-surface-bg rounded-xl p-1 border border-gray-200/80">
+                            <div className="flex items-center bg-[#F7F6F2] rounded-full p-1 border border-black/[0.06]">
                                 <button
                                     type="button"
                                     onClick={() => setViewMode('grid')}
-                                    className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                                         viewMode === 'grid'
-                                            ? 'bg-white text-primary-700 shadow-2xs'
+                                            ? 'bg-white text-primary-700 shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
                                             : 'text-text-muted hover:text-text-primary'
                                     }`}
                                     title="Grid View"
@@ -226,9 +257,9 @@ function ShopPageInner() {
                                 <button
                                     type="button"
                                     onClick={() => setViewMode('list')}
-                                    className={`p-1.5 rounded-lg transition-all cursor-pointer ${
+                                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                                         viewMode === 'list'
-                                            ? 'bg-white text-primary-700 shadow-2xs'
+                                            ? 'bg-white text-primary-700 shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
                                             : 'text-text-muted hover:text-text-primary'
                                     }`}
                                     title="List View"
@@ -243,24 +274,32 @@ function ShopPageInner() {
                     {/* Products View (Grid or List) */}
                     {loading ? (
                         <div className={viewMode === 'grid'
-                            ? "grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6"
+                            ? "grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5"
                             : "space-y-3 sm:space-y-4"
                         }>
                             {[...Array(pageSize === 300 ? 12 : Math.min(pageSize, 8))].map((_, i) => (
-                                <div key={i} className="bg-white rounded-2xl sm:rounded-3xl border border-[#E5E4E1] overflow-hidden animate-pulse p-4">
-                                    <div className="aspect-square bg-surface-bg rounded-xl mb-3" />
+                                <div key={i} className="bg-white rounded-[22px] sm:rounded-[26px] border border-black/[0.06] overflow-hidden animate-pulse p-4">
+                                    <div className="aspect-square bg-[#F4F3EF] rounded-[18px] mb-3" />
                                     <div className="space-y-2">
-                                        <div className="h-3 bg-surface-bg rounded w-1/3" />
-                                        <div className="h-4 bg-surface-bg rounded w-2/3" />
-                                        <div className="h-4 bg-surface-bg rounded w-1/4" />
+                                        <div className="h-2.5 bg-[#F4F3EF] rounded-full w-1/3" />
+                                        <div className="h-3.5 bg-[#F4F3EF] rounded-full w-2/3" />
+                                        <div className="h-3.5 bg-[#F4F3EF] rounded-full w-1/4" />
                                     </div>
                                 </div>
                             ))}
                         </div>
                     ) : filteredProducts.length > 0 ? (
                         <>
+                            <div className="flex items-center justify-between gap-3 text-xs text-text-muted font-semibold">
+                                <span>
+                                    Showing {filteredProducts.length} of {total} {total === 1 ? 'product' : 'products'}
+                                    {selectedCategory ? ` in ${selectedCategory}` : ''}
+                                    {searchQuery ? ` matching “${searchQuery}”` : ''}
+                                </span>
+                            </div>
+
                             {viewMode === 'grid' ? (
-                                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
+                                <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
                                     {filteredProducts.map(product => (
                                         <ShopProductCard key={product.id} product={product} />
                                     ))}
@@ -275,7 +314,7 @@ function ShopPageInner() {
 
                             {/* Pagination Controls */}
                             {totalPages > 1 && (
-                                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 sm:pt-10 border-t border-[#E5E4E1]">
+                                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 sm:pt-10 border-t border-black/[0.06]">
                                     <p className="text-xs font-semibold text-text-muted order-2 sm:order-1">
                                         Showing {((page - 1) * pageSize) + 1}–{Math.min(page * pageSize, total)} of {total} products
                                     </p>
@@ -287,7 +326,7 @@ function ShopPageInner() {
                                                 window.scrollTo({ top: 400, behavior: 'smooth' });
                                             }}
                                             disabled={page <= 1}
-                                            className="px-3 h-9 sm:h-10 rounded-xl border border-[#E5E4E1] flex items-center justify-center hover:bg-white disabled:opacity-30 transition-all disabled:cursor-not-allowed text-text-primary text-xs font-bold gap-1"
+                                            className="px-3.5 h-9 sm:h-10 rounded-full border border-black/[0.08] flex items-center justify-center hover:bg-white disabled:opacity-30 transition-all disabled:cursor-not-allowed text-text-primary text-xs font-bold gap-1 bg-white"
                                         >
                                             <ChevronLeft className="w-4 h-4" />
                                             <span className="hidden sm:inline">Prev</span>
@@ -305,10 +344,10 @@ function ShopPageInner() {
                                                                 setPage(p);
                                                                 window.scrollTo({ top: 400, behavior: 'smooth' });
                                                             }}
-                                                            className={`min-w-[36px] sm:min-w-[40px] h-9 sm:h-10 rounded-xl font-bold text-xs transition-all ${
+                                                            className={`min-w-[36px] sm:min-w-[40px] h-9 sm:h-10 rounded-full font-bold text-xs transition-all cursor-pointer ${
                                                                 p === page
-                                                                    ? 'bg-primary-600 text-white shadow-md'
-                                                                    : 'border border-[#E5E4E1] bg-white hover:bg-surface-bg text-text-primary'
+                                                                    ? 'bg-primary-600 text-white shadow-sm'
+                                                                    : 'border border-black/[0.08] bg-white hover:bg-[#F7F6F2] text-text-primary'
                                                             }`}
                                                         >
                                                             {p}
@@ -323,7 +362,7 @@ function ShopPageInner() {
                                                 window.scrollTo({ top: 400, behavior: 'smooth' });
                                             }}
                                             disabled={page >= totalPages}
-                                            className="px-3 h-9 sm:h-10 rounded-xl border border-[#E5E4E1] flex items-center justify-center hover:bg-white disabled:opacity-30 transition-all disabled:cursor-not-allowed text-text-primary text-xs font-bold gap-1"
+                                            className="px-3.5 h-9 sm:h-10 rounded-full border border-black/[0.08] flex items-center justify-center hover:bg-white disabled:opacity-30 transition-all disabled:cursor-not-allowed text-text-primary text-xs font-bold gap-1 bg-white"
                                         >
                                             <span className="hidden sm:inline">Next</span>
                                             <ChevronRight className="w-4 h-4" />
@@ -333,21 +372,26 @@ function ShopPageInner() {
                             )}
                         </>
                     ) : (
-                        <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-3xl border border-[#E5E4E1]">
-                            <Package className="w-14 h-14 text-text-muted/40 mb-3" />
+                        <div className="flex flex-col items-center justify-center py-20 px-4 text-center bg-white rounded-[28px] border border-black/[0.06]">
+                            <div className="w-14 h-14 rounded-2xl bg-[#F7F6F2] flex items-center justify-center mb-4">
+                                <Package className="w-7 h-7 text-text-muted/70" />
+                            </div>
                             <h3 className="text-base font-bold text-text-primary mb-1">No products found</h3>
-                            <p className="text-xs text-text-muted max-w-sm px-4">
+                            <p className="text-xs text-text-muted max-w-sm leading-relaxed">
                                 {searchQuery
                                     ? 'Try adjusting your search terms or selecting another category filter.'
                                     : 'No in-stock products in this category right now. We hide items as soon as they sell out — check back soon or browse all products.'}
                             </p>
-                            {!searchQuery && selectedCategory && (
+                            {(searchQuery || selectedCategory) && (
                                 <button
                                     type="button"
-                                    onClick={() => handleCategoryChange('')}
-                                    className="mt-4 px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-500 text-white text-xs font-bold transition-colors"
+                                    onClick={() => {
+                                        setSearchQuery('');
+                                        if (selectedCategory) handleCategoryChange('');
+                                    }}
+                                    className="mt-5 h-10 px-5 rounded-full bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold transition-colors cursor-pointer"
                                 >
-                                    Browse All Products
+                                    Browse all products
                                 </button>
                             )}
                         </div>
@@ -360,7 +404,7 @@ function ShopPageInner() {
 
 export default function ShopPage() {
     return (
-        <Suspense fallback={<div className="min-h-screen bg-surface-bg" />}>
+        <Suspense fallback={<div className="min-h-screen bg-[#FAF9F6]" />}>
             <ShopPageInner />
         </Suspense>
     );

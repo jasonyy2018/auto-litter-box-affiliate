@@ -1,5 +1,4 @@
 import { getShopProductById } from './shopProducts';
-import { getProductById, getProductBySlug } from './products';
 import { calculateFreight, getProductDetail, type CJFreightProduct } from './cjApi';
 import type { SiteSettings } from './settings';
 
@@ -35,9 +34,9 @@ export interface ShippingQuote {
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 /**
- * Resolve a cart line to an authoritative product + price from the catalog.
- * Accepts shop product ids, `shop-<review-slug>` ids from the review-page BuyButton,
- * or review product ids. Returns null for unknown products so callers can reject tampered carts.
+ * Resolve a cart line to an authoritative product + price from the shop catalog.
+ * Only live shop products are purchasable; returns null for unknown or retired
+ * products so callers can reject tampered or stale carts.
  */
 export async function resolveLine(input: OrderLineInput): Promise<ResolvedLine | null> {
   const id = String(input.productId || input.id || '').trim();
@@ -45,7 +44,6 @@ export async function resolveLine(input: OrderLineInput): Promise<ResolvedLine |
   if (!id || !Number.isFinite(qty) || qty < 1) return null;
   const quantity = Math.min(99, qty);
 
-  // 1. Shop catalog product (CJ-synced)
   const shopProduct = await getShopProductById(id);
   if (shopProduct) {
     let price = shopProduct.price;
@@ -67,20 +65,6 @@ export async function resolveLine(input: OrderLineInput): Promise<ResolvedLine |
       image: shopProduct.images?.[0],
       cjPid: shopProduct.cjPid || undefined,
       source: 'shop',
-    };
-  }
-
-  // 2. Review product (data/products.json) — BuyButton uses id `shop-<slug>`
-  const cleanId = id.startsWith('shop-') ? id.slice(5) : id;
-  const hero = getProductBySlug(cleanId) || getProductById(cleanId);
-  if (hero) {
-    return {
-      productId: hero.id,
-      name: hero.name,
-      quantity,
-      price: round2(hero.price),
-      image: hero.image,
-      source: 'review',
     };
   }
 

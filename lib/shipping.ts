@@ -145,19 +145,24 @@ export async function calculateShippingQuote(opts: {
   }
 
   if (cjProducts.length > 0 && process.env.CJ_API_KEY && zip) {
-    try {
-      const options = await calculateFreight({ endCountryCode: 'US', zip: String(zip), products: cjProducts });
-      if (options && options.length > 0) {
-        const selected = [...options].sort((a, b) => a.freightPrice - b.freightPrice)[0];
-        return {
-          cost: round2(selected.freightPrice),
-          method: selected.logisticName,
-          message: `Calculated via ${selected.logisticName} (${selected.shippingTime})`,
-          isFree: round2(selected.freightPrice) === 0,
-        };
+    // CJ prices freight by ship-from country: US-warehouse stock only returns quotes when
+    // startCountryCode is 'US', CN-warehouse stock only when it is 'CN' (the other origin
+    // comes back with an empty list). Try the US warehouse first, then CN.
+    for (const startCountryCode of ['US', 'CN']) {
+      try {
+        const options = await calculateFreight({ startCountryCode, endCountryCode: 'US', zip: String(zip), products: cjProducts });
+        if (options && options.length > 0) {
+          const selected = [...options].sort((a, b) => a.freightPrice - b.freightPrice)[0];
+          return {
+            cost: round2(selected.freightPrice),
+            method: selected.logisticName,
+            message: `Calculated via ${selected.logisticName} (${selected.shippingTime})`,
+            isFree: round2(selected.freightPrice) === 0,
+          };
+        }
+      } catch (err) {
+        console.warn(`[shipping] Live CJ freight calculation (start ${startCountryCode}) failed:`, err);
       }
-    } catch (err) {
-      console.error('[shipping] Live CJ freight calculation failed:', err);
     }
   }
 

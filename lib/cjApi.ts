@@ -536,11 +536,12 @@ export async function calculateFreight(req: CJFreightRequest): Promise<CJFreight
     }
 
     // Normalizing the freight results.
-    // CJ returns { logisticName, logisticsPrice, logisticAging } (NOT freightPrice/shippingTime).
+    // CJ returns { logisticName, logisticPrice, logisticAging, totalPostageFee } (NOT
+    // freightPrice/shippingTime; note the field is spelled "logisticPrice", not "logisticsPrice").
     // Older/sandbox payloads may still use freightPrice/shippingTime, so accept both.
     const list = data.data || [];
     return list.map((item: any) => {
-        const rawPrice = item.logisticsPrice ?? item.freightPrice ?? item.totalPostageFee ?? 0;
+        const rawPrice = item.logisticPrice ?? item.logisticsPrice ?? item.freightPrice ?? item.totalPostageFee ?? 0;
         const price = typeof rawPrice === 'number' ? rawPrice : parseFloat(String(rawPrice)) || 0;
         return {
             logisticName: item.logisticName || item.logisticsName || item.name || 'Standard Shipping',

@@ -4,6 +4,10 @@ import { siteConfig } from '@/lib/seo';
 import { getAllUnifiedBlogs } from '@/lib/blogDb';
 import { getVisibleProducts } from '@/lib/shopProducts';
 
+// Rendered per request: shop visibility depends on the runtime US-stock override
+// (public/stock-status.json), so a build-time sitemap would list hidden products.
+export const dynamic = 'force-dynamic';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
 

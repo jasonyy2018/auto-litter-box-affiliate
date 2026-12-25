@@ -19,9 +19,9 @@
  *   node scripts/cj-stock-monitor.mjs --category="Appliance Care"   # only one category (comma-separate for several)
  *   node scripts/cj-stock-monitor.mjs --threshold=1 --low=15 --only=cj-2135668947522326529
  *
- * Production cron runs with --category="Appliance Care": the legacy pet catalog entries are
- * mostly stale CJ references (removed from shelves / not found) and are deliberately left
- * alone until they are cleaned up or replaced.
+ * Production cron runs over the whole catalog (no --category filter). Products CJ reports as
+ * removed from shelves / not found are pruned from the catalog by scripts/prune-stale-catalog.mjs;
+ * everything that is still on CJ is hidden while its US warehouse stock is below the threshold.
  *
  * Reads CJ_API_KEY from process.env or the project's .env file. Never prints the key.
  */

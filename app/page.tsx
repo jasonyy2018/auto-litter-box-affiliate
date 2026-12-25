@@ -234,10 +234,10 @@ export default async function HomePage() {
                 <Flame className="w-3.5 h-3.5 text-amber-600" /> Featured in the US Warehouse
               </div>
               <h2 className="text-2xl sm:text-4xl font-black text-text-primary tracking-tight">
-                Popular Smart Cat Products
+                Popular Right Now
               </h2>
               <p className="text-text-secondary text-xs sm:text-sm mt-1 font-medium">
-                In-stock items ready to ship in 1-3 business days across the United States.
+                In-stock items ready to ship across the United States.
               </p>
             </div>
 
@@ -245,7 +245,7 @@ export default async function HomePage() {
               href="/shop"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-gray-50 text-primary-700 font-extrabold text-xs sm:text-sm rounded-xl border border-[#E5E4E1] shadow-2xs transition-all self-start sm:self-auto shrink-0"
             >
-              <span>View All 300+ Products</span>
+              <span>View All Products</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

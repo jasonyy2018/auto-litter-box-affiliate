@@ -185,7 +185,7 @@ export async function getFeaturedProducts(): Promise<ShopProduct[]> {
     } catch (e) {
         console.warn('Prisma getFeaturedProducts error, falling back to JSON data:', e);
     }
-    return fallbackProducts.map(withStockOverride).filter(p => p.featured && p.visible !== false);
+    return fallbackProducts.map(withStockOverride).filter(p => p.featured && p.visible !== false && p.cjStatus !== 'discontinued');
 }
 
 export async function getShopProductBySlug(slug: string): Promise<ShopProduct | undefined> {
@@ -322,7 +322,7 @@ export async function getProductsByCategory(category: string): Promise<ShopProdu
     } catch (e) {
         console.warn('Prisma getProductsByCategory error, fallback:', e);
     }
-    return fallbackProducts.map(withStockOverride).filter(p => p.category === category && p.visible !== false);
+    return fallbackProducts.map(withStockOverride).filter(p => p.category === category && p.visible !== false && p.cjStatus !== 'discontinued');
 }
 
 export async function getProductCategories(): Promise<string[]> {
@@ -335,6 +335,8 @@ export async function getProductCategories(): Promise<string[]> {
     } catch (e) {
         console.warn('Prisma getProductCategories error, fallback:', e);
     }
-    const categories = Array.from(new Set(fallbackProducts.map(p => p.category))).sort();
+    // Only list categories that still have at least one visible, in-stock product
+    const active = fallbackProducts.map(withStockOverride).filter(p => p.visible !== false && p.cjStatus !== 'discontinued');
+    const categories = Array.from(new Set(active.map(p => p.category))).sort();
     return categories;
 }

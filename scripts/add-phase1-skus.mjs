@@ -42,7 +42,7 @@ const SHIPPING_NOTE =
 
 function build() {
     const now = new Date().toISOString();
-    const base = { currency: 'USD', inStock: true, visible: true, featured: false, warehouse: 'US', shippingOrigin: 'US Domestic Warehouse', cjStatus: 'active', lastSyncedAt: now, createdAt: now, updatedAt: now };
+    const base = { currency: 'USD', inStock: true, visible: true, featured: true, warehouse: 'US', shippingOrigin: 'US Domestic Warehouse', cjStatus: 'active', lastSyncedAt: now, createdAt: now, updatedAt: now };
 
     return [
         {

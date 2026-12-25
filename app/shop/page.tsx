@@ -90,7 +90,7 @@ export default function ShopPage() {
                     </h1>
 
                     <p className="text-xs sm:text-base text-text-secondary max-w-2xl mx-auto font-medium">
-                        Curated appliance-care consumables — cleaning tablets for garbage disposals, washing machines, and coffee machines — plus automatic self-cleaning litter boxes, carbon deodorizers, extra-thick liners, and smart pet feeders. Free US shipping on orders over $50.
+                        Curated appliance-care consumables — cleaning tablets for garbage disposals, washing machines, and coffee machines — plus a small, hand-picked selection of US-warehouse cat litter boxes and enclosures. Free US shipping on orders over $50.
                     </p>
                 </div>
             </section>
@@ -109,7 +109,7 @@ export default function ShopPage() {
                                     : 'bg-white text-text-secondary hover:bg-gray-100 border border-[#E5E4E1]'
                             }`}
                         >
-                            All Products ({total || 300})
+                            {total ? `All Products (${total})` : 'All Products'}
                         </button>
                         {categories.map((cat) => (
                             <button
@@ -134,7 +134,7 @@ export default function ShopPage() {
                             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
                             <input
                                 type="text"
-                                placeholder="Search across 300+ home & pet products..."
+                                placeholder="Search home & pet products..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 className="w-full pl-10 pr-3 py-2.5 bg-surface-bg rounded-xl text-xs font-medium text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-600/30 transition-all"
@@ -161,7 +161,7 @@ export default function ShopPage() {
                                 </div>
                             </div>
 
-                            {/* Page Size Selector (12 / 24 / 48 / 96 / 300) */}
+                            {/* Page Size Selector (12 / 24 / 48 / 96 / All) */}
                             <div className="flex items-center gap-1.5">
                                 <span className="text-xs text-text-muted font-bold hidden sm:inline">Show:</span>
                                 <div className="relative">
@@ -174,7 +174,7 @@ export default function ShopPage() {
                                         <option value={24}>24 / page</option>
                                         <option value={48}>48 / page</option>
                                         <option value={96}>96 / page</option>
-                                        <option value={300}>All (300)</option>
+                                        <option value={300}>All</option>
                                     </select>
                                     <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-muted pointer-events-none" />
                                 </div>
